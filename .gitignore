@@ -1,0 +1,40 @@
+# .NET / C# / Avalonia
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+TestResults/
+*.nupkg
+*.snupkg
+artifacts/
+packages/
+*.cache
+project.lock.json
+project.fragment.lock.json
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+*.vs/
+
+# JetBrains Rider
+.idea/
+*.sln.iml
+*.slnx.iml
+*.DotSettings.user
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.rsuser
+
+# OS
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+
+# Local secrets & environment
+.env
+.env.local
+appsettings.Development.json
+appsettings.Local.json

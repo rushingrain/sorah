@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/KuGouMusic.Sdk/KuGouMusic.Sdk.csproj" />
+    <Project Path="src/Sorah/Sorah.csproj" />
+  </Folder>
+</Solution>
