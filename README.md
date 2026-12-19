@@ -56,6 +56,10 @@ dotnet run --project src/Sorah
 
 项目使用 `ManagedBass`（`4.0.2`）作为底层音频引擎。在目标平台上运行音频播放功能时，需要确保对应的 BASS 原生动态库（macOS 为 `libbass.dylib`、Windows 为 `bass.dll`、Linux 为 `libbass.so`）位于应用程序输出目录或系统库搜索路径中。
 
+## 致谢与参考
+
+- 项目中的酷狗音乐 SDK（`src/KuGouMusic.Sdk`）基于 JavaScript 版开源项目 [KuGouMusicApi](https://github.com/MakcRe/KuGouMusicApi/tree/main) 移植实现。
+
 ## 免责声明
 
 本项目为个人开源学习与技术探索项目，与酷狗音乐（KuGou Music）官方无任何关联。所有接口及数据均仅用于学习交流，请勿用于任何商业或侵权用途。
