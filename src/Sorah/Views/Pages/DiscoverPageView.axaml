@@ -1,0 +1,204 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Sorah.ViewModels"
+             xmlns:models="using:Sorah.Models"
+             x:Class="Sorah.Views.Pages.DiscoverPageView"
+             x:DataType="vm:MainViewModel">
+  <ScrollViewer Classes="hover-scroll" VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="24,20,24,28" Spacing="26">
+      <!-- Page Header -->
+      <StackPanel Spacing="4">
+        <TextBlock Text="为你推荐" FontSize="22" FontWeight="SemiBold" />
+        <TextBlock Text="基于概念版发现流、每日推荐、曲风盲盒与 AI 免费听实时聚合"
+                   FontSize="12.5"
+                   Foreground="{DynamicResource TextSecondaryBrush}" />
+      </StackPanel>
+
+      <!-- 1. 顶部快捷入口 5 连卡 -->
+      <ItemsControl ItemsSource="{Binding QuickEntries}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <UniformGrid Columns="5" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="models:QuickEntryItem">
+            <Button Background="{DynamicResource SurfaceCardBrush}"
+                    BorderBrush="{DynamicResource BorderSubtleBrush}"
+                    BorderThickness="1"
+                    CornerRadius="6"
+                    Padding="14,12"
+                    Margin="0,0,10,0"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Stretch"
+                    Cursor="Hand"
+                    Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).NavigateCommand}"
+                    CommandParameter="{Binding TargetDestination}">
+              <StackPanel Spacing="8">
+                <Grid ColumnDefinitions="*,Auto">
+                  <Border Grid.Column="0"
+                          Width="30" Height="30"
+                          CornerRadius="4"
+                          HorizontalAlignment="Left"
+                          Background="{Binding AccentHex}">
+                    <PathIcon Data="{StaticResource IconSparkle}"
+                              Width="14" Height="14"
+                              Foreground="#FFFFFF" />
+                  </Border>
+                  <Border Grid.Column="1"
+                          Background="{DynamicResource SurfaceWindowBrush}"
+                          CornerRadius="10"
+                          Padding="7,2"
+                          VerticalAlignment="Center">
+                    <TextBlock Text="{Binding BadgeText}"
+                               FontSize="10"
+                               FontWeight="Normal"
+                               Foreground="{DynamicResource TextSecondaryBrush}" />
+                  </Border>
+                </Grid>
+                <TextBlock Text="{Binding Title}"
+                           FontSize="14"
+                           FontWeight="Medium" />
+                <TextBlock Text="{Binding Subtitle}"
+                           FontSize="11.5"
+                           Foreground="{DynamicResource TextSecondaryBrush}"
+                           TextTrimming="CharacterEllipsis" />
+              </StackPanel>
+            </Button>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+
+      <!-- 2. 推荐歌单高密度网格 -->
+      <StackPanel Spacing="12">
+        <Grid ColumnDefinitions="*,Auto">
+          <TextBlock Grid.Column="0" Text="推荐歌单" FontSize="16.5" FontWeight="SemiBold" />
+          <Button Grid.Column="1"
+                  Background="Transparent"
+                  BorderThickness="0"
+                  Padding="6,2"
+                  Cursor="Hand"
+                  Command="{Binding NavigateCommand}"
+                  CommandParameter="{x:Static models:NavDestination.Library}">
+            <TextBlock Text="前往乐库 ›"
+                       FontSize="12.5"
+                       Foreground="{DynamicResource BrandPrimaryBrush}" />
+          </Button>
+        </Grid>
+
+        <ItemsControl ItemsSource="{Binding RecommendedPlaylists}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <UniformGrid Columns="6" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="models:PlaylistSummary">
+              <Button Background="Transparent"
+                      BorderThickness="0"
+                      Padding="0"
+                      Margin="0,0,12,0"
+                      HorizontalAlignment="Stretch"
+                      HorizontalContentAlignment="Stretch"
+                      Cursor="Hand"
+                      Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).OpenPlaylistCommand}"
+                      CommandParameter="{Binding}">
+                <StackPanel Spacing="7">
+                  <Border Height="132"
+                          CornerRadius="6"
+                          Background="{Binding AccentHex}">
+                    <Grid>
+                      <PathIcon Data="{StaticResource IconMusicNote}"
+                                Width="34" Height="34"
+                                Foreground="#BBFFFFFF" />
+                      <Border HorizontalAlignment="Right"
+                              VerticalAlignment="Top"
+                              Margin="8"
+                              Background="#7A000000"
+                              CornerRadius="10"
+                              Padding="7,2">
+                        <TextBlock Text="{Binding PlayCountText}"
+                                   FontSize="10.5"
+                                   FontWeight="SemiBold"
+                                   Foreground="#FFFFFF" />
+                      </Border>
+                    </Grid>
+                  </Border>
+                  <TextBlock Text="{Binding Name}"
+                             FontSize="13"
+                             FontWeight="Medium"
+                             TextWrapping="Wrap"
+                             MaxLines="2"
+                             TextTrimming="CharacterEllipsis" />
+                  <TextBlock Text="{Binding Subtitle}"
+                             FontSize="11.5"
+                             Foreground="{DynamicResource TextTertiaryBrush}"
+                             TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+              </Button>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+
+      <!-- 3. 新歌速递 · 紧凑双列卡片 -->
+      <StackPanel Spacing="12">
+        <TextBlock Text="新歌速递 · 风格推荐" FontSize="16.5" FontWeight="SemiBold" />
+        <ItemsControl ItemsSource="{Binding NewSongs}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <UniformGrid Columns="2" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="models:TrackItem">
+              <Button Background="{DynamicResource SurfaceRowAltBrush}"
+                      BorderBrush="{DynamicResource BorderSubtleBrush}"
+                      BorderThickness="1"
+                      CornerRadius="6"
+                      Padding="10,8"
+                      Margin="0,0,12,8"
+                      HorizontalAlignment="Stretch"
+                      HorizontalContentAlignment="Stretch"
+                      Cursor="Hand"
+                      Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).PlayTrackCommand}"
+                      CommandParameter="{Binding}">
+                <Grid ColumnDefinitions="Auto,*,Auto">
+                  <Border Grid.Column="0"
+                          Width="44" Height="44"
+                          CornerRadius="4"
+                          Background="{Binding CoverHex}"
+                          Margin="0,0,12,0">
+                    <PathIcon Data="{StaticResource IconPlay}"
+                              Width="14" Height="14"
+                              Foreground="#EEFFFFFF" />
+                  </Border>
+
+                  <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3">
+                    <StackPanel Orientation="Horizontal" Spacing="5">
+                      <TextBlock Text="{Binding Title}" FontSize="13.5" FontWeight="Normal" />
+                      <Border Classes="badge-freevip" VerticalAlignment="Center" IsVisible="{Binding IsFreeVipQuality}">
+                        <TextBlock Text="免VIP" />
+                      </Border>
+                      <Border Classes="badge-hq" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding QualityBadge}" />
+                      </Border>
+                    </StackPanel>
+                    <TextBlock Text="{Binding Artist}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" />
+                  </StackPanel>
+
+                  <TextBlock Grid.Column="2"
+                             Classes="tnum"
+                             Text="{Binding DurationText}"
+                             FontSize="12"
+                             Foreground="{DynamicResource TextTertiaryBrush}"
+                             VerticalAlignment="Center" />
+                </Grid>
+              </Button>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

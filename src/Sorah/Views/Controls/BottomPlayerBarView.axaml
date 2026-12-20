@@ -1,0 +1,333 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Sorah.ViewModels"
+             x:Class="Sorah.Views.Controls.BottomPlayerBarView"
+             x:DataType="vm:MainViewModel"
+             ClipToBounds="False">
+  <Grid RowDefinitions="Auto,*" ClipToBounds="False">
+    <!-- Subtle Upward Shadow Above Progress Bar (Hover Only) -->
+    <Border x:Name="ProgressTopShadow"
+            Grid.Row="0"
+            IsVisible="False"
+            Height="10"
+            Margin="0,-10,0,0"
+            VerticalAlignment="Top"
+            IsHitTestVisible="False">
+      <Border.Background>
+        <LinearGradientBrush StartPoint="50%,0%" EndPoint="50%,100%">
+          <GradientStop Color="#00000000" Offset="0" />
+          <GradientStop Color="#16000000" Offset="1" />
+        </LinearGradientBrush>
+      </Border.Background>
+    </Border>
+
+    <!-- Floating Time Pill Aligned Above Progress Anchor (Hover Only) -->
+    <Border x:Name="HoverTimePill"
+            Grid.Row="0"
+            IsVisible="False"
+            IsHitTestVisible="False"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            Height="26"
+            Margin="0,-42,0,0"
+            ZIndex="5"
+            CornerRadius="4"
+            Padding="10,0"
+            Background="{DynamicResource SurfaceWindowBrush}"
+            BorderBrush="{DynamicResource BorderSubtleBrush}"
+            BorderThickness="1"
+            BoxShadow="0 4 12 0 #24000000">
+      <StackPanel Orientation="Horizontal"
+                  Spacing="3"
+                  VerticalAlignment="Center"
+                  Margin="0,1,0,0">
+        <TextBlock Classes="tnum"
+                   Text="{Binding CurrentTimeText}"
+                   FontSize="11.5"
+                   LineHeight="14"
+                   FontWeight="SemiBold"
+                   Foreground="{DynamicResource BrandPrimaryBrush}"
+                   VerticalAlignment="Center" />
+        <TextBlock Text="/"
+                   FontSize="11.5"
+                   LineHeight="14"
+                   Foreground="{DynamicResource TextTertiaryBrush}"
+                   VerticalAlignment="Center" />
+        <TextBlock Classes="tnum"
+                   Text="{Binding TotalTimeText}"
+                   FontSize="11.5"
+                   LineHeight="14"
+                   Foreground="{DynamicResource TextSecondaryBrush}"
+                   VerticalAlignment="Center" />
+      </StackPanel>
+    </Border>
+
+    <!-- Top-Edge Full-Width Progress Bar -->
+    <Grid x:Name="ProgressHost"
+          Grid.Row="0"
+          Height="18"
+          Margin="0,-9,0,-9"
+          ZIndex="3"
+          ClipToBounds="False"
+          Background="Transparent"
+          SizeChanged="OnProgressHostSizeChanged"
+          PointerEntered="OnProgressHoverEntered"
+          PointerExited="OnProgressHoverExited">
+      <Slider x:Name="ProgressSlider"
+              Theme="{StaticResource PlaybackProgressSliderTheme}"
+              Minimum="0"
+              Maximum="100"
+              Value="{Binding ProgressPercent}"
+              ValueChanged="OnProgressValueChanged"
+              VerticalAlignment="Center"
+              ClipToBounds="False" />
+      <!-- Chorus highlight marker (歌曲高潮部分示例区间) -->
+      <Border Height="3"
+              Width="96"
+              HorizontalAlignment="Center"
+              Margin="80,0,0,0"
+              VerticalAlignment="Center"
+              Background="#551677FF"
+              IsHitTestVisible="False" />
+    </Grid>
+
+    <!-- Main 76px 3-Segment Control Surface -->
+    <Border Grid.Row="1"
+            Height="76"
+            Background="{DynamicResource SurfaceWindowBrush}"
+            Padding="28,0">
+      <Grid ColumnDefinitions="*,Auto,*">
+        <!-- Left Segment: Cover, Song & Artist, Heart, Comment -->
+        <StackPanel Grid.Column="0"
+                    Orientation="Horizontal"
+                    Spacing="12"
+                    VerticalAlignment="Center">
+          <Button Padding="0"
+                  BorderThickness="0"
+                  Background="Transparent"
+                  Cursor="Hand"
+                  ToolTip.Tip="展开沉浸播放页"
+                  Command="{Binding ToggleImmersivePlayerCommand}">
+            <Border Width="52"
+                    Height="52"
+                    CornerRadius="4"
+                    Background="{Binding CurrentTrack.CoverHex}">
+              <PathIcon Data="{StaticResource IconMusicNote}"
+                        Width="20" Height="20"
+                        Foreground="#DDFFFFFF" />
+            </Border>
+          </Button>
+
+          <StackPanel VerticalAlignment="Center" Spacing="4" MaxWidth="220">
+            <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+              <TextBlock Text="{Binding CurrentTrack.Title}"
+                         FontSize="15.5"
+                         FontWeight="Medium"
+                         TextTrimming="CharacterEllipsis"
+                         MaxWidth="165" />
+              <Border Classes="badge-freevip"
+                      VerticalAlignment="Center"
+                      IsVisible="{Binding CurrentTrack.IsFreeVipQuality}">
+                <TextBlock Text="免VIP" />
+              </Border>
+            </StackPanel>
+            <TextBlock Text="{Binding CurrentTrack.Artist}"
+                       FontSize="13"
+                       Foreground="{DynamicResource TextSecondaryBrush}"
+                       TextTrimming="CharacterEllipsis" />
+          </StackPanel>
+
+          <StackPanel Orientation="Horizontal" Spacing="2" Margin="4,0,0,0" VerticalAlignment="Center">
+            <Button Classes="player-icon"
+                    ToolTip.Tip="红心喜欢"
+                    Command="{Binding ToggleLikeTrackCommand}"
+                    CommandParameter="{Binding CurrentTrack}">
+              <Grid>
+                <PathIcon Data="{StaticResource IconHeart}"
+                          Width="16" Height="16"
+                          IsVisible="{Binding !CurrentTrack.IsLiked}" />
+                <PathIcon Data="{StaticResource IconHeartFilled}"
+                          Width="16" Height="16"
+                          Foreground="{DynamicResource BadgeDangerBrush}"
+                          IsVisible="{Binding CurrentTrack.IsLiked}" />
+              </Grid>
+            </Button>
+
+            <Button Classes="player-icon"
+                    ToolTip.Tip="歌曲评论"
+                    Command="{Binding ToggleImmersivePlayerCommand}">
+              <PathIcon Data="{StaticResource IconComment}" Width="16" Height="16" />
+            </Button>
+          </StackPanel>
+        </StackPanel>
+
+        <!-- Center Segment: Play Mode, Previous, Play/Pause, Next, Play Queue -->
+        <StackPanel Grid.Column="1"
+                    Orientation="Horizontal"
+                    Spacing="12"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center">
+          <Button Classes="player-icon"
+                  ToolTip.Tip="{Binding PlayModeText}"
+                  Command="{Binding CyclePlayModeCommand}">
+            <Grid>
+              <PathIcon Data="{StaticResource IconPlayModeListLoop}"
+                        Width="18" Height="18"
+                        IsVisible="{Binding IsListLoopMode}" />
+              <PathIcon Data="{StaticResource IconPlayModeSingleLoop}"
+                        Width="18" Height="18"
+                        IsVisible="{Binding IsSingleLoopMode}" />
+              <PathIcon Data="{StaticResource IconPlayModeShuffle}"
+                        Width="18" Height="18"
+                        IsVisible="{Binding IsShuffleMode}" />
+              <PathIcon Data="{StaticResource IconPlayModeSequential}"
+                        Width="18" Height="18"
+                        IsVisible="{Binding IsSequentialMode}" />
+            </Grid>
+          </Button>
+
+          <Button Classes="player-icon"
+                  ToolTip.Tip="上一首"
+                  Command="{Binding PreviousTrackCommand}">
+            <PathIcon Data="{StaticResource IconSkipPrev}" Width="16" Height="16" />
+          </Button>
+
+          <Button Classes="play-primary"
+                  ToolTip.Tip="播放 / 暂停"
+                  Command="{Binding TogglePlayPauseCommand}">
+            <Grid>
+              <PathIcon Data="{StaticResource IconPause}"
+                        Width="16" Height="16"
+                        Foreground="{DynamicResource TextOnBrandBrush}"
+                        IsVisible="{Binding IsPlaying}" />
+              <PathIcon Data="{StaticResource IconPlay}"
+                        Width="16" Height="16"
+                        Margin="2,0,0,0"
+                        Foreground="{DynamicResource TextOnBrandBrush}"
+                        IsVisible="{Binding !IsPlaying}" />
+            </Grid>
+          </Button>
+
+          <Button Classes="player-icon"
+                  ToolTip.Tip="下一首"
+                  Command="{Binding NextTrackCommand}">
+            <PathIcon Data="{StaticResource IconSkipNext}" Width="16" Height="16" />
+          </Button>
+
+          <Button x:Name="QueueToggleButton"
+                  Classes="player-icon"
+                  ToolTip.Tip="播放列表"
+                  Command="{Binding ToggleQueueDrawerCommand}">
+            <PathIcon Data="{StaticResource IconQueue}" Width="16" Height="16" />
+          </Button>
+        </StackPanel>
+
+        <!-- Right Segment: Quality, Add to Playlist, Lyrics, Volume (3-Level + Speech-Bubble Popup), More -->
+        <StackPanel Grid.Column="2"
+                    Orientation="Horizontal"
+                    Spacing="4"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center">
+          <Border Classes="player-quality-badge"
+                  Margin="0,0,4,0"
+                  VerticalAlignment="Center"
+                  Cursor="Hand"
+                  ToolTip.Tip="切换音质">
+            <TextBlock Text="{Binding QualityText}" />
+          </Border>
+
+          <Button Classes="player-icon" ToolTip.Tip="添加到歌单">
+            <PathIcon Data="{StaticResource IconAddToPlaylist}" Width="16" Height="16" />
+          </Button>
+
+          <Button Classes="player-icon"
+                  ToolTip.Tip="歌词"
+                  Command="{Binding ToggleImmersivePlayerCommand}">
+            <TextBlock Text="词"
+                       FontSize="15.5"
+                       FontWeight="Medium"
+                       VerticalAlignment="Center" />
+          </Button>
+
+          <!-- Volume Button + Hover-Triggered Speech-Bubble Vertical Slider Popup -->
+          <Grid>
+            <Button x:Name="VolumeButton"
+                    Classes="player-icon"
+                    ToolTip.Tip="音量（点击静音，悬停调节）"
+                    Command="{Binding ToggleMuteCommand}"
+                    PointerEntered="OnVolumeHoverEntered"
+                    PointerExited="OnVolumeHoverExited">
+              <Grid>
+                <PathIcon Data="{StaticResource IconVolumeMute}"
+                          Width="15" Height="15"
+                          IsVisible="{Binding IsVolumeZero}" />
+                <PathIcon Data="{StaticResource IconVolumeLow}"
+                          Width="15" Height="15"
+                          IsVisible="{Binding IsVolumeLow}" />
+                <PathIcon Data="{StaticResource IconVolume}"
+                          Width="15" Height="15"
+                          IsVisible="{Binding IsVolumeHigh}" />
+              </Grid>
+            </Button>
+
+            <Popup x:Name="VolumePopup"
+                   PlacementTarget="{Binding #VolumeButton}"
+                   Placement="Top"
+                   VerticalOffset="2"
+                   WindowManagerAddShadowHint="False"
+                   IsLightDismissEnabled="False">
+              <!-- Outer transparent padding gives BoxShadow room without clipping -->
+              <Border Background="Transparent"
+                      Padding="14,14,14,8"
+                      PointerEntered="OnVolumeHoverEntered"
+                      PointerExited="OnVolumeHoverExited">
+                <Grid RowDefinitions="*,Auto">
+                  <!-- Speech Bubble Body -->
+                  <Border Grid.Row="0"
+                          Width="48"
+                          Padding="8,12"
+                          CornerRadius="6"
+                          Background="{DynamicResource SurfaceWindowBrush}"
+                          BorderBrush="{DynamicResource BorderSubtleBrush}"
+                          BorderThickness="1"
+                          BoxShadow="0 6 18 0 #28000000">
+                    <StackPanel Spacing="8" HorizontalAlignment="Center">
+                      <Slider Theme="{StaticResource VerticalVolumeSliderTheme}"
+                              Height="110"
+                              Minimum="0"
+                              Maximum="100"
+                              Value="{Binding Volume}" />
+                      <TextBlock Classes="tnum"
+                                 Text="{Binding VolumePercent, StringFormat='{}{0}%'}"
+                                 FontSize="11"
+                                 FontWeight="Medium"
+                                 Foreground="{DynamicResource TextSecondaryBrush}"
+                                 HorizontalAlignment="Center" />
+                    </StackPanel>
+                  </Border>
+
+                  <!-- Speech Bubble Bottom Pointer Tail (气泡底边尖角) -->
+                  <Grid Grid.Row="1"
+                        HorizontalAlignment="Center"
+                        Margin="0,-1,0,0"
+                        Width="14"
+                        Height="8">
+                    <Path Data="M 0,0 L 7,7 L 14,0 Z"
+                          Fill="{DynamicResource SurfaceWindowBrush}" />
+                    <Path Data="M 0,0 L 7,7 L 14,0"
+                          Stroke="{DynamicResource BorderSubtleBrush}"
+                          StrokeThickness="1" />
+                  </Grid>
+                </Grid>
+              </Border>
+            </Popup>
+          </Grid>
+
+          <Button Classes="player-icon" ToolTip.Tip="更多">
+            <PathIcon Data="{StaticResource IconMoreHorizontal}" Width="15" Height="15" />
+          </Button>
+        </StackPanel>
+      </Grid>
+    </Border>
+  </Grid>
+</UserControl>
