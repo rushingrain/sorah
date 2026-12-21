@@ -5,9 +5,7 @@
              x:Class="Sorah.Views.Controls.SidebarView"
              x:DataType="vm:MainViewModel">
   <Border Width="200"
-          Background="{DynamicResource SurfaceSidebarBrush}"
-          BorderBrush="{DynamicResource BorderSubtleBrush}"
-          BorderThickness="0,0,1,0">
+          Background="{DynamicResource SurfaceSidebarBrush}">
     <ScrollViewer Classes="hover-scroll"
                   VerticalScrollBarVisibility="Auto"
                   HorizontalScrollBarVisibility="Disabled">

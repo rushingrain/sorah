@@ -9,4 +9,12 @@ public sealed record QuickEntryItem(
     string Subtitle,
     string BadgeText,
     string AccentHex,
-    NavDestination TargetDestination);
+    NavDestination TargetDestination,
+    string IconType)
+{
+    public bool IsContinueIcon => IconType == "continue";
+    public bool IsDailyIcon => IconType == "daily";
+    public bool IsFmIcon => IconType == "fm";
+    public bool IsBlindBoxIcon => IconType == "blindbox";
+    public bool IsAiIcon => IconType == "ai";
+}

@@ -4,7 +4,7 @@
              xmlns:models="using:Sorah.Models"
              x:Class="Sorah.Views.Pages.TrackListPageView"
              x:DataType="vm:MainViewModel">
-  <Grid RowDefinitions="Auto,Auto,*" Margin="24,20,24,12">
+  <Grid RowDefinitions="Auto,Auto,*" Margin="38,20,38,12">
     <!-- Page Header -->
     <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,18">
       <StackPanel Grid.Column="0" Spacing="6">

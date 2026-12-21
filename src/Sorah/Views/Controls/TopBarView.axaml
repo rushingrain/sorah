@@ -38,7 +38,7 @@
         <StackPanel Grid.Column="1"
                     Orientation="Horizontal"
                     Spacing="10"
-                    Margin="24,0,0,0"
+                    Margin="38,0,0,0"
                     VerticalAlignment="Center">
           <Button Classes="topbar-back"
                   Command="{Binding GoBackCommand}"
@@ -47,7 +47,7 @@
             <PathIcon Data="{StaticResource IconChevronLeft}" Width="14" Height="14" />
           </Button>
 
-          <Grid Width="220">
+          <Grid Width="256">
             <TextBox x:Name="SearchBox"
                      Classes="topbar-search"
                      Text="{Binding SearchText}"

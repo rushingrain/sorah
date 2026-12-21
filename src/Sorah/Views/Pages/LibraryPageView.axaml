@@ -5,7 +5,7 @@
              x:Class="Sorah.Views.Pages.LibraryPageView"
              x:DataType="vm:MainViewModel">
   <ScrollViewer Classes="hover-scroll" VerticalScrollBarVisibility="Auto">
-    <StackPanel Margin="24,20,24,28" Spacing="20">
+    <StackPanel Margin="38,20,38,28" Spacing="20">
       <!-- Page Header + Secondary Tabs -->
       <StackPanel Spacing="12">
         <TextBlock Text="乐库" FontSize="22" FontWeight="SemiBold" />

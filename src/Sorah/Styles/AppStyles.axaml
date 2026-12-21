@@ -472,7 +472,7 @@
     <Setter Property="Padding" Value="10,9" />
     <Setter Property="CornerRadius" Value="4" />
     <Style Selector="^:pointerover">
-      <Setter Property="Background" Value="#EFF4FB" />
+      <Setter Property="Background" Value="{DynamicResource SurfaceRowHoverBrush}" />
     </Style>
     <Style Selector="^ Border.cover-hover-overlay">
       <Setter Property="Opacity" Value="0" />
@@ -661,5 +661,164 @@
     <Style Selector="^.white-bg">
       <Setter Property="Background" Value="#FFFFFF" />
     </Style>
+  </Style>
+
+  <!-- Discover Section Title Link (keep original color on hover) -->
+  <Style Selector="Button.section-title-link">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Style Selector="^ TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    </Style>
+    <Style Selector="^ PathIcon">
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    </Style>
+    <Style Selector="^:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="^:pointerover TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    </Style>
+    <Style Selector="^:pointerover PathIcon">
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    </Style>
+    <Style Selector="^:pressed /template/ ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+  </Style>
+
+  <!-- Carousel Prev / Next Icon Button (hidden until gutter hover) -->
+  <Style Selector="Button.carousel-nav">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Width" Value="28" />
+    <Setter Property="Height" Value="44" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Style Selector="^ PathIcon">
+      <Setter Property="Foreground" Value="#C0C7D1" />
+    </Style>
+    <Style Selector="^:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="^:pointerover PathIcon">
+      <Setter Property="Foreground" Value="#8C96A5" />
+    </Style>
+    <Style Selector="^:pressed /template/ ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="^:disabled /template/ ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="^:disabled PathIcon">
+      <Setter Property="Foreground" Value="#D9DFE7" />
+    </Style>
+  </Style>
+
+  <Style Selector="Border.carousel-gutter Button.carousel-nav">
+    <Setter Property="Opacity" Value="0" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <DoubleTransition Property="Opacity" Duration="0:0:0.15" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Border.carousel-gutter:pointerover Button.carousel-nav">
+    <Setter Property="Opacity" Value="1" />
+  </Style>
+  <Style Selector="Border.carousel-gutter:pointerover Button.carousel-nav:disabled">
+    <Setter Property="Opacity" Value="0.38" />
+    <Setter Property="Cursor" Value="Arrow" />
+  </Style>
+
+  <!-- Playlist Card Button (transparent container, no grey hover box) -->
+  <Style Selector="Button.playlist-card">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Top" />
+    <Style Selector="^:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="^:pressed /template/ ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+  </Style>
+
+  <!-- Discover New Song Card (transparent default, sky-tinted highlight on hover + cover play overlay) -->
+  <Style Selector="Border.new-song-card">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Padding" Value="8,8" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Property="Background" Duration="0:0:0.15" />
+      </Transitions>
+    </Setter>
+    <Style Selector="^:pointerover">
+      <Setter Property="Background" Value="{DynamicResource SurfaceRowHoverBrush}" />
+    </Style>
+    <Style Selector="^ Border.cover-hover-overlay">
+      <Setter Property="Opacity" Value="0" />
+      <Setter Property="Transitions">
+        <Transitions>
+          <DoubleTransition Property="Opacity" Duration="0:0:0.12" />
+        </Transitions>
+      </Setter>
+    </Style>
+    <Style Selector="^:pointerover Border.cover-hover-overlay">
+      <Setter Property="Opacity" Value="1" />
+    </Style>
+  </Style>
+
+  <!-- Discover Top Quick-Entry Cards (borderless, smooth elevation shadow on hover) -->
+  <Style Selector="Button.quick-entry-btn">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Style Selector="^:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="^:pressed /template/ ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+  </Style>
+
+  <Style Selector="Border.quick-entry-card">
+    <Setter Property="Background" Value="{DynamicResource SurfaceCardBrush}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Padding" Value="14,12" />
+    <Setter Property="BoxShadow" Value="0 0 0 0 #00000000" />
+    <Setter Property="RenderTransform" Value="translate(0px, 0px)" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <BoxShadowsTransition Property="BoxShadow" Duration="0:0:0.18" />
+        <BrushTransition Property="Background" Duration="0:0:0.18" />
+        <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.18" Easing="CubicEaseOut" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Button.quick-entry-btn:pointerover Border.quick-entry-card">
+    <Setter Property="Background" Value="#F8FAFD" />
+    <Setter Property="BoxShadow" Value="0 6 18 0 #16000000, 0 2 6 0 #0A000000" />
+    <Setter Property="RenderTransform" Value="translate(0px, -1.5px)" />
+  </Style>
+  <Style Selector="Button.quick-entry-btn:pressed Border.quick-entry-card">
+    <Setter Property="BoxShadow" Value="0 2 8 0 #12000000" />
+    <Setter Property="RenderTransform" Value="translate(0px, 0px)" />
   </Style>
 </Styles>

@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace Sorah.Models;
 
 /// <summary>
@@ -7,7 +9,17 @@ public sealed record PlaylistSummary(
     string Id,
     string Name,
     string Subtitle,
-    string PlayCountText,
+    long PlayCount,
     int TrackCount,
     string AccentHex,
-    bool IsCreatedByUser = false);
+    bool IsCreatedByUser = false)
+{
+    public string FormattedPlayCount => PlayCount switch
+    {
+        >= 10_000 => string.Format(CultureInfo.InvariantCulture, "{0:0.0}w", PlayCount / 10_000.0),
+        >= 1_000 => string.Format(CultureInfo.InvariantCulture, "{0:0.0}k", PlayCount / 1_000.0),
+        _ => PlayCount.ToString(CultureInfo.InvariantCulture)
+    };
+
+    public string PlayCountText => FormattedPlayCount;
+}

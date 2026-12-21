@@ -18,7 +18,7 @@
       <SolidColorBrush x:Key="SurfaceSidebarHoverBrush" Color="#EDF2F8" />
       <SolidColorBrush x:Key="SurfaceCardBrush" Color="#F4F6FA" />
       <SolidColorBrush x:Key="SurfaceRowAltBrush" Color="#FAFBFD" />
-      <SolidColorBrush x:Key="SurfaceRowHoverBrush" Color="#EEF4FF" />
+      <SolidColorBrush x:Key="SurfaceRowHoverBrush" Color="#F6F6F8" />
       <SolidColorBrush x:Key="SurfaceOverlayBrush" Color="#F4F8FF" />
       <SolidColorBrush x:Key="SurfaceGlassWhiteBrush" Color="#2EFFFFFF" />
       <SolidColorBrush x:Key="SurfaceGlassWhiteHoverBrush" Color="#45FFFFFF" />
@@ -61,7 +61,7 @@
       <SolidColorBrush x:Key="SurfaceSidebarHoverBrush" Color="#EDF2F8" />
       <SolidColorBrush x:Key="SurfaceCardBrush" Color="#F4F6FA" />
       <SolidColorBrush x:Key="SurfaceRowAltBrush" Color="#FAFBFD" />
-      <SolidColorBrush x:Key="SurfaceRowHoverBrush" Color="#EEF4FF" />
+      <SolidColorBrush x:Key="SurfaceRowHoverBrush" Color="#F6F6F8" />
       <SolidColorBrush x:Key="SurfaceOverlayBrush" Color="#F4F8FF" />
       <SolidColorBrush x:Key="SurfaceGlassWhiteBrush" Color="#2EFFFFFF" />
       <SolidColorBrush x:Key="SurfaceGlassWhiteHoverBrush" Color="#45FFFFFF" />
