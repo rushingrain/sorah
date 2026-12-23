@@ -46,7 +46,7 @@ public partial class DiscoverPageView : UserControl
     {
         if (DataContext is MainViewModel vm && NewSongsRowHost.Bounds.Width > 0)
         {
-            vm.UpdateNewSongsLayout(NewSongsRowHost.Bounds.Width);
+            vm.NewSongsSection.UpdateLayout(NewSongsRowHost.Bounds.Width);
         }
     }
 
@@ -54,7 +54,7 @@ public partial class DiscoverPageView : UserControl
     {
         if (DataContext is MainViewModel vm && HiddenGemsRowHost.Bounds.Width > 0)
         {
-            vm.UpdateHiddenGemsLayout(HiddenGemsRowHost.Bounds.Width);
+            vm.HiddenGemsSection.UpdateLayout(HiddenGemsRowHost.Bounds.Width);
         }
     }
 }

@@ -239,39 +239,9 @@ public partial class MainViewModel : ViewModelBase
 
     public ObservableCollection<PlaylistSummary> VisibleRecommendedPlaylists { get; } = [];
 
-    // Discover New Songs Carousel (3 rows x N columns)
-    private int _newSongsPageIndex;
-
-    [ObservableProperty]
-    public partial int NewSongsColumns { get; set; } = 2;
-
-    private int NewSongsPageSize => NewSongsColumns * 3;
-
-    private int NewSongsTotalPages => NewSongs.Count == 0
-        ? 1
-        : Math.Max(1, (int)Math.Ceiling((double)NewSongs.Count / NewSongsPageSize));
-
-    public bool CanPreviousNewSongsPage => _newSongsPageIndex > 0;
-    public bool CanNextNewSongsPage => _newSongsPageIndex < NewSongsTotalPages - 1;
-
-    public ObservableCollection<TrackItem> VisibleNewSongs { get; } = [];
-
-    // Discover Hidden Gems Carousel (3 rows x N columns)
-    private int _hiddenGemsPageIndex;
-
-    [ObservableProperty]
-    public partial int HiddenGemsColumns { get; set; } = 2;
-
-    private int HiddenGemsPageSize => HiddenGemsColumns * 3;
-
-    private int HiddenGemsTotalPages => HiddenGems.Count == 0
-        ? 1
-        : Math.Max(1, (int)Math.Ceiling((double)HiddenGems.Count / HiddenGemsPageSize));
-
-    public bool CanPreviousHiddenGemsPage => _hiddenGemsPageIndex > 0;
-    public bool CanNextHiddenGemsPage => _hiddenGemsPageIndex < HiddenGemsTotalPages - 1;
-
-    public ObservableCollection<TrackItem> VisibleHiddenGems { get; } = [];
+    // Discover 3-Row Track Grid Sections
+    public TrackGridSectionViewModel NewSongsSection { get; } = new(rows: 3);
+    public TrackGridSectionViewModel HiddenGemsSection { get; } = new(rows: 3);
 
     // Collections
     public ObservableCollection<string> HotSearches { get; } =
@@ -357,8 +327,6 @@ public partial class MainViewModel : ViewModelBase
     ];
 
     public ObservableCollection<TrackItem> CurrentTracks { get; } = [];
-    public ObservableCollection<TrackItem> NewSongs { get; } = [];
-    public ObservableCollection<TrackItem> HiddenGems { get; } = [];
     public ObservableCollection<TrackItem> PlayQueue { get; } = [];
 
     public ObservableCollection<LyricLine> SampleLyrics { get; } =
@@ -399,20 +367,8 @@ public partial class MainViewModel : ViewModelBase
             PlayQueue.Add(track);
         }
 
-        foreach (var track in tracks)
-        {
-            NewSongs.Add(track);
-        }
-
-        foreach (var track in CreateExtraNewSongs())
-        {
-            NewSongs.Add(track);
-        }
-
-        foreach (var track in CreateHiddenGems())
-        {
-            HiddenGems.Add(track);
-        }
+        NewSongsSection.SetItems(tracks.Concat(CreateExtraNewSongs()));
+        HiddenGemsSection.SetItems(CreateHiddenGems());
 
         CurrentTrack = CurrentTracks[0];
         CurrentTrack.IsPlaying = true;
@@ -420,8 +376,6 @@ public partial class MainViewModel : ViewModelBase
         OnProgressPercentChanged(ProgressPercent);
 
         RefreshVisibleRecommendedPlaylists();
-        RefreshVisibleNewSongs();
-        RefreshVisibleHiddenGems();
     }
 
     private async System.Threading.Tasks.Task LoadCurrentTrackCoverAsync(TrackItem track)
@@ -578,132 +532,6 @@ public partial class MainViewModel : ViewModelBase
         OnPropertyChanged(nameof(CanNextRecommendedPage));
         PreviousRecommendedPageCommand.NotifyCanExecuteChanged();
         NextRecommendedPageCommand.NotifyCanExecuteChanged();
-    }
-
-    private static int CalculateTrackGridColumns(double availableWidth) => availableWidth switch
-    {
-        < 1080 => 2,
-        < 1450 => 3,
-        < 1820 => 4,
-        _ => 5
-    };
-
-    public void UpdateNewSongsLayout(double availableWidth)
-    {
-        if (availableWidth <= 100)
-            return;
-
-        var cols = CalculateTrackGridColumns(availableWidth);
-
-        if (cols != NewSongsColumns || VisibleNewSongs.Count != cols * 3)
-        {
-            NewSongsColumns = cols;
-            RefreshVisibleNewSongs();
-        }
-    }
-
-    [RelayCommand(CanExecute = nameof(CanNextNewSongsPage))]
-    private void NextNewSongsPage()
-    {
-        if (_newSongsPageIndex >= NewSongsTotalPages - 1)
-            return;
-
-        _newSongsPageIndex++;
-        RefreshVisibleNewSongs();
-    }
-
-    [RelayCommand(CanExecute = nameof(CanPreviousNewSongsPage))]
-    private void PreviousNewSongsPage()
-    {
-        if (_newSongsPageIndex <= 0)
-            return;
-
-        _newSongsPageIndex--;
-        RefreshVisibleNewSongs();
-    }
-
-    private void RefreshVisibleNewSongs()
-    {
-        _newSongsPageIndex = Math.Clamp(_newSongsPageIndex, 0, NewSongsTotalPages - 1);
-
-        VisibleNewSongs.Clear();
-        if (NewSongs.Count > 0)
-        {
-            var pageSize = NewSongsPageSize;
-            var start = NewSongs.Count <= pageSize
-                ? 0
-                : Math.Min(_newSongsPageIndex * pageSize, NewSongs.Count - pageSize);
-
-            for (var i = 0; i < pageSize; i++)
-            {
-                var index = (start + i) % NewSongs.Count;
-                VisibleNewSongs.Add(NewSongs[index]);
-            }
-        }
-
-        OnPropertyChanged(nameof(CanPreviousNewSongsPage));
-        OnPropertyChanged(nameof(CanNextNewSongsPage));
-        PreviousNewSongsPageCommand.NotifyCanExecuteChanged();
-        NextNewSongsPageCommand.NotifyCanExecuteChanged();
-    }
-
-    public void UpdateHiddenGemsLayout(double availableWidth)
-    {
-        if (availableWidth <= 100)
-            return;
-
-        var cols = CalculateTrackGridColumns(availableWidth);
-
-        if (cols != HiddenGemsColumns || VisibleHiddenGems.Count != cols * 3)
-        {
-            HiddenGemsColumns = cols;
-            RefreshVisibleHiddenGems();
-        }
-    }
-
-    [RelayCommand(CanExecute = nameof(CanNextHiddenGemsPage))]
-    private void NextHiddenGemsPage()
-    {
-        if (_hiddenGemsPageIndex >= HiddenGemsTotalPages - 1)
-            return;
-
-        _hiddenGemsPageIndex++;
-        RefreshVisibleHiddenGems();
-    }
-
-    [RelayCommand(CanExecute = nameof(CanPreviousHiddenGemsPage))]
-    private void PreviousHiddenGemsPage()
-    {
-        if (_hiddenGemsPageIndex <= 0)
-            return;
-
-        _hiddenGemsPageIndex--;
-        RefreshVisibleHiddenGems();
-    }
-
-    private void RefreshVisibleHiddenGems()
-    {
-        _hiddenGemsPageIndex = Math.Clamp(_hiddenGemsPageIndex, 0, HiddenGemsTotalPages - 1);
-
-        VisibleHiddenGems.Clear();
-        if (HiddenGems.Count > 0)
-        {
-            var pageSize = HiddenGemsPageSize;
-            var start = HiddenGems.Count <= pageSize
-                ? 0
-                : Math.Min(_hiddenGemsPageIndex * pageSize, HiddenGems.Count - pageSize);
-
-            for (var i = 0; i < pageSize; i++)
-            {
-                var index = (start + i) % HiddenGems.Count;
-                VisibleHiddenGems.Add(HiddenGems[index]);
-            }
-        }
-
-        OnPropertyChanged(nameof(CanPreviousHiddenGemsPage));
-        OnPropertyChanged(nameof(CanNextHiddenGemsPage));
-        PreviousHiddenGemsPageCommand.NotifyCanExecuteChanged();
-        NextHiddenGemsPageCommand.NotifyCanExecuteChanged();
     }
 
     private static List<TrackItem> CreateHiddenGems() =>
@@ -905,10 +733,8 @@ public partial class MainViewModel : ViewModelBase
             item.IsPlaying = false;
         foreach (var item in PlayQueue)
             item.IsPlaying = false;
-        foreach (var item in NewSongs)
-            item.IsPlaying = false;
-        foreach (var item in HiddenGems)
-            item.IsPlaying = false;
+        NewSongsSection.ClearPlayingState();
+        HiddenGemsSection.ClearPlayingState();
 
         track.IsPlaying = true;
         CurrentTrack = track;
