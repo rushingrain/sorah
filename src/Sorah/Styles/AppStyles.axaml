@@ -13,6 +13,22 @@
     <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
   </Style>
 
+  <!-- Global ToolTip Style (placed after TextBlock so white foreground overrides #2C323B) -->
+  <Style Selector="ToolTip">
+    <Setter Property="Background" Value="#232933" />
+    <Setter Property="Foreground" Value="#FFFFFF" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="Padding" Value="8,4" />
+    <Setter Property="FontSize" Value="12" />
+    <Style Selector="^ /template/ ContentPresenter">
+      <Setter Property="Foreground" Value="#FFFFFF" />
+    </Style>
+    <Style Selector="^ TextBlock">
+      <Setter Property="Foreground" Value="#FFFFFF" />
+    </Style>
+  </Style>
+
   <Style Selector="TextBlock.tnum">
     <Setter Property="FontFeatures" Value="tnum" />
   </Style>
@@ -820,5 +836,174 @@
   <Style Selector="Button.quick-entry-btn:pressed Border.quick-entry-card">
     <Setter Property="BoxShadow" Value="0 2 8 0 #12000000" />
     <Setter Property="RenderTransform" Value="translate(0px, 0px)" />
+  </Style>
+
+  <!-- Immersive Lyrics View: Pure-icon collapse button (no border/bg, brightens on hover) -->
+  <Style Selector="Button.immersive-close">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Width" Value="34" />
+    <Setter Property="Height" Value="34" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Opacity" Value="0.72" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Style Selector="^ PathIcon">
+      <Setter Property="Foreground" Value="#FFFFFF" />
+    </Style>
+    <Style Selector="^:pointerover">
+      <Setter Property="Opacity" Value="1.0" />
+    </Style>
+    <Style Selector="^:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="^:pressed /template/ ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+  </Style>
+
+  <!-- Immersive Lyrics Lines -->
+  <Style Selector="TextBlock.lyric-line">
+    <Setter Property="FontSize" Value="19" />
+    <Setter Property="FontWeight" Value="Normal" />
+    <Setter Property="Foreground" Value="#88FFFFFF" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <DoubleTransition Property="FontSize" Duration="0:0:0.18" />
+        <BrushTransition Property="Foreground" Duration="0:0:0.18" />
+      </Transitions>
+    </Setter>
+    <Style Selector="^.scroll-focused">
+      <Setter Property="FontWeight" Value="Medium" />
+      <Setter Property="Foreground" Value="#F2FFFFFF" />
+    </Style>
+    <Style Selector="^.current">
+      <Setter Property="FontSize" Value="24" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="#FFFFFF" />
+    </Style>
+  </Style>
+
+  <!-- Immersive Lyrics Scroll Seek Bubble (compact, transparent with border, muted -> bright on hover) -->
+  <Style Selector="Button.lyric-seek-pill">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="#55FFFFFF" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="11" />
+    <Setter Property="Height" Value="22" />
+    <Setter Property="Padding" Value="7,0" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Style Selector="^ PathIcon">
+      <Setter Property="Foreground" Value="#A6FFFFFF" />
+    </Style>
+    <Style Selector="^ TextBlock">
+      <Setter Property="Foreground" Value="#A6FFFFFF" />
+    </Style>
+    <Style Selector="^:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#14FFFFFF" />
+      <Setter Property="BorderBrush" Value="#CCFFFFFF" />
+    </Style>
+    <Style Selector="^:pointerover PathIcon">
+      <Setter Property="Foreground" Value="#FFFFFF" />
+    </Style>
+    <Style Selector="^:pointerover TextBlock">
+      <Setter Property="Foreground" Value="#FFFFFF" />
+    </Style>
+    <Style Selector="^:pressed /template/ ContentPresenter">
+      <Setter Property="Background" Value="#24FFFFFF" />
+    </Style>
+  </Style>
+
+  <!-- Base defaults for BottomPlayerBar elements overridden in .immersive (never set inline LocalValue!) -->
+  <Style Selector="Border.player-bar-surface">
+    <Setter Property="Background" Value="{DynamicResource SurfaceWindowBrush}" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0,1,0,0" />
+  </Style>
+  <Style Selector="Border.progress-chorus-marker">
+    <Setter Property="Background" Value="#551677FF" />
+  </Style>
+  <Style Selector="TextBlock.player-song-artist">
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+  </Style>
+
+  <!-- BottomPlayerBar Adaptive Translucent Dark Surface + White-Text Theme when Immersive Lyrics View is Open -->
+  <Style Selector="controls|BottomPlayerBarView.immersive">
+    <Style Selector="^ Border.player-bar-surface">
+      <Setter Property="Background" Value="#2C000000" />
+      <Setter Property="BorderBrush" Value="#1AFFFFFF" />
+      <Setter Property="BorderThickness" Value="0,1,0,0" />
+    </Style>
+    <Style Selector="^ Border.progress-chorus-marker">
+      <Setter Property="Background" Value="#55FFFFFF" />
+    </Style>
+    <Style Selector="^ TextBlock.player-song-title">
+      <Setter Property="Foreground" Value="#FFFFFF" />
+    </Style>
+    <Style Selector="^ TextBlock.player-song-artist">
+      <Setter Property="Foreground" Value="#B3FFFFFF" />
+    </Style>
+    <Style Selector="^ Button.player-icon">
+      <Setter Property="Foreground" Value="#CCFFFFFF" />
+    </Style>
+    <Style Selector="^ Button.player-icon PathIcon">
+      <Setter Property="Foreground" Value="#CCFFFFFF" />
+    </Style>
+    <Style Selector="^ Button.player-icon TextBlock">
+      <Setter Property="Foreground" Value="#CCFFFFFF" />
+    </Style>
+    <Style Selector="^ Button.player-icon:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="#FFFFFF" />
+    </Style>
+    <Style Selector="^ Button.player-icon:pointerover PathIcon">
+      <Setter Property="Foreground" Value="#FFFFFF" />
+    </Style>
+    <Style Selector="^ Button.player-icon:pointerover TextBlock">
+      <Setter Property="Foreground" Value="#FFFFFF" />
+    </Style>
+    <Style Selector="^ Button.player-icon:pressed /template/ ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="#FFFFFF" />
+    </Style>
+    <Style Selector="^ PathIcon.heart-liked">
+      <Setter Property="Foreground" Value="{DynamicResource BadgeDangerBrush}" />
+    </Style>
+    <Style Selector="^ Button.player-icon:pointerover PathIcon.heart-liked">
+      <Setter Property="Foreground" Value="{DynamicResource BadgeDangerBrush}" />
+    </Style>
+    <Style Selector="^ Button.play-primary">
+      <Setter Property="Background" Value="#2EFFFFFF" />
+    </Style>
+    <Style Selector="^ Button.play-primary:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#48FFFFFF" />
+    </Style>
+    <Style Selector="^ Border.badge-freevip">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="#99FFFFFF" />
+    </Style>
+    <Style Selector="^ Border.badge-freevip TextBlock">
+      <Setter Property="Foreground" Value="#EEFFFFFF" />
+    </Style>
+    <Style Selector="^ Border.player-quality-badge">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="#99FFFFFF" />
+    </Style>
+    <Style Selector="^ Border.player-quality-badge TextBlock">
+      <Setter Property="Foreground" Value="#EEFFFFFF" />
+    </Style>
+  </Style>
+
+  <!-- ToolTip text must stay white: tooltips are logical children of their buttons, so
+       button descendant rules (e.g. Button.player-icon:pointerover TextBlock) would otherwise
+       leak into them. Triggered (:open) + last in file => always wins. -->
+  <Style Selector="ToolTip:open /template/ ContentPresenter">
+    <Setter Property="Foreground" Value="#FFFFFF" />
+  </Style>
+  <Style Selector="ToolTip:open TextBlock">
+    <Setter Property="Foreground" Value="#FFFFFF" />
   </Style>
 </Styles>

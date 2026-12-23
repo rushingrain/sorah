@@ -39,15 +39,14 @@
         <pages:DiscoverPageView IsVisible="{Binding IsDiscoverPage}" />
         <pages:LibraryPageView IsVisible="{Binding IsLibraryPage}" />
         <pages:TrackListPageView IsVisible="{Binding IsTrackListPage}" />
-
-        <!-- Right 360px Queue Drawer Overlay (animated slide) -->
-        <controls:QueueDrawerView Classes.open="{Binding IsQueueDrawerOpen}"
-                                  IsHitTestVisible="{Binding IsQueueDrawerOpen}" />
       </Grid>
     </Grid>
 
-    <!-- Row 2: Top-Edge Progress Bar + 3-Segment Bottom Player Bar -->
-    <controls:BottomPlayerBarView x:Name="BottomPlayerBar" Grid.Row="2" />
+    <!-- Row 2: Top-Edge Progress Bar + 3-Segment Bottom Player Bar (layered above ImmersivePlayerView) -->
+    <controls:BottomPlayerBarView x:Name="BottomPlayerBar"
+                                  Grid.Row="2"
+                                  ZIndex="35"
+                                  Classes.immersive="{Binding IsImmersivePlayerOpen}" />
 
     <!-- In-Window Floating Overlays (stay attached to Sorah window on app switch) -->
     <Grid Grid.Row="0" Grid.RowSpan="3" ZIndex="20">
@@ -200,5 +199,13 @@
                                   Grid.RowSpan="3"
                                   ZIndex="30"
                                   IsVisible="{Binding IsImmersivePlayerOpen}" />
+
+    <!-- Right 360px Queue Drawer Overlay (above ImmersivePlayerView, below BottomPlayerBarView) -->
+    <Grid Grid.Row="1"
+          ZIndex="32"
+          ClipToBounds="True"
+          IsHitTestVisible="{Binding IsQueueDrawerOpen}">
+      <controls:QueueDrawerView Classes.open="{Binding IsQueueDrawerOpen}" />
+    </Grid>
   </Grid>
 </Window>

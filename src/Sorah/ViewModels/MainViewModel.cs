@@ -2,9 +2,14 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading;
+using Avalonia.Media;
+using Avalonia.Media.Imaging;
+using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Sorah.Models;
+using Sorah.Services;
 
 namespace Sorah.ViewModels;
 
@@ -106,8 +111,28 @@ public partial class MainViewModel : ViewModelBase
     public bool IsLibraryRadioTab => SelectedLibraryTab == "场景与电台";
 
     // Bottom Player & Overlays
+    private TimeSpan _totalDuration = TimeSpan.FromSeconds(269);
+    private int _coverLoadVersion;
+    private CancellationTokenSource? _coverLoadCts;
+
     [ObservableProperty]
     public partial TrackItem CurrentTrack { get; set; }
+
+    [ObservableProperty]
+    public partial Bitmap? CurrentTrackCoverBitmap { get; set; }
+
+    [ObservableProperty]
+    public partial ImmersivePalette ImmersivePalette { get; set; } = CoverColorExtractor.CreateImmersivePalette("#1677FF");
+
+    partial void OnCurrentTrackChanged(TrackItem value)
+    {
+        if (value is null)
+            return;
+
+        ImmersivePalette = CoverColorExtractor.CreateImmersivePalette(value.CoverHex);
+        _totalDuration = ParseDuration(value.DurationText);
+        _ = LoadCurrentTrackCoverAsync(value);
+    }
 
     [ObservableProperty]
     public partial bool IsPlaying { get; set; } = true;
@@ -115,11 +140,18 @@ public partial class MainViewModel : ViewModelBase
     [ObservableProperty]
     public partial double ProgressPercent { get; set; } = 36.0;
 
-    [ObservableProperty]
-    public partial string CurrentTimeText { get; set; } = "01:24";
+    partial void OnProgressPercentChanged(double value)
+    {
+        var current = TimeSpan.FromSeconds(_totalDuration.TotalSeconds * Math.Clamp(value, 0.0, 100.0) / 100.0);
+        CurrentTimeText = $"{(int)current.TotalMinutes:D2}:{current.Seconds:D2}";
+        UpdateActiveLyricByTime(current);
+    }
 
     [ObservableProperty]
-    public partial string TotalTimeText { get; set; } = "03:58";
+    public partial string CurrentTimeText { get; set; } = "01:36";
+
+    [ObservableProperty]
+    public partial string TotalTimeText { get; set; } = "04:29";
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsListLoopMode))]
@@ -329,20 +361,26 @@ public partial class MainViewModel : ViewModelBase
     public ObservableCollection<TrackItem> HiddenGems { get; } = [];
     public ObservableCollection<TrackItem> PlayQueue { get; } = [];
 
-    public ObservableCollection<string> SampleLyrics { get; } =
+    public ObservableCollection<LyricLine> SampleLyrics { get; } =
     [
-        "故事的小黄花",
-        "从出生那年就飘着",
-        "童年的荡秋千",
-        "随记忆一直晃到现在",
-        "Re So So Si Do Si La",
-        "So La Si Si Si Si La Si La So",
-        "吹着前奏望着天空",
-        "我想起花瓣试着掉落",
-        "为你翘课的那一天",
-        "花落的那一天",
-        "教室的那一间",
-        "我怎么看不见"
+        new() { Timestamp = TimeSpan.FromSeconds(18), Text = "故事的小黄花" },
+        new() { Timestamp = TimeSpan.FromSeconds(24), Text = "从出生那年就飘着" },
+        new() { Timestamp = TimeSpan.FromSeconds(30), Text = "童年的荡秋千" },
+        new() { Timestamp = TimeSpan.FromSeconds(36), Text = "随记忆一直晃到现在" },
+        new() { Timestamp = TimeSpan.FromSeconds(44), Text = "Re So So Si Do Si La" },
+        new() { Timestamp = TimeSpan.FromSeconds(52), Text = "So La Si Si Si Si La Si La So" },
+        new() { Timestamp = TimeSpan.FromSeconds(60), Text = "吹着前奏望着天空" },
+        new() { Timestamp = TimeSpan.FromSeconds(68), Text = "我想起花瓣试着掉落" },
+        new() { Timestamp = TimeSpan.FromSeconds(78), Text = "为你翘课的那一天" },
+        new() { Timestamp = TimeSpan.FromSeconds(86), Text = "花落的那一天" },
+        new() { Timestamp = TimeSpan.FromSeconds(94), Text = "教室的那一间" },
+        new() { Timestamp = TimeSpan.FromSeconds(102), Text = "我怎么看不见" },
+        new() { Timestamp = TimeSpan.FromSeconds(110), Text = "消失的下雨天 我好想再淋一遍" },
+        new() { Timestamp = TimeSpan.FromSeconds(120), Text = "没想到失去的勇气我还留着" },
+        new() { Timestamp = TimeSpan.FromSeconds(130), Text = "好想再问一遍 你会等待还是离开" },
+        new() { Timestamp = TimeSpan.FromSeconds(142), Text = "刮风这天 我试过握着你手" },
+        new() { Timestamp = TimeSpan.FromSeconds(150), Text = "但偏偏 雨渐渐 大到我看你不见" },
+        new() { Timestamp = TimeSpan.FromSeconds(158), Text = "还要多久 我才能在你身边" }
     ];
 
     public ObservableCollection<string> SampleComments { get; } =
@@ -378,10 +416,92 @@ public partial class MainViewModel : ViewModelBase
 
         CurrentTrack = CurrentTracks[0];
         CurrentTrack.IsPlaying = true;
+        TotalTimeText = CurrentTrack.DurationText;
+        OnProgressPercentChanged(ProgressPercent);
 
         RefreshVisibleRecommendedPlaylists();
         RefreshVisibleNewSongs();
         RefreshVisibleHiddenGems();
+    }
+
+    private async System.Threading.Tasks.Task LoadCurrentTrackCoverAsync(TrackItem track)
+    {
+        var version = ++_coverLoadVersion;
+        _coverLoadCts?.Cancel();
+        _coverLoadCts?.Dispose();
+        _coverLoadCts = null;
+
+        if (string.IsNullOrWhiteSpace(track.CoverUrl))
+        {
+            CurrentTrackCoverBitmap = null;
+            return;
+        }
+
+        var cts = new CancellationTokenSource();
+        _coverLoadCts = cts;
+        var token = cts.Token;
+
+        LoadedCover? loaded;
+        try
+        {
+            loaded = await CoverImageLoader.LoadAsync(track.CoverUrl, token).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException)
+        {
+            return;
+        }
+
+        Dispatcher.UIThread.Post(() =>
+        {
+            if (version != _coverLoadVersion || token.IsCancellationRequested)
+                return;
+
+            if (loaded is not null)
+            {
+                CurrentTrackCoverBitmap = loaded.Bitmap;
+                ImmersivePalette = CoverColorExtractor.BuildPalette(loaded.ColorSpec);
+            }
+            else
+            {
+                CurrentTrackCoverBitmap = null;
+            }
+        });
+    }
+
+    private void UpdateActiveLyricByTime(TimeSpan currentTime)
+    {
+        if (SampleLyrics.Count == 0)
+            return;
+
+        var activeIndex = -1;
+        for (var i = 0; i < SampleLyrics.Count; i++)
+        {
+            if (SampleLyrics[i].Timestamp <= currentTime)
+                activeIndex = i;
+            else
+                break;
+        }
+
+        for (var i = 0; i < SampleLyrics.Count; i++)
+        {
+            SampleLyrics[i].IsCurrent = i == activeIndex;
+        }
+    }
+
+    private static TimeSpan ParseDuration(string? durationText)
+    {
+        if (!string.IsNullOrWhiteSpace(durationText))
+        {
+            var parts = durationText.Split(':');
+            if (parts.Length == 2
+                && int.TryParse(parts[0], out var minutes)
+                && int.TryParse(parts[1], out var seconds))
+            {
+                return new TimeSpan(0, minutes, seconds);
+            }
+        }
+
+        return TimeSpan.FromSeconds(269);
     }
 
     public void UpdatePlaylistLayout(double availableWidth)
@@ -648,14 +768,14 @@ public partial class MainViewModel : ViewModelBase
 
     private static List<TrackItem> CreateSampleTracks() =>
     [
-        new() { Index = 1, Title = "晴天", Artist = "周杰伦", Album = "叶惠美", DurationText = "04:29", CoverHex = "#1677FF", IsVip = true, WhiteTag = "原唱", HighlightTag = "最近爱听", IsFreeVipQuality = true, QualityBadge = "SQ", HasMv = true, IsLiked = true },
-        new() { Index = 2, Title = "七里香", Artist = "周杰伦", Album = "七里香", DurationText = "04:59", CoverHex = "#00B42A", IsVip = true, WhiteTag = "试听", HighlightTag = "万人评论", QualityBadge = "Hi-Res", HasMv = true, IsLiked = true },
-        new() { Index = 3, Title = "富士山下", Artist = "陈奕迅", Album = "What's Going On...?", DurationText = "04:19", CoverHex = "#722ED1", WhiteTag = "原唱", IsFreeVipQuality = true, QualityBadge = "SQ", HasMv = true },
-        new() { Index = 4, Title = "凄美地", Artist = "郭顶", Album = "飞行器的执行周期", DurationText = "04:10", CoverHex = "#2F54EB", HighlightTag = "万人评论", QualityBadge = "HQ", HasMv = false, IsLiked = true },
-        new() { Index = 5, Title = "海阔天空", Artist = "Beyond", Album = "乐与怒", DurationText = "05:26", CoverHex = "#FA8C16", WhiteTag = "原唱", HighlightTag = "最近爱听", IsFreeVipQuality = true, QualityBadge = "SQ", HasMv = true },
-        new() { Index = 6, Title = "起风了", Artist = "买辣椒也用券", Album = "起风了", DurationText = "05:25", CoverHex = "#13C2C2", WhiteTag = "试听", QualityBadge = "HQ", HasMv = false },
-        new() { Index = 7, Title = "稻香", Artist = "周杰伦", Album = "魔杰座", DurationText = "03:43", CoverHex = "#52C41A", IsVip = true, HighlightTag = "万人评论", QualityBadge = "SQ", HasMv = true },
-        new() { Index = 8, Title = "若把你", Artist = "Kirsty刘瑾睿", Album = "若把你", DurationText = "03:54", CoverHex = "#EB2F96", WhiteTag = "原唱", IsFreeVipQuality = true, QualityBadge = "HQ", HasMv = false }
+        new() { Index = 1, Title = "晴天", Artist = "周杰伦", Album = "叶惠美", DurationText = "04:29", CoverHex = "#1677FF", CoverUrl = "http://imge.kugou.com/stdmusic/400/20241212/20241212154204568495.jpg", IsVip = true, WhiteTag = "原唱", HighlightTag = "最近爱听", IsFreeVipQuality = true, QualityBadge = "SQ", HasMv = true, IsLiked = true },
+        new() { Index = 2, Title = "七里香", Artist = "周杰伦", Album = "七里香", DurationText = "04:59", CoverHex = "#00B42A", CoverUrl = "http://imge.kugou.com/stdmusic/400/20251212/20251212182145183539.jpg", IsVip = true, WhiteTag = "试听", HighlightTag = "万人评论", QualityBadge = "Hi-Res", HasMv = true, IsLiked = true },
+        new() { Index = 3, Title = "富士山下", Artist = "陈奕迅", Album = "What's Going On...?", DurationText = "04:19", CoverHex = "#722ED1", CoverUrl = "http://imge.kugou.com/stdmusic/400/20241212/20241212154204568495.jpg", WhiteTag = "原唱", IsFreeVipQuality = true, QualityBadge = "SQ", HasMv = true },
+        new() { Index = 4, Title = "凄美地", Artist = "郭顶", Album = "飞行器的执行周期", DurationText = "04:10", CoverHex = "#2F54EB", CoverUrl = "http://imge.kugou.com/stdmusic/400/20251212/20251212182145183539.jpg", HighlightTag = "万人评论", QualityBadge = "HQ", HasMv = false, IsLiked = true },
+        new() { Index = 5, Title = "海阔天空", Artist = "Beyond", Album = "乐与怒", DurationText = "05:26", CoverHex = "#FA8C16", CoverUrl = "http://imge.kugou.com/stdmusic/400/20241212/20241212154204568495.jpg", WhiteTag = "原唱", HighlightTag = "最近爱听", IsFreeVipQuality = true, QualityBadge = "SQ", HasMv = true },
+        new() { Index = 6, Title = "起风了", Artist = "买辣椒也用券", Album = "起风了", DurationText = "05:25", CoverHex = "#13C2C2", CoverUrl = "http://imge.kugou.com/stdmusic/400/20251212/20251212182145183539.jpg", WhiteTag = "试听", QualityBadge = "HQ", HasMv = false },
+        new() { Index = 7, Title = "稻香", Artist = "周杰伦", Album = "魔杰座", DurationText = "03:43", CoverHex = "#52C41A", CoverUrl = "http://imge.kugou.com/stdmusic/400/20241212/20241212154204568495.jpg", IsVip = true, HighlightTag = "万人评论", QualityBadge = "SQ", HasMv = true },
+        new() { Index = 8, Title = "若把你", Artist = "Kirsty刘瑾睿", Album = "若把你", DurationText = "03:54", CoverHex = "#EB2F96", CoverUrl = "http://imge.kugou.com/stdmusic/400/20251212/20251212182145183539.jpg", WhiteTag = "原唱", IsFreeVipQuality = true, QualityBadge = "HQ", HasMv = false }
     ];
 
     [RelayCommand]
@@ -795,6 +915,7 @@ public partial class MainViewModel : ViewModelBase
         TotalTimeText = track.DurationText;
         CurrentTimeText = "00:00";
         ProgressPercent = 0;
+        UpdateActiveLyricByTime(TimeSpan.Zero);
         IsPlaying = true;
     }
 

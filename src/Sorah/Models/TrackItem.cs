@@ -13,6 +13,7 @@ public partial class TrackItem : ObservableObject
     public required string Album { get; init; }
     public required string DurationText { get; init; }
     public required string CoverHex { get; init; }
+    public string? CoverUrl { get; init; }
     public bool IsVip { get; init; }
     public bool IsFreeVipQuality { get; init; }
     public string QualityBadge { get; init; } = "HQ";

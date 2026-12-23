@@ -4,6 +4,7 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Threading;
+using Sorah.ViewModels;
 
 namespace Sorah.Views.Controls;
 
@@ -33,6 +34,9 @@ public partial class BottomPlayerBarView : UserControl
 
     private void OnProgressHoverEntered(object? sender, PointerEventArgs e)
     {
+        if (DataContext is MainViewModel { IsImmersivePlayerOpen: true })
+            return;
+
         ProgressTopShadow.IsVisible = true;
         HoverTimePill.IsVisible = true;
         UpdateHoverTimePillPosition();

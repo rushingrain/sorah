@@ -75,6 +75,7 @@
           PointerExited="OnProgressHoverExited">
       <Slider x:Name="ProgressSlider"
               Theme="{StaticResource PlaybackProgressSliderTheme}"
+              Classes.immersive="{Binding IsImmersivePlayerOpen}"
               Minimum="0"
               Maximum="100"
               Value="{Binding ProgressPercent}"
@@ -82,22 +83,22 @@
               VerticalAlignment="Center"
               ClipToBounds="False" />
       <!-- Chorus highlight marker (歌曲高潮部分示例区间) -->
-      <Border Height="3"
+      <Border Classes="progress-chorus-marker"
+              Height="3"
               Width="96"
               HorizontalAlignment="Center"
               Margin="80,0,0,0"
               VerticalAlignment="Center"
-              Background="#551677FF"
               IsHitTestVisible="False" />
     </Grid>
 
     <!-- Main 76px 3-Segment Control Surface -->
-    <Border Grid.Row="1"
+    <Border Classes="player-bar-surface"
+            Grid.Row="1"
             Height="76"
-            Background="{DynamicResource SurfaceWindowBrush}"
             Padding="28,0">
       <Grid ColumnDefinitions="*,Auto,*">
-        <!-- Left Segment: Cover, Song & Artist, Heart, Comment -->
+        <!-- Left Segment: Cover (hidden in immersive mode), Song & Artist, Heart, Comment -->
         <StackPanel Grid.Column="0"
                     Orientation="Horizontal"
                     Spacing="12"
@@ -107,20 +108,28 @@
                   Background="Transparent"
                   Cursor="Hand"
                   ToolTip.Tip="展开沉浸播放页"
+                  IsVisible="{Binding !IsImmersivePlayerOpen}"
                   Command="{Binding ToggleImmersivePlayerCommand}">
             <Border Width="52"
                     Height="52"
                     CornerRadius="4"
+                    ClipToBounds="True"
                     Background="{Binding CurrentTrack.CoverHex}">
-              <PathIcon Data="{StaticResource IconMusicNote}"
-                        Width="20" Height="20"
-                        Foreground="#DDFFFFFF" />
+              <Grid>
+                <PathIcon Data="{StaticResource IconMusicNote}"
+                          Width="20" Height="20"
+                          Foreground="#DDFFFFFF" />
+                <Image Source="{Binding CurrentTrackCoverBitmap}"
+                       Stretch="UniformToFill"
+                       IsVisible="{Binding CurrentTrackCoverBitmap, Converter={x:Static ObjectConverters.IsNotNull}}" />
+              </Grid>
             </Border>
           </Button>
 
           <StackPanel VerticalAlignment="Center" Spacing="4" MaxWidth="220">
             <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
-              <TextBlock Text="{Binding CurrentTrack.Title}"
+              <TextBlock Classes="player-song-title"
+                         Text="{Binding CurrentTrack.Title}"
                          FontSize="15.5"
                          FontWeight="Medium"
                          TextTrimming="CharacterEllipsis"
@@ -131,9 +140,9 @@
                 <TextBlock Text="免VIP" />
               </Border>
             </StackPanel>
-            <TextBlock Text="{Binding CurrentTrack.Artist}"
+            <TextBlock Classes="player-song-artist"
+                       Text="{Binding CurrentTrack.Artist}"
                        FontSize="13"
-                       Foreground="{DynamicResource TextSecondaryBrush}"
                        TextTrimming="CharacterEllipsis" />
           </StackPanel>
 
@@ -146,7 +155,8 @@
                 <PathIcon Data="{StaticResource IconHeart}"
                           Width="16" Height="16"
                           IsVisible="{Binding !CurrentTrack.IsLiked}" />
-                <PathIcon Data="{StaticResource IconHeartFilled}"
+                <PathIcon Classes="heart-liked"
+                          Data="{StaticResource IconHeartFilled}"
                           Width="16" Height="16"
                           Foreground="{DynamicResource BadgeDangerBrush}"
                           IsVisible="{Binding CurrentTrack.IsLiked}" />
@@ -154,8 +164,7 @@
             </Button>
 
             <Button Classes="player-icon"
-                    ToolTip.Tip="歌曲评论"
-                    Command="{Binding ToggleImmersivePlayerCommand}">
+                    ToolTip.Tip="歌曲评论">
               <PathIcon Data="{StaticResource IconComment}" Width="16" Height="16" />
             </Button>
           </StackPanel>
@@ -241,8 +250,7 @@
           </Button>
 
           <Button Classes="player-icon"
-                  ToolTip.Tip="歌词"
-                  Command="{Binding ToggleImmersivePlayerCommand}">
+                  ToolTip.Tip="桌面歌词">
             <TextBlock Text="词"
                        FontSize="15.5"
                        FontWeight="Medium"

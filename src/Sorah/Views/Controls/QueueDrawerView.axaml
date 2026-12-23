@@ -6,6 +6,7 @@
              x:DataType="vm:MainViewModel">
   <Border Width="360"
           HorizontalAlignment="Right"
+          CornerRadius="8,0,0,8"
           Background="{DynamicResource SurfaceWindowBrush}"
           BorderThickness="0"
           BoxShadow="-8 0 28 0 #22000000">

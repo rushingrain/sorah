@@ -99,6 +99,12 @@
     <Style Selector="^:pointerover /template/ RepeatButton#PART_IncreaseButton">
       <Setter Property="Padding" Value="0,6.5,0,6.5" />
     </Style>
+    <Style Selector="^.immersive /template/ RepeatButton#PART_DecreaseButton">
+      <Setter Property="Background" Value="#EEFFFFFF" />
+    </Style>
+    <Style Selector="^.immersive /template/ RepeatButton#PART_IncreaseButton">
+      <Setter Property="Background" Value="#33FFFFFF" />
+    </Style>
   </ControlTheme>
 
   <!-- Vertical Volume Slider inside Hover Popup -->
