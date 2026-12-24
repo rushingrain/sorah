@@ -1,0 +1,79 @@
+using System;
+using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Interactivity;
+using Avalonia.VisualTree;
+using Sorah.ViewModels;
+
+namespace Sorah.Views.Controls;
+
+public partial class TopBarView : UserControl
+{
+    public TopBarView()
+    {
+        InitializeComponent();
+    }
+
+    public Control SearchAnchor => SearchBox;
+    public Control AccountAnchor => AccountTriggerButton;
+
+    public event EventHandler? SearchOpenRequested;
+    public event EventHandler? SearchCloseRequested;
+    public event EventHandler? AccountToggleRequested;
+
+    private void OnDragSurfacePointerPressed(object? sender, PointerPressedEventArgs e)
+    {
+        if (!e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
+            return;
+
+        if (e.Source is Control source && source.FindAncestorOfType<Button>() is not null)
+            return;
+
+        if (e.Source is Control tbSource && tbSource.FindAncestorOfType<TextBox>() is not null)
+            return;
+
+        if (TopLevel.GetTopLevel(this) is not Window window)
+            return;
+
+        if (e.ClickCount == 2)
+        {
+            window.WindowState = window.WindowState == WindowState.Maximized
+                ? WindowState.Normal
+                : WindowState.Maximized;
+        }
+        else
+        {
+            window.BeginMoveDrag(e);
+        }
+    }
+
+    private void OnSearchBoxGotFocus(object? sender, FocusChangedEventArgs e)
+    {
+        SearchOpenRequested?.Invoke(this, EventArgs.Empty);
+    }
+
+    private void OnSearchBoxPointerPressed(object? sender, PointerPressedEventArgs e)
+    {
+        SearchOpenRequested?.Invoke(this, EventArgs.Empty);
+    }
+
+    private void OnSearchBoxKeyDown(object? sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Enter && DataContext is MainViewModel vm)
+        {
+            vm.SubmitSearchCommand.Execute(null);
+            SearchCloseRequested?.Invoke(this, EventArgs.Empty);
+            TopLevel.GetTopLevel(this)?.FocusManager?.Focus(null);
+        }
+        else if (e.Key == Key.Escape)
+        {
+            SearchCloseRequested?.Invoke(this, EventArgs.Empty);
+            TopLevel.GetTopLevel(this)?.FocusManager?.Focus(null);
+        }
+    }
+
+    private void OnAccountTriggerClicked(object? sender, RoutedEventArgs e)
+    {
+        AccountToggleRequested?.Invoke(this, EventArgs.Empty);
+    }
+}

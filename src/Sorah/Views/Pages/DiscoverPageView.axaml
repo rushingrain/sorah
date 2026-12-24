@@ -1,0 +1,500 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Sorah.ViewModels"
+             xmlns:models="using:Sorah.Models"
+             x:Class="Sorah.Views.Pages.DiscoverPageView"
+             x:DataType="vm:MainViewModel">
+  <ScrollViewer Classes="hover-scroll" VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="0,20,0,28" Spacing="26">
+      <!-- Page Header -->
+      <StackPanel Margin="38,0" Spacing="4">
+        <TextBlock Text="每天听点儿好音乐" FontSize="22" FontWeight="SemiBold" />
+        <TextBlock Text="基于概念版发现流、每日推荐、曲风盲盒与 AI 免费听实时聚合"
+                   FontSize="12.5"
+                   Foreground="{DynamicResource TextSecondaryBrush}" />
+      </StackPanel>
+
+      <!-- 1. 顶部快捷入口 5 连卡 -->
+      <ItemsControl Margin="38,0,28,0" ItemsSource="{Binding QuickEntries}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <UniformGrid Columns="5" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="models:QuickEntryItem">
+            <Button Classes="quick-entry-btn"
+                    Margin="0,0,10,0"
+                    Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).NavigateCommand}"
+                    CommandParameter="{Binding TargetDestination}">
+              <Border Classes="quick-entry-card">
+                <StackPanel Spacing="8">
+                  <Grid ColumnDefinitions="*,Auto">
+                    <Border Grid.Column="0"
+                            Width="30" Height="30"
+                            CornerRadius="4"
+                            HorizontalAlignment="Left"
+                            Background="{Binding AccentHex}">
+                      <Grid>
+                        <PathIcon Data="{StaticResource IconContinuePlay}"
+                                  Width="15" Height="15"
+                                  Foreground="#FFFFFF"
+                                  IsVisible="{Binding IsContinueIcon}" />
+                        <PathIcon Data="{StaticResource IconCalendar}"
+                                  Width="15" Height="15"
+                                  Foreground="#FFFFFF"
+                                  IsVisible="{Binding IsDailyIcon}" />
+                        <PathIcon Data="{StaticResource IconRadio}"
+                                  Width="15" Height="15"
+                                  Foreground="#FFFFFF"
+                                  IsVisible="{Binding IsFmIcon}" />
+                        <PathIcon Data="{StaticResource IconBlindBox}"
+                                  Width="15" Height="15"
+                                  Foreground="#FFFFFF"
+                                  IsVisible="{Binding IsBlindBoxIcon}" />
+                        <PathIcon Data="{StaticResource IconSparkle}"
+                                  Width="15" Height="15"
+                                  Foreground="#FFFFFF"
+                                  IsVisible="{Binding IsAiIcon}" />
+                      </Grid>
+                    </Border>
+                    <Border Grid.Column="1"
+                            Background="{DynamicResource SurfaceWindowBrush}"
+                            CornerRadius="10"
+                            Padding="7,2"
+                            VerticalAlignment="Center">
+                      <TextBlock Text="{Binding BadgeText}"
+                                 FontSize="10"
+                                 FontWeight="Normal"
+                                 Foreground="{DynamicResource TextSecondaryBrush}" />
+                    </Border>
+                  </Grid>
+                  <TextBlock Text="{Binding Title}"
+                             FontSize="14"
+                             FontWeight="Medium" />
+                  <TextBlock Text="{Binding Subtitle}"
+                             FontSize="11.5"
+                             Foreground="{DynamicResource TextSecondaryBrush}"
+                             TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+              </Border>
+            </Button>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+
+      <!-- 2. 推荐歌单：单行分页 + 响应式尺寸 -->
+      <StackPanel Spacing="12">
+        <Button Classes="section-title-link"
+                Margin="38,0"
+                HorizontalAlignment="Left">
+          <StackPanel Orientation="Horizontal" Spacing="3" VerticalAlignment="Center">
+            <TextBlock Text="推荐歌单"
+                       FontSize="17"
+                       FontWeight="SemiBold"
+                       VerticalAlignment="Center" />
+            <PathIcon Data="{StaticResource IconChevronRight}"
+                      Width="11" Height="11"
+                      VerticalAlignment="Center"
+                      Margin="0,1,0,0" />
+          </StackPanel>
+        </Button>
+
+        <Grid ColumnDefinitions="38,*,38">
+          <Border Grid.Column="0"
+                  Classes="carousel-gutter"
+                  Background="Transparent"
+                  Height="{Binding PlaylistCoverSize}"
+                  VerticalAlignment="Top">
+            <Button Classes="carousel-nav"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Command="{Binding PreviousRecommendedPageCommand}"
+                    ToolTip.Tip="上一页">
+              <PathIcon Data="{StaticResource IconCarouselPrev}" Width="11" Height="34" />
+            </Button>
+          </Border>
+
+          <Border x:Name="PlaylistRowHost"
+                  Grid.Column="1"
+                  Background="Transparent">
+            <ItemsControl HorizontalAlignment="Center"
+                          ItemsSource="{Binding VisibleRecommendedPlaylists}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <StackPanel Orientation="Horizontal" Spacing="14" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="models:PlaylistSummary">
+                  <Button Classes="playlist-card"
+                          Width="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).PlaylistCoverSize}"
+                          Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).OpenPlaylistCommand}"
+                          CommandParameter="{Binding}">
+                    <StackPanel Spacing="7">
+                      <Border Width="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).PlaylistCoverSize}"
+                              Height="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).PlaylistCoverSize}"
+                              CornerRadius="4,4,0,0"
+                              ClipToBounds="True"
+                              Background="{Binding AccentHex}">
+                        <Grid>
+                          <PathIcon Data="{StaticResource IconMusicNote}"
+                                    Width="30" Height="30"
+                                    Foreground="#BBFFFFFF" />
+                          <StackPanel HorizontalAlignment="Left"
+                                      VerticalAlignment="Top"
+                                      Margin="8,6,0,0"
+                                      Orientation="Horizontal"
+                                      Spacing="3">
+                            <PathIcon Data="{StaticResource IconHeadphones}"
+                                      Width="11" Height="11"
+                                      Foreground="#FFFFFF"
+                                      VerticalAlignment="Center" />
+                            <TextBlock Classes="tnum"
+                                       Text="{Binding FormattedPlayCount}"
+                                       FontSize="11"
+                                       FontWeight="Medium"
+                                       Foreground="#FFFFFF"
+                                       VerticalAlignment="Center" />
+                          </StackPanel>
+                        </Grid>
+                      </Border>
+                      <TextBlock Text="{Binding Name}"
+                                 FontSize="14"
+                                 FontWeight="Medium"
+                                 Foreground="#1A1F27"
+                                 LineHeight="19"
+                                 TextWrapping="Wrap"
+                                 MaxLines="2"
+                                 TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                  </Button>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </Border>
+
+          <Border Grid.Column="2"
+                  Classes="carousel-gutter"
+                  Background="Transparent"
+                  Height="{Binding PlaylistCoverSize}"
+                  VerticalAlignment="Top">
+            <Button Classes="carousel-nav"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Command="{Binding NextRecommendedPageCommand}"
+                    ToolTip.Tip="下一页">
+              <PathIcon Data="{StaticResource IconCarouselNext}" Width="11" Height="34" />
+            </Button>
+          </Border>
+        </Grid>
+      </StackPanel>
+
+      <!-- 3. 新歌速递：三行多列分页 + 响应式列数 -->
+      <StackPanel Spacing="12">
+        <Button Classes="section-title-link"
+                Margin="38,0"
+                HorizontalAlignment="Left">
+          <StackPanel Orientation="Horizontal" Spacing="3" VerticalAlignment="Center">
+            <TextBlock Text="新歌速递"
+                       FontSize="17"
+                       FontWeight="SemiBold"
+                       VerticalAlignment="Center" />
+            <PathIcon Data="{StaticResource IconChevronRight}"
+                      Width="11" Height="11"
+                      VerticalAlignment="Center"
+                      Margin="0,1,0,0" />
+          </StackPanel>
+        </Button>
+
+        <Grid ColumnDefinitions="38,*,38">
+          <Border Grid.Column="0"
+                  Classes="carousel-gutter"
+                  Background="Transparent"
+                  VerticalAlignment="Stretch">
+            <Button Classes="carousel-nav"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Command="{Binding NewSongsSection.PreviousPageCommand}"
+                    ToolTip.Tip="上一页">
+              <PathIcon Data="{StaticResource IconCarouselPrev}" Width="11" Height="34" />
+            </Button>
+          </Border>
+
+          <Border x:Name="NewSongsRowHost"
+                  Grid.Column="1"
+                  Background="Transparent">
+            <ItemsControl Margin="0,0,-14,-14"
+                          ItemsSource="{Binding NewSongsSection.VisibleItems}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <UniformGrid Columns="{Binding NewSongsSection.Columns}" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="models:TrackItem">
+                  <Border Classes="new-song-card" Margin="0,0,14,14">
+                    <Grid ColumnDefinitions="Auto,*">
+                      <!-- Album Cover Button (only clicking cover toggles play/pause) -->
+                      <Button Grid.Column="0"
+                              Classes="queue-cover-btn"
+                              Margin="0,0,12,0"
+                              VerticalAlignment="Center"
+                              Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).PlayTrackCommand}"
+                              CommandParameter="{Binding}">
+                        <Border Width="52"
+                                Height="52"
+                                CornerRadius="4"
+                                Background="{Binding CoverHex}"
+                                ClipToBounds="True">
+                          <Grid>
+                            <PathIcon Data="{StaticResource IconMusicNote}"
+                                      Width="18" Height="18"
+                                      Foreground="#DDFFFFFF" />
+
+                            <!-- Active Track Overlay: Pause when playing, Play when paused -->
+                            <Border Background="#66000000"
+                                    CornerRadius="4"
+                                    IsVisible="{Binding IsPlaying}">
+                              <Grid>
+                                <PathIcon Data="{StaticResource IconPause}"
+                                          Width="18" Height="18"
+                                          Foreground="#FFFFFF"
+                                          IsVisible="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).IsPlaying}" />
+                                <PathIcon Data="{StaticResource IconPlay}"
+                                          Width="18" Height="18"
+                                          Margin="2,0,0,0"
+                                          Foreground="#FFFFFF"
+                                          IsVisible="{Binding !$parent[UserControl].((vm:MainViewModel)DataContext).IsPlaying}" />
+                              </Grid>
+                            </Border>
+
+                            <!-- Non-Active Track Hover Overlay: White Rounded Play Triangle -->
+                            <Border Classes="cover-hover-overlay"
+                                    Background="#66000000"
+                                    CornerRadius="4"
+                                    IsVisible="{Binding !IsPlaying}">
+                              <PathIcon Data="{StaticResource IconPlay}"
+                                        Width="18" Height="18"
+                                        Margin="2,0,0,0"
+                                        Foreground="#FFFFFF" />
+                            </Border>
+                          </Grid>
+                        </Border>
+                      </Button>
+
+                      <!-- Top: Song Title | Bottom: Tags + Artist -->
+                      <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="5">
+                        <TextBlock Classes="queue-title"
+                                   Classes.playing="{Binding IsPlaying}"
+                                   Text="{Binding Title}"
+                                   FontSize="14"
+                                   FontWeight="Medium"
+                                   TextTrimming="CharacterEllipsis" />
+
+                        <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                          <Border Classes="badge-vip white-bg" VerticalAlignment="Center" IsVisible="{Binding IsVip}">
+                            <TextBlock Text="VIP" />
+                          </Border>
+                          <Border Classes="badge-origin white-bg" VerticalAlignment="Center" IsVisible="{Binding HasWhiteTag}">
+                            <TextBlock Text="{Binding WhiteTag}" />
+                          </Border>
+                          <Border Classes="badge-mv white-bg" VerticalAlignment="Center" IsVisible="{Binding HasMv}">
+                            <TextBlock Text="MV" />
+                          </Border>
+                          <Border Classes="badge-highlight" VerticalAlignment="Center" IsVisible="{Binding HasHighlightTag}">
+                            <TextBlock Text="{Binding HighlightTag}" />
+                          </Border>
+                          <Border Classes="badge-freevip" VerticalAlignment="Center" IsVisible="{Binding IsFreeVipQuality}">
+                            <TextBlock Text="免VIP" />
+                          </Border>
+                          <Border Classes="badge-hq" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding QualityBadge}" />
+                          </Border>
+
+                          <TextBlock Classes="queue-artist"
+                                     Classes.playing="{Binding IsPlaying}"
+                                     Text="{Binding Artist}"
+                                     FontSize="12"
+                                     Margin="2,0,0,0"
+                                     TextTrimming="CharacterEllipsis"
+                                     VerticalAlignment="Center" />
+                        </StackPanel>
+                      </StackPanel>
+                    </Grid>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </Border>
+
+          <Border Grid.Column="2"
+                  Classes="carousel-gutter"
+                  Background="Transparent"
+                  VerticalAlignment="Stretch">
+            <Button Classes="carousel-nav"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Command="{Binding NewSongsSection.NextPageCommand}"
+                    ToolTip.Tip="下一页">
+              <PathIcon Data="{StaticResource IconCarouselNext}" Width="11" Height="34" />
+            </Button>
+          </Border>
+        </Grid>
+      </StackPanel>
+
+      <!-- 4. 小众宝藏佳作：三行多列分页 + 响应式列数 -->
+      <StackPanel Spacing="12">
+        <Button Classes="section-title-link"
+                Margin="38,0"
+                HorizontalAlignment="Left">
+          <StackPanel Orientation="Horizontal" Spacing="3" VerticalAlignment="Center">
+            <TextBlock Text="小众宝藏佳作"
+                       FontSize="17"
+                       FontWeight="SemiBold"
+                       VerticalAlignment="Center" />
+            <PathIcon Data="{StaticResource IconChevronRight}"
+                      Width="11" Height="11"
+                      VerticalAlignment="Center"
+                      Margin="0,1,0,0" />
+          </StackPanel>
+        </Button>
+
+        <Grid ColumnDefinitions="38,*,38">
+          <Border Grid.Column="0"
+                  Classes="carousel-gutter"
+                  Background="Transparent"
+                  VerticalAlignment="Stretch">
+            <Button Classes="carousel-nav"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Command="{Binding HiddenGemsSection.PreviousPageCommand}"
+                    ToolTip.Tip="上一页">
+              <PathIcon Data="{StaticResource IconCarouselPrev}" Width="11" Height="34" />
+            </Button>
+          </Border>
+
+          <Border x:Name="HiddenGemsRowHost"
+                  Grid.Column="1"
+                  Background="Transparent">
+            <ItemsControl Margin="0,0,-14,-14"
+                          ItemsSource="{Binding HiddenGemsSection.VisibleItems}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <UniformGrid Columns="{Binding HiddenGemsSection.Columns}" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="models:TrackItem">
+                  <Border Classes="new-song-card" Margin="0,0,14,14">
+                    <Grid ColumnDefinitions="Auto,*">
+                      <!-- Album Cover Button (only clicking cover toggles play/pause) -->
+                      <Button Grid.Column="0"
+                              Classes="queue-cover-btn"
+                              Margin="0,0,12,0"
+                              VerticalAlignment="Center"
+                              Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).PlayTrackCommand}"
+                              CommandParameter="{Binding}">
+                        <Border Width="52"
+                                Height="52"
+                                CornerRadius="4"
+                                Background="{Binding CoverHex}"
+                                ClipToBounds="True">
+                          <Grid>
+                            <PathIcon Data="{StaticResource IconMusicNote}"
+                                      Width="18" Height="18"
+                                      Foreground="#DDFFFFFF" />
+
+                            <!-- Active Track Overlay: Pause when playing, Play when paused -->
+                            <Border Background="#66000000"
+                                    CornerRadius="4"
+                                    IsVisible="{Binding IsPlaying}">
+                              <Grid>
+                                <PathIcon Data="{StaticResource IconPause}"
+                                          Width="18" Height="18"
+                                          Foreground="#FFFFFF"
+                                          IsVisible="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).IsPlaying}" />
+                                <PathIcon Data="{StaticResource IconPlay}"
+                                          Width="18" Height="18"
+                                          Margin="2,0,0,0"
+                                          Foreground="#FFFFFF"
+                                          IsVisible="{Binding !$parent[UserControl].((vm:MainViewModel)DataContext).IsPlaying}" />
+                              </Grid>
+                            </Border>
+
+                            <!-- Non-Active Track Hover Overlay: White Rounded Play Triangle -->
+                            <Border Classes="cover-hover-overlay"
+                                    Background="#66000000"
+                                    CornerRadius="4"
+                                    IsVisible="{Binding !IsPlaying}">
+                              <PathIcon Data="{StaticResource IconPlay}"
+                                        Width="18" Height="18"
+                                        Margin="2,0,0,0"
+                                        Foreground="#FFFFFF" />
+                            </Border>
+                          </Grid>
+                        </Border>
+                      </Button>
+
+                      <!-- Top: Song Title | Bottom: Tags + Artist -->
+                      <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="5">
+                        <TextBlock Classes="queue-title"
+                                   Classes.playing="{Binding IsPlaying}"
+                                   Text="{Binding Title}"
+                                   FontSize="14"
+                                   FontWeight="Medium"
+                                   TextTrimming="CharacterEllipsis" />
+
+                        <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                          <Border Classes="badge-vip white-bg" VerticalAlignment="Center" IsVisible="{Binding IsVip}">
+                            <TextBlock Text="VIP" />
+                          </Border>
+                          <Border Classes="badge-origin white-bg" VerticalAlignment="Center" IsVisible="{Binding HasWhiteTag}">
+                            <TextBlock Text="{Binding WhiteTag}" />
+                          </Border>
+                          <Border Classes="badge-mv white-bg" VerticalAlignment="Center" IsVisible="{Binding HasMv}">
+                            <TextBlock Text="MV" />
+                          </Border>
+                          <Border Classes="badge-highlight" VerticalAlignment="Center" IsVisible="{Binding HasHighlightTag}">
+                            <TextBlock Text="{Binding HighlightTag}" />
+                          </Border>
+                          <Border Classes="badge-freevip" VerticalAlignment="Center" IsVisible="{Binding IsFreeVipQuality}">
+                            <TextBlock Text="免VIP" />
+                          </Border>
+                          <Border Classes="badge-hq" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding QualityBadge}" />
+                          </Border>
+
+                          <TextBlock Classes="queue-artist"
+                                     Classes.playing="{Binding IsPlaying}"
+                                     Text="{Binding Artist}"
+                                     FontSize="12"
+                                     Margin="2,0,0,0"
+                                     TextTrimming="CharacterEllipsis"
+                                     VerticalAlignment="Center" />
+                        </StackPanel>
+                      </StackPanel>
+                    </Grid>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </Border>
+
+          <Border Grid.Column="2"
+                  Classes="carousel-gutter"
+                  Background="Transparent"
+                  VerticalAlignment="Stretch">
+            <Button Classes="carousel-nav"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Command="{Binding HiddenGemsSection.NextPageCommand}"
+                    ToolTip.Tip="下一页">
+              <PathIcon Data="{StaticResource IconCarouselNext}" Width="11" Height="34" />
+            </Button>
+          </Border>
+        </Grid>
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

@@ -38,3 +38,6 @@ Desktop.ini
 .env.local
 appsettings.Development.json
 appsettings.Local.json
+
+# Local tools for dev
+.dev

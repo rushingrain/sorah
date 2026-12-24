@@ -1,0 +1,198 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- Top-Edge Playback Progress Slider: brand-colored elapsed track, pure white thumb visible only on hover -->
+  <ControlTheme x:Key="PlaybackProgressSliderTheme" TargetType="Slider">
+    <Setter Property="Orientation" Value="Horizontal" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Grid Background="Transparent" Height="18" ClipToBounds="False">
+          <Track Name="PART_Track"
+                 Orientation="Horizontal"
+                 ClipToBounds="False"
+                 Minimum="{TemplateBinding Minimum}"
+                 Maximum="{TemplateBinding Maximum}"
+                 Value="{TemplateBinding Value, Mode=TwoWay}"
+                 IsDirectionReversed="{TemplateBinding IsDirectionReversed}">
+            <Track.DecreaseButton>
+              <RepeatButton Name="PART_DecreaseButton"
+                            Background="{DynamicResource BrandPrimaryBrush}"
+                            BorderThickness="0"
+                            Margin="0,0,-9,0"
+                            Padding="0,7.5,0,7.5"
+                            Focusable="False"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch">
+                <RepeatButton.Template>
+                  <ControlTemplate>
+                    <Grid Background="Transparent" Height="18">
+                      <Border Margin="{TemplateBinding Padding}"
+                              Background="{TemplateBinding Background}" />
+                    </Grid>
+                  </ControlTemplate>
+                </RepeatButton.Template>
+              </RepeatButton>
+            </Track.DecreaseButton>
+            <Track.IncreaseButton>
+              <RepeatButton Name="PART_IncreaseButton"
+                            Background="{DynamicResource BorderSubtleBrush}"
+                            BorderThickness="0"
+                            Margin="-9,0,0,0"
+                            Padding="0,7.5,0,7.5"
+                            Focusable="False"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch">
+                <RepeatButton.Template>
+                  <ControlTemplate>
+                    <Grid Background="Transparent" Height="18">
+                      <Border Margin="{TemplateBinding Padding}"
+                              Background="{TemplateBinding Background}" />
+                    </Grid>
+                  </ControlTemplate>
+                </RepeatButton.Template>
+              </RepeatButton>
+            </Track.IncreaseButton>
+            <Track.Thumb>
+              <Thumb Name="PART_Thumb"
+                     Width="18"
+                     Height="18"
+                     Background="Transparent"
+                     BorderThickness="0"
+                     ClipToBounds="False"
+                     VerticalAlignment="Center">
+                <Thumb.Template>
+                  <ControlTemplate>
+                    <Grid Background="Transparent" Width="18" Height="18" ClipToBounds="False">
+                      <Border Width="12"
+                              Height="12"
+                              CornerRadius="6"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center"
+                              Background="#FFFFFF"
+                              BorderBrush="#26000000"
+                              BorderThickness="1"
+                              BoxShadow="0 1 3 0 #33000000" />
+                    </Grid>
+                  </ControlTemplate>
+                </Thumb.Template>
+              </Thumb>
+            </Track.Thumb>
+          </Track>
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^ /template/ Thumb#PART_Thumb">
+      <Setter Property="Opacity" Value="0" />
+    </Style>
+    <Style Selector="^:pointerover /template/ Thumb#PART_Thumb">
+      <Setter Property="Opacity" Value="1" />
+    </Style>
+    <Style Selector="^:pressed /template/ Thumb#PART_Thumb">
+      <Setter Property="Opacity" Value="1" />
+    </Style>
+    <Style Selector="^:pointerover /template/ RepeatButton#PART_DecreaseButton">
+      <Setter Property="Padding" Value="0,6.5,0,6.5" />
+    </Style>
+    <Style Selector="^:pointerover /template/ RepeatButton#PART_IncreaseButton">
+      <Setter Property="Padding" Value="0,6.5,0,6.5" />
+    </Style>
+    <Style Selector="^.immersive /template/ RepeatButton#PART_DecreaseButton">
+      <Setter Property="Background" Value="#EEFFFFFF" />
+    </Style>
+    <Style Selector="^.immersive /template/ RepeatButton#PART_IncreaseButton">
+      <Setter Property="Background" Value="#33FFFFFF" />
+    </Style>
+  </ControlTheme>
+
+  <!-- Vertical Volume Slider inside Hover Popup -->
+  <ControlTheme x:Key="VerticalVolumeSliderTheme" TargetType="Slider">
+    <Setter Property="Orientation" Value="Vertical" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Grid Background="Transparent" Width="26" ClipToBounds="False">
+          <Track Name="PART_Track"
+                 Orientation="Vertical"
+                 ClipToBounds="False"
+                 Minimum="{TemplateBinding Minimum}"
+                 Maximum="{TemplateBinding Maximum}"
+                 Value="{TemplateBinding Value, Mode=TwoWay}"
+                 IsDirectionReversed="{TemplateBinding IsDirectionReversed}">
+            <Track.DecreaseButton>
+              <RepeatButton Name="PART_DecreaseButton"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Margin="0,-9,0,0"
+                            Padding="0"
+                            Focusable="False"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch">
+                <RepeatButton.Template>
+                  <ControlTemplate>
+                    <Grid Background="Transparent" Width="26">
+                      <Border Width="4"
+                              CornerRadius="2"
+                              HorizontalAlignment="Center"
+                              Background="{DynamicResource BrandPrimaryBrush}" />
+                    </Grid>
+                  </ControlTemplate>
+                </RepeatButton.Template>
+              </RepeatButton>
+            </Track.DecreaseButton>
+            <Track.IncreaseButton>
+              <RepeatButton Name="PART_IncreaseButton"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Margin="0,0,0,-9"
+                            Padding="0"
+                            Focusable="False"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch">
+                <RepeatButton.Template>
+                  <ControlTemplate>
+                    <Grid Background="Transparent" Width="26">
+                      <Border Width="4"
+                              CornerRadius="2"
+                              HorizontalAlignment="Center"
+                              Background="{DynamicResource BorderSubtleBrush}" />
+                    </Grid>
+                  </ControlTemplate>
+                </RepeatButton.Template>
+              </RepeatButton>
+            </Track.IncreaseButton>
+            <Track.Thumb>
+              <Thumb Name="PART_Thumb"
+                     Width="18"
+                     Height="18"
+                     Background="Transparent"
+                     BorderThickness="0"
+                     ClipToBounds="False"
+                     HorizontalAlignment="Center">
+                <Thumb.Template>
+                  <ControlTemplate>
+                    <Grid Background="Transparent" Width="18" Height="18" ClipToBounds="False">
+                      <Border Width="12"
+                              Height="12"
+                              CornerRadius="6"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center"
+                              Background="#FFFFFF"
+                              BorderBrush="#26000000"
+                              BorderThickness="1"
+                              BoxShadow="0 1 3 0 #33000000" />
+                    </Grid>
+                  </ControlTemplate>
+                </Thumb.Template>
+              </Thumb>
+            </Track.Thumb>
+          </Track>
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+</ResourceDictionary>

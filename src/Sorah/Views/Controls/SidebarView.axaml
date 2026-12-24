@@ -1,0 +1,225 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Sorah.ViewModels"
+             xmlns:models="using:Sorah.Models"
+             x:Class="Sorah.Views.Controls.SidebarView"
+             x:DataType="vm:MainViewModel">
+  <Border Width="200"
+          Background="{DynamicResource SurfaceSidebarBrush}">
+    <ScrollViewer Classes="hover-scroll"
+                  VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Margin="18,16,18,20" Spacing="12">
+        <!-- Group 1: 在线音乐 -->
+        <StackPanel Spacing="3">
+          <TextBlock Text="在线音乐"
+                     FontSize="11.5"
+                     FontWeight="Medium"
+                     Foreground="{DynamicResource TextTertiaryBrush}"
+                     Margin="10,0,0,4" />
+
+          <Button Classes="nav-item"
+                  Classes.active="{Binding IsDiscoverNav}"
+                  Command="{Binding NavigateCommand}"
+                  CommandParameter="{x:Static models:NavDestination.Discover}">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <PathIcon Data="{StaticResource IconSparkle}" Width="15" Height="15" />
+              <TextBlock Text="推荐" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+
+          <Button Classes="nav-item"
+                  Classes.active="{Binding IsLibraryNav}"
+                  Command="{Binding NavigateCommand}"
+                  CommandParameter="{x:Static models:NavDestination.Library}">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <PathIcon Data="{StaticResource IconLibrary}" Width="15" Height="15" />
+              <TextBlock Text="乐库" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+
+          <Button Classes="nav-item"
+                  Classes.active="{Binding IsPrivateFmNav}"
+                  Command="{Binding NavigateCommand}"
+                  CommandParameter="{x:Static models:NavDestination.PrivateFm}">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <PathIcon Data="{StaticResource IconRadio}" Width="15" Height="15" />
+              <TextBlock Text="私人 FM" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+        </StackPanel>
+
+        <!-- Divider -->
+        <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="6,2" />
+
+        <!-- Group 2: 我的音乐 -->
+        <StackPanel Spacing="3">
+          <TextBlock Text="我的音乐"
+                     FontSize="11.5"
+                     FontWeight="Medium"
+                     Foreground="{DynamicResource TextTertiaryBrush}"
+                     Margin="10,0,0,4" />
+
+          <Button Classes="nav-item"
+                  Classes.active="{Binding IsLikedSongsNav}"
+                  Command="{Binding NavigateCommand}"
+                  CommandParameter="{x:Static models:NavDestination.LikedSongs}">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <PathIcon Data="{StaticResource IconHeart}" Width="15" Height="15" />
+              <TextBlock Text="我喜欢的音乐" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+
+          <Button Classes="nav-item"
+                  Classes.active="{Binding IsRecentPlaysNav}"
+                  Command="{Binding NavigateCommand}"
+                  CommandParameter="{x:Static models:NavDestination.RecentPlays}">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <PathIcon Data="{StaticResource IconHistory}" Width="15" Height="15" />
+              <TextBlock Text="最近播放" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+
+          <Button Classes="nav-item"
+                  Classes.active="{Binding IsListeningRankNav}"
+                  Command="{Binding NavigateCommand}"
+                  CommandParameter="{x:Static models:NavDestination.ListeningRank}">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <PathIcon Data="{StaticResource IconRank}" Width="15" Height="15" />
+              <TextBlock Text="听歌排行" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+
+          <Button Classes="nav-item"
+                  Classes.active="{Binding IsFollowedArtistsNav}"
+                  Command="{Binding NavigateCommand}"
+                  CommandParameter="{x:Static models:NavDestination.FollowedArtists}">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <PathIcon Data="{StaticResource IconArtist}" Width="15" Height="15" />
+              <TextBlock Text="关注歌手" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+
+          <Button Classes="nav-item"
+                  Classes.active="{Binding IsPurchasedMusicNav}"
+                  Command="{Binding NavigateCommand}"
+                  CommandParameter="{x:Static models:NavDestination.PurchasedMusic}">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <PathIcon Data="{StaticResource IconBag}" Width="15" Height="15" />
+              <TextBlock Text="已购音乐" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+        </StackPanel>
+
+        <!-- Divider -->
+        <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="6,2" />
+
+        <!-- Group 3: 创建的歌单 -->
+        <StackPanel Spacing="3">
+          <Grid ColumnDefinitions="*,Auto" Margin="2,0,4,2">
+            <Button Grid.Column="0"
+                    Classes="sidebar-section"
+                    Command="{Binding ToggleCreatedPlaylistsCommand}">
+              <StackPanel Orientation="Horizontal" Spacing="4">
+                <TextBlock Text="创建的歌单" />
+                <Grid VerticalAlignment="Center">
+                  <PathIcon Data="{StaticResource IconChevronDown}"
+                            Width="10" Height="10"
+                            IsVisible="{Binding IsCreatedPlaylistsExpanded}" />
+                  <PathIcon Data="{StaticResource IconChevronRight}"
+                            Width="10" Height="10"
+                            IsVisible="{Binding !IsCreatedPlaylistsExpanded}" />
+                </Grid>
+              </StackPanel>
+            </Button>
+            <Button Grid.Column="1"
+                    Classes="sidebar-action"
+                    VerticalAlignment="Center"
+                    ToolTip.Tip="新建歌单">
+              <PathIcon Data="{StaticResource IconPlus}"
+                        Width="9.5" Height="9.5" />
+            </Button>
+          </Grid>
+
+          <ItemsControl ItemsSource="{Binding CreatedPlaylists}"
+                        IsVisible="{Binding IsCreatedPlaylistsExpanded}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="models:PlaylistSummary">
+                <Button Classes="nav-item"
+                        Height="40"
+                        Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).OpenPlaylistCommand}"
+                        CommandParameter="{Binding}">
+                  <StackPanel Orientation="Horizontal" Spacing="9">
+                    <Border Width="28" Height="28"
+                            CornerRadius="4"
+                            Background="{Binding AccentHex}"
+                            VerticalAlignment="Center">
+                      <PathIcon Data="{StaticResource IconMusicNote}"
+                                Width="13" Height="13"
+                                Foreground="#DDFFFFFF" />
+                    </Border>
+                    <TextBlock Text="{Binding Name}"
+                               FontSize="12.5"
+                               TextTrimming="CharacterEllipsis"
+                               MaxWidth="104"
+                               VerticalAlignment="Center" />
+                  </StackPanel>
+                </Button>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+
+        <!-- Divider -->
+        <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="6,2" />
+
+        <!-- Group 4: 收藏的歌单 -->
+        <StackPanel Spacing="3">
+          <Button Classes="sidebar-section"
+                  Margin="2,0,4,2"
+                  Command="{Binding ToggleCollectedPlaylistsCommand}">
+            <StackPanel Orientation="Horizontal" Spacing="4">
+              <TextBlock Text="收藏的歌单" />
+              <Grid VerticalAlignment="Center">
+                <PathIcon Data="{StaticResource IconChevronDown}"
+                          Width="10" Height="10"
+                          IsVisible="{Binding IsCollectedPlaylistsExpanded}" />
+                <PathIcon Data="{StaticResource IconChevronRight}"
+                          Width="10" Height="10"
+                          IsVisible="{Binding !IsCollectedPlaylistsExpanded}" />
+              </Grid>
+            </StackPanel>
+          </Button>
+
+          <ItemsControl ItemsSource="{Binding CollectedPlaylists}"
+                        IsVisible="{Binding IsCollectedPlaylistsExpanded}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="models:PlaylistSummary">
+                <Button Classes="nav-item"
+                        Height="40"
+                        Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).OpenPlaylistCommand}"
+                        CommandParameter="{Binding}">
+                  <StackPanel Orientation="Horizontal" Spacing="9">
+                    <Border Width="28" Height="28"
+                            CornerRadius="4"
+                            Background="{Binding AccentHex}"
+                            VerticalAlignment="Center">
+                      <PathIcon Data="{StaticResource IconMusicNote}"
+                                Width="13" Height="13"
+                                Foreground="#DDFFFFFF" />
+                    </Border>
+                    <TextBlock Text="{Binding Name}"
+                               FontSize="12.5"
+                               TextTrimming="CharacterEllipsis"
+                               MaxWidth="104"
+                               VerticalAlignment="Center" />
+                  </StackPanel>
+                </Button>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </StackPanel>
+    </ScrollViewer>
+  </Border>
+</UserControl>

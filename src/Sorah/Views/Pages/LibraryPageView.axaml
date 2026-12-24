@@ -1,0 +1,98 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Sorah.ViewModels"
+             xmlns:models="using:Sorah.Models"
+             x:Class="Sorah.Views.Pages.LibraryPageView"
+             x:DataType="vm:MainViewModel">
+  <ScrollViewer Classes="hover-scroll" VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="38,20,38,28" Spacing="20">
+      <!-- Page Header + Secondary Tabs -->
+      <StackPanel Spacing="12">
+        <TextBlock Text="乐库" FontSize="22" FontWeight="SemiBold" />
+        <ItemsControl ItemsSource="{Binding LibraryTabs}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <StackPanel Orientation="Horizontal" Spacing="8" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="x:String">
+              <Button Classes="tab-pill"
+                      Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).SelectLibraryTabCommand}"
+                      CommandParameter="{Binding}">
+                <TextBlock Text="{Binding}" />
+              </Button>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+
+      <!-- Active Tab Label -->
+      <Border Background="{DynamicResource BrandPrimaryLightBrush}"
+              CornerRadius="6"
+              Padding="20,18">
+        <Grid ColumnDefinitions="*,Auto">
+          <StackPanel Grid.Column="0" Spacing="6" VerticalAlignment="Center">
+            <TextBlock Text="{Binding SelectedLibraryTab, StringFormat='乐库 · {0}'}"
+                       FontSize="18"
+                       FontWeight="SemiBold"
+                       Foreground="{DynamicResource BrandPrimaryBrush}" />
+            <TextBlock Text="整合乐库 Banner、编辑精选专区、分类歌单（主题/音效）、官方排行榜、歌手库、新碟上架与场景电台"
+                       FontSize="12.5"
+                       Foreground="{DynamicResource TextSecondaryBrush}" />
+          </StackPanel>
+          <Button Grid.Column="1"
+                  Classes="brand-pill"
+                  VerticalAlignment="Center"
+                  Command="{Binding NavigateCommand}"
+                  CommandParameter="{x:Static models:NavDestination.LikedSongs}">
+            <TextBlock Text="查看歌曲列表示例" Foreground="{DynamicResource TextOnBrandBrush}" />
+          </Button>
+        </Grid>
+      </Border>
+
+      <!-- Library Playlist Grid -->
+      <StackPanel Spacing="12">
+        <TextBlock Text="编辑精选与分类歌单" FontSize="16.5" FontWeight="SemiBold" />
+        <ItemsControl ItemsSource="{Binding RecommendedPlaylists}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <UniformGrid Columns="6" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="models:PlaylistSummary">
+              <Button Background="Transparent"
+                      BorderThickness="0"
+                      Padding="0"
+                      Margin="0,0,12,0"
+                      HorizontalAlignment="Stretch"
+                      HorizontalContentAlignment="Stretch"
+                      Cursor="Hand"
+                      Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).OpenPlaylistCommand}"
+                      CommandParameter="{Binding}">
+                <StackPanel Spacing="7">
+                  <Border Height="132"
+                          CornerRadius="6"
+                          Background="{Binding AccentHex}">
+                    <PathIcon Data="{StaticResource IconLibrary}"
+                              Width="32" Height="32"
+                              Foreground="#CCFFFFFF" />
+                  </Border>
+                  <TextBlock Text="{Binding Name}"
+                             FontSize="13"
+                             FontWeight="Medium"
+                             TextWrapping="Wrap"
+                             MaxLines="2" />
+                  <TextBlock Text="{Binding Subtitle}"
+                             FontSize="11.5"
+                             Foreground="{DynamicResource TextTertiaryBrush}" />
+                </StackPanel>
+              </Button>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>
