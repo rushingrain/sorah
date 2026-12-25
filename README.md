@@ -46,7 +46,7 @@ sorah/
 dotnet restore
 
 # 构建解决方案
-dotnet build
+dotnet build Sorah.slnx
 
 # 运行桌面客户端
 dotnet run --project src/Sorah
