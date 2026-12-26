@@ -46,7 +46,10 @@ internal sealed class KuGouRequestExecutor
                 KuGouEncryptType.Register => KuGouRequestSigner.SignRegisterParams(parameters),
                 KuGouEncryptType.Web => KuGouRequestSigner.SignWebParams(parameters, bodyString),
                 KuGouEncryptType.Android => KuGouRequestSigner.SignAndroidParams(parameters, _options.Platform, bodyString),
-                _ => throw new ArgumentOutOfRangeException(nameof(request.EncryptType)),
+                _ => throw new ArgumentOutOfRangeException(
+                    nameof(request),
+                    request.EncryptType,
+                    "Unsupported KuGou encrypt type."),
             };
         }
 
@@ -168,7 +171,7 @@ internal sealed class KuGouRequestExecutor
         _ => JsonSerializer.Serialize(body, KuGouJsonOptions.Request),
     };
 
-    private static Uri BuildTargetUri(Uri baseUri, string path, IReadOnlyDictionary<string, string> parameters)
+    private static Uri BuildTargetUri(Uri baseUri, string path, Dictionary<string, string> parameters)
     {
         var basePlusPath = new Uri(baseUri, path);
         if (parameters.Count == 0)

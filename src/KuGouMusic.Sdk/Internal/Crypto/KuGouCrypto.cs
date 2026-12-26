@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Numerics;
 using System.Security.Cryptography;
@@ -15,6 +16,7 @@ internal static class KuGouCrypto
     /// <summary>
     /// Computes the lowercase 32-character hexadecimal MD5 digest of a UTF-8 string.
     /// </summary>
+    [SuppressMessage("Security", "CA5351:Do Not Use Broken Cryptographic Algorithms", Justification = "MD5 is required by the upstream KuGou API protocol.")]
     public static string ComputeMd5Hex(string input)
     {
         ArgumentNullException.ThrowIfNull(input);
@@ -25,6 +27,7 @@ internal static class KuGouCrypto
     /// Computes the KuGou device MID as an unsigned big-endian decimal integer derived from MD5(input).
     /// Ported from KuGouMusicApi/util/util.js (calculateMid).
     /// </summary>
+    [SuppressMessage("Security", "CA5351:Do Not Use Broken Cryptographic Algorithms", Justification = "MD5 is required by the upstream KuGou API protocol.")]
     public static string CalculateMid(string input)
     {
         ArgumentException.ThrowIfNullOrEmpty(input);

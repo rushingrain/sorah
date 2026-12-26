@@ -10,7 +10,7 @@ public sealed class KuGouSession
     private readonly Lock _gate = new();
     private readonly Dictionary<string, string> _cookies = new(StringComparer.OrdinalIgnoreCase);
 
-    public string Guid { get; private set; }
+    public string DeviceGuid { get; private set; }
     public string Mid { get; private set; }
     public string Dev { get; private set; }
     public string Dfid { get; private set; }
@@ -21,18 +21,18 @@ public sealed class KuGouSession
     public string? VipToken { get; private set; }
 
     public KuGouSession(
-        string? guid = null,
+        string? deviceGuid = null,
         string? mid = null,
         string? dev = null,
         string dfid = "-",
         string uuid = "-")
     {
-        Guid = string.IsNullOrWhiteSpace(guid)
-            ? KuGouCrypto.ComputeMd5Hex(System.Guid.NewGuid().ToString("D"))
-            : guid;
+        DeviceGuid = string.IsNullOrWhiteSpace(deviceGuid)
+            ? KuGouCrypto.ComputeMd5Hex(Guid.NewGuid().ToString("D"))
+            : deviceGuid;
 
         Mid = string.IsNullOrWhiteSpace(mid)
-            ? KuGouCrypto.CalculateMid(Guid)
+            ? KuGouCrypto.CalculateMid(DeviceGuid)
             : mid;
 
         Dev = string.IsNullOrWhiteSpace(dev)
@@ -116,7 +116,7 @@ public sealed class KuGouSession
         lock (_gate)
         {
             return new KuGouSessionSnapshot(
-                Guid,
+                DeviceGuid,
                 Mid,
                 Dev,
                 Dfid,
@@ -131,7 +131,7 @@ public sealed class KuGouSession
 }
 
 internal sealed record KuGouSessionSnapshot(
-    string Guid,
+    string DeviceGuid,
     string Mid,
     string Dev,
     string Dfid,
