@@ -82,6 +82,12 @@ public partial class TopBarView : UserControl
 
     private void OnAccountTriggerClicked(object? sender, RoutedEventArgs e)
     {
+        if (DataContext is MainViewModel vm && !vm.IsLoggedIn)
+        {
+            vm.OpenLoginDialogCommand.Execute(null);
+            return;
+        }
+
         AccountToggleRequested?.Invoke(this, EventArgs.Empty);
     }
 }

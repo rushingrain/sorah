@@ -1,4 +1,5 @@
 <UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:asyncImageLoader="clr-namespace:AsyncImageLoader;assembly=AsyncImageLoader.Avalonia"
              xmlns:vm="using:Sorah.ViewModels"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="Sorah.Views.Controls.BottomPlayerBarView"
@@ -120,7 +121,9 @@
                           Height="20"
                           Foreground="#DDFFFFFF"
                           Data="{StaticResource IconMusicNote}" />
-                <Image IsVisible="{Binding CurrentTrackCoverBitmap, Converter={x:Static ObjectConverters.IsNotNull}}" Source="{Binding CurrentTrackCoverBitmap}" Stretch="UniformToFill" />
+                <Image IsVisible="{Binding CurrentTrack.CoverUrl, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                       asyncImageLoader:ImageLoader.Source="{Binding CurrentTrack.CoverUrl}"
+                       Stretch="UniformToFill" />
               </Grid>
             </Border>
           </Button>

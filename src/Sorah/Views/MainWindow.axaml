@@ -197,7 +197,7 @@
 
           <Border Height="1" Margin="4,2" Background="{DynamicResource BorderSubtleBrush}" />
 
-          <Button Classes="account-menu-item danger" Click="OnAccountMenuItemClicked" Command="{Binding ToggleLoginCommand}">
+          <Button Classes="account-menu-item danger" Click="OnAccountMenuItemClicked" Command="{Binding LogoutCommand}">
             <StackPanel Orientation="Horizontal" Spacing="10">
               <PathIcon Width="14.5" Height="14.5" Data="{StaticResource IconLogout}" />
               <TextBlock VerticalAlignment="Center" Text="退出登录" />
@@ -220,5 +220,47 @@
           ZIndex="32">
       <controls:QueueDrawerView Classes.open="{Binding IsQueueDrawerOpen}" />
     </Grid>
+
+    <!--  Account Session Notice Toast  -->
+    <Border Grid.Row="1"
+            Margin="0,14,18,0"
+            Padding="14,10"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Top"
+            Background="{DynamicResource SurfaceWindowBrush}"
+            BorderBrush="{DynamicResource BorderSubtleBrush}"
+            BorderThickness="1"
+            CornerRadius="8"
+            BoxShadow="0 8 24 0 #26000000"
+            IsVisible="{Binding HasAccountNotice}"
+            ZIndex="40">
+      <StackPanel Orientation="Horizontal" Spacing="10">
+        <TextBlock VerticalAlignment="Center"
+                   Foreground="{DynamicResource TextPrimaryBrush}"
+                   FontSize="12.5"
+                   Text="{Binding AccountNotice}" />
+        <Button Classes="brand-pill"
+                Padding="10,4"
+                Command="{Binding OpenLoginDialogCommand}">
+          <TextBlock Foreground="{DynamicResource TextOnBrandBrush}" FontSize="12" Text="重新登录" />
+        </Button>
+        <Button Classes="player-icon"
+                Width="22"
+                Height="22"
+                Command="{Binding DismissAccountNoticeCommand}"
+                ToolTip.Tip="关闭提示">
+          <PathIcon Width="10"
+                    Height="10"
+                    Data="{StaticResource IconClose}" />
+        </Button>
+      </StackPanel>
+    </Border>
+
+    <!--  QR Login Modal Overlay  -->
+    <controls:LoginDialogView Grid.Row="0"
+                              Grid.RowSpan="3"
+                              DataContext="{Binding LoginDialog}"
+                              IsVisible="{Binding IsOpen}"
+                              ZIndex="45" />
   </Grid>
 </Window>

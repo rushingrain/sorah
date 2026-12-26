@@ -172,6 +172,17 @@
     </Style>
   </Style>
 
+  <!--  TopBar Avatar Circle (translucent glass when logged out, solid white fallback when logged in)  -->
+  <Style Selector="Border.topbar-avatar">
+    <Setter Property="Background" Value="{DynamicResource SurfaceGlassWhiteBrush}" />
+  </Style>
+  <Style Selector="Button.topbar-account:pointerover Border.topbar-avatar">
+    <Setter Property="Background" Value="#3BFFFFFF" />
+  </Style>
+  <Style Selector="Border.topbar-avatar.logged-in">
+    <Setter Property="Background" Value="#FFFFFF" />
+  </Style>
+
   <!--  Animated Popup Card (Search Suggestions & Account Card)  -->
   <Style Selector="Border.popup-card">
     <Setter Property="Opacity" Value="0" />

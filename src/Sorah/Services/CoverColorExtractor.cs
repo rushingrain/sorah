@@ -1,7 +1,13 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
+using System.Runtime.InteropServices;
+using System.Threading;
+using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Media;
+using Avalonia.Media.Imaging;
+using Avalonia.Platform;
 
 namespace Sorah.Services;
 
@@ -37,6 +43,54 @@ public static class CoverColorExtractor
 {
     public static ImmersivePalette CreateImmersivePalette(string? coverHex) =>
         BuildPalette(ExtractColorSpec(coverHex));
+
+    public static async Task<ImmersiveColorSpec?> TryExtractColorSpecFromUrlAsync(
+        string? url,
+        CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(url))
+        {
+            return null;
+        }
+
+        try
+        {
+            using var lease = await AsyncImageLoader.ImageLoader.AsyncImageLoader
+                .LoadAsync(new AsyncImageLoader.Core.Pipeline.ImageLoadRequest(url, null, null), cancellationToken)
+                .ConfigureAwait(false);
+
+            if (lease?.Image is not Bitmap bitmap)
+            {
+                return null;
+            }
+
+            using var stream = new MemoryStream();
+            bitmap.Save(stream, new PngBitmapEncoderOptions());
+            stream.Position = 0;
+
+            using var thumb = WriteableBitmap.DecodeToWidth(stream, 32);
+            using var fb = thumb.Lock();
+
+            var buffer = new byte[fb.RowBytes * fb.Size.Height];
+            Marshal.Copy(fb.Address, buffer, 0, buffer.Length);
+
+            var isRgba = fb.Format == PixelFormats.Rgba8888;
+            return ExtractColorSpec(
+                buffer,
+                fb.Size.Width,
+                fb.Size.Height,
+                fb.RowBytes,
+                isRgba);
+        }
+        catch (OperationCanceledException)
+        {
+            throw;
+        }
+        catch
+        {
+            return null;
+        }
+    }
 
     public static ImmersiveColorSpec ExtractColorSpec(string? coverHex)
     {

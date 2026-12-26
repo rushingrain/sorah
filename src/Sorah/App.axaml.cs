@@ -1,6 +1,13 @@
+using System;
+using AsyncImageLoader.Core.Pipeline;
+using AsyncImageLoader.Core.Sources;
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
+using KuGouMusic.Sdk;
+using KuGouMusic.Sdk.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Sorah.Services;
 using Sorah.ViewModels;
 using Sorah.Views;
 
@@ -8,6 +15,8 @@ namespace Sorah;
 
 public partial class App : Application
 {
+    private ServiceProvider? _serviceProvider;
+
     public override void Initialize()
     {
         AvaloniaXamlLoader.Load(this);
@@ -17,12 +26,54 @@ public partial class App : Application
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
+            var imageLoader = ImageLoaderPipelineBuilder
+                .RamCached()
+                .UseSourceResolver(new CompositeImageSourceResolver(
+                    new DataUriImageSourceResolver(),
+                    new FileImageSourceResolver(),
+                    new AvaloniaAssetSourceResolver(),
+                    new StorageImageSourceResolver()))
+                .Build();
+            AsyncImageLoader.ImageLoader.AsyncImageLoader = imageLoader;
+
+            var services = new ServiceCollection();
+            ConfigureServices(services);
+            _serviceProvider = services.BuildServiceProvider();
+
+            var mainViewModel = _serviceProvider.GetRequiredService<MainViewModel>();
             desktop.MainWindow = new MainWindow
             {
-                DataContext = new MainViewModel(),
+                DataContext = mainViewModel,
+            };
+
+            var accountService = _serviceProvider.GetRequiredService<IAccountService>();
+            _ = accountService.InitializeAsync();
+
+            desktop.Exit += (_, _) =>
+            {
+                _serviceProvider?.Dispose();
+                _serviceProvider = null;
+
+                if (imageLoader is IDisposable disposableLoader)
+                {
+                    disposableLoader.Dispose();
+                }
             };
         }
 
         base.OnFrameworkInitializationCompleted();
+    }
+
+    private static void ConfigureServices(IServiceCollection services)
+    {
+        services.AddSingleton(new KuGouClientOptions
+        {
+            Platform = KuGouPlatform.Lite,
+        });
+        services.AddSingleton<KuGouClient>();
+        services.AddSingleton<ISessionStore, FileSessionStore>();
+        services.AddSingleton<IAccountService, AccountService>();
+        services.AddSingleton<LoginDialogViewModel>();
+        services.AddSingleton<MainViewModel>();
     }
 }

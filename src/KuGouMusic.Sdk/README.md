@@ -9,3 +9,6 @@
 | Auth | `Auth.CreateQrCodeKeyAsync` | `module/login_qr_key.js` | `web` | 获取酷狗 App/Web 扫码登录 Key |
 | Auth | `Auth.BuildQrCodeLoginUrl` | `module/login_qr_create.js` | 无 | 拼接二维码扫码链接 |
 | Auth | `Auth.CheckQrCodeAsync` | `module/login_qr_check.js` | `web` | 轮询扫码状态并在确认后写入 Session |
+| Auth | `Auth.RegisterDeviceAsync` | `module/register_dev.js` | `android` + AES/RSA | 注册设备指纹并写入 Session `dfid` |
+| Auth | `Auth.RefreshTokenAsync` | `module/login_token.js` | `android` + AES/RSA | 刷新登录态并更新 Session 凭据 |
+| User | `User.GetUserDetailAsync` | `module/user_detail.js` | `android` + RSA | 获取当前登录用户昵称、头像等基础信息 |

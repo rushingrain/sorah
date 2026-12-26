@@ -17,6 +17,7 @@ public sealed class KuGouClient : IDisposable
     public KuGouClientOptions Options { get; }
     public KuGouSession Session { get; }
     public IAuthService Auth { get; }
+    public IUserService User { get; }
 
     public KuGouClient(KuGouClientOptions? options = null, KuGouSession? session = null)
         : this(CreateDefaultHttpClient(), ownsHttpClient: true, options, session)
@@ -46,6 +47,7 @@ public sealed class KuGouClient : IDisposable
 
         var executor = new KuGouRequestExecutor(_httpClient, Options, Session);
         Auth = new AuthService(executor, Options, Session);
+        User = new UserService(executor, Options, Session);
     }
 
     private static HttpClient CreateDefaultHttpClient()

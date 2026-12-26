@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading;
+using System.Threading.Tasks;
 using Avalonia.Media;
-using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -18,8 +18,26 @@ namespace Sorah.ViewModels;
 /// </summary>
 public partial class MainViewModel : ViewModelBase
 {
+    private const string LoggedOutUserName = "未登录";
+    private const string DefaultAvatarInitial = "S";
+    private const string DiscoverPageTitle = "为你推荐";
+    private const string DiscoverPageSubtitle = "根据你的听歌口味与概念版发现流实时生成";
+    private const string PlayModeListLoopText = "列表循环";
+    private const string LibraryTabFeatured = "精选";
+    private const string LibraryTabPlaylist = "歌单";
+    private const string LibraryTabRank = "排行榜";
+    private const string LibraryTabArtist = "歌手";
+    private const string LibraryTabNew = "新歌新碟";
+    private const string LibraryTabRadio = "场景与电台";
+    private const string ImmersiveTabLyrics = "歌词";
+    private const string ImmersiveTabComments = "评论";
+    private const string ImmersiveTabDetail = "详情";
+
+    private readonly IAccountService? _accountService;
     private readonly List<NavDestination> _backStack = [];
     private readonly List<NavDestination> _forwardStack = [];
+
+    public LoginDialogViewModel? LoginDialog { get; }
 
     public bool IsMacOS { get; } = OperatingSystem.IsMacOS();
     public bool IsWindows { get; } = OperatingSystem.IsWindows();
@@ -43,10 +61,10 @@ public partial class MainViewModel : ViewModelBase
     public partial string SelectedPlaylistId { get; set; } = string.Empty;
 
     [ObservableProperty]
-    public partial string CurrentPageTitle { get; set; } = "为你推荐";
+    public partial string CurrentPageTitle { get; set; } = DiscoverPageTitle;
 
     [ObservableProperty]
-    public partial string CurrentPageSubtitle { get; set; } = "根据你的听歌口味与概念版发现流实时生成";
+    public partial string CurrentPageSubtitle { get; set; } = DiscoverPageSubtitle;
 
     [ObservableProperty]
     public partial bool CanGoBack { get; set; }
@@ -75,10 +93,22 @@ public partial class MainViewModel : ViewModelBase
     public partial string SearchPlaceholder { get; set; } = "在这里输入你要搜索的内容";
 
     [ObservableProperty]
-    public partial bool IsLoggedIn { get; set; } = true;
+    public partial bool IsLoggedIn { get; set; }
 
     [ObservableProperty]
-    public partial string UserName { get; set; } = "Sorah 听友";
+    public partial string UserName { get; set; } = LoggedOutUserName;
+
+    [ObservableProperty]
+    public partial string? UserAvatarUrl { get; set; }
+
+    [ObservableProperty]
+    public partial string UserAvatarInitial { get; set; } = DefaultAvatarInitial;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasAccountNotice))]
+    public partial string? AccountNotice { get; set; }
+
+    public bool HasAccountNotice => !string.IsNullOrWhiteSpace(AccountNotice);
 
     [ObservableProperty]
     public partial string VipBadgeText { get; set; } = "概念 VIP";
@@ -101,14 +131,14 @@ public partial class MainViewModel : ViewModelBase
     [NotifyPropertyChangedFor(nameof(IsLibraryArtistTab))]
     [NotifyPropertyChangedFor(nameof(IsLibraryNewTab))]
     [NotifyPropertyChangedFor(nameof(IsLibraryRadioTab))]
-    public partial string SelectedLibraryTab { get; set; } = "精选";
+    public partial string SelectedLibraryTab { get; set; } = LibraryTabFeatured;
 
-    public bool IsLibraryFeaturedTab => SelectedLibraryTab == "精选";
-    public bool IsLibraryPlaylistTab => SelectedLibraryTab == "歌单";
-    public bool IsLibraryRankTab => SelectedLibraryTab == "排行榜";
-    public bool IsLibraryArtistTab => SelectedLibraryTab == "歌手";
-    public bool IsLibraryNewTab => SelectedLibraryTab == "新歌新碟";
-    public bool IsLibraryRadioTab => SelectedLibraryTab == "场景与电台";
+    public bool IsLibraryFeaturedTab => SelectedLibraryTab == LibraryTabFeatured;
+    public bool IsLibraryPlaylistTab => SelectedLibraryTab == LibraryTabPlaylist;
+    public bool IsLibraryRankTab => SelectedLibraryTab == LibraryTabRank;
+    public bool IsLibraryArtistTab => SelectedLibraryTab == LibraryTabArtist;
+    public bool IsLibraryNewTab => SelectedLibraryTab == LibraryTabNew;
+    public bool IsLibraryRadioTab => SelectedLibraryTab == LibraryTabRadio;
 
     // Bottom Player & Overlays
     private TimeSpan _totalDuration = TimeSpan.FromSeconds(269);
@@ -117,9 +147,6 @@ public partial class MainViewModel : ViewModelBase
 
     [ObservableProperty]
     public partial TrackItem CurrentTrack { get; set; }
-
-    [ObservableProperty]
-    public partial Bitmap? CurrentTrackCoverBitmap { get; set; }
 
     [ObservableProperty]
     public partial ImmersivePalette ImmersivePalette { get; set; } = CoverColorExtractor.CreateImmersivePalette("#1677FF");
@@ -131,7 +158,7 @@ public partial class MainViewModel : ViewModelBase
 
         ImmersivePalette = CoverColorExtractor.CreateImmersivePalette(value.CoverHex);
         _totalDuration = ParseDuration(value.DurationText);
-        _ = LoadCurrentTrackCoverAsync(value);
+        _ = UpdateImmersivePaletteAsync(value);
     }
 
     [ObservableProperty]
@@ -168,11 +195,11 @@ public partial class MainViewModel : ViewModelBase
 
     public string PlayModeText => CurrentPlayMode switch
     {
-        PlayMode.ListLoop => "列表循环",
+        PlayMode.ListLoop => PlayModeListLoopText,
         PlayMode.SingleLoop => "单曲循环",
         PlayMode.Shuffle => "随机播放",
         PlayMode.Sequential => "顺序播放",
-        _ => "列表循环"
+        _ => PlayModeListLoopText
     };
 
     [ObservableProperty]
@@ -213,11 +240,11 @@ public partial class MainViewModel : ViewModelBase
     [NotifyPropertyChangedFor(nameof(IsImmersiveLyricsTab))]
     [NotifyPropertyChangedFor(nameof(IsImmersiveCommentsTab))]
     [NotifyPropertyChangedFor(nameof(IsImmersiveDetailTab))]
-    public partial string ImmersiveTab { get; set; } = "歌词";
+    public partial string ImmersiveTab { get; set; } = ImmersiveTabLyrics;
 
-    public bool IsImmersiveLyricsTab => ImmersiveTab == "歌词";
-    public bool IsImmersiveCommentsTab => ImmersiveTab == "评论";
-    public bool IsImmersiveDetailTab => ImmersiveTab == "详情";
+    public bool IsImmersiveLyricsTab => ImmersiveTab == ImmersiveTabLyrics;
+    public bool IsImmersiveCommentsTab => ImmersiveTab == ImmersiveTabComments;
+    public bool IsImmersiveDetailTab => ImmersiveTab == ImmersiveTabDetail;
 
     public int QueueCount => PlayQueue.Count;
 
@@ -318,12 +345,12 @@ public partial class MainViewModel : ViewModelBase
 
     public ObservableCollection<string> LibraryTabs { get; } =
     [
-        "精选",
-        "歌单",
-        "排行榜",
-        "歌手",
-        "新歌新碟",
-        "场景与电台"
+        LibraryTabFeatured,
+        LibraryTabPlaylist,
+        LibraryTabRank,
+        LibraryTabArtist,
+        LibraryTabNew,
+        LibraryTabRadio
     ];
 
     public ObservableCollection<TrackItem> CurrentTracks { get; } = [];
@@ -378,7 +405,43 @@ public partial class MainViewModel : ViewModelBase
         RefreshVisibleRecommendedPlaylists();
     }
 
-    private async System.Threading.Tasks.Task LoadCurrentTrackCoverAsync(TrackItem track)
+    public MainViewModel(IAccountService accountService, LoginDialogViewModel loginDialog)
+        : this()
+    {
+        _accountService = accountService;
+        LoginDialog = loginDialog;
+
+        _accountService.StateChanged += OnAccountStateChanged;
+        ApplyAccountState(_accountService.CurrentState);
+    }
+
+    private void OnAccountStateChanged(object? sender, AccountState state)
+    {
+        Dispatcher.UIThread.Post(() => ApplyAccountState(state));
+    }
+
+    private void ApplyAccountState(AccountState state)
+    {
+        IsLoggedIn = state.IsLoggedIn;
+        if (state.IsLoggedIn && state.Profile is { } profile)
+        {
+            UserName = profile.Nickname;
+            UserAvatarUrl = profile.AvatarUrl;
+            UserAvatarInitial = string.IsNullOrWhiteSpace(profile.Nickname)
+                ? DefaultAvatarInitial
+                : profile.Nickname[..1].ToUpperInvariant();
+        }
+        else
+        {
+            UserName = LoggedOutUserName;
+            UserAvatarUrl = null;
+            UserAvatarInitial = DefaultAvatarInitial;
+        }
+
+        AccountNotice = state.NoticeMessage;
+    }
+
+    private async System.Threading.Tasks.Task UpdateImmersivePaletteAsync(TrackItem track)
     {
         var version = ++_coverLoadVersion;
         _coverLoadCts?.Cancel();
@@ -387,7 +450,6 @@ public partial class MainViewModel : ViewModelBase
 
         if (string.IsNullOrWhiteSpace(track.CoverUrl))
         {
-            CurrentTrackCoverBitmap = null;
             return;
         }
 
@@ -395,16 +457,22 @@ public partial class MainViewModel : ViewModelBase
         _coverLoadCts = cts;
         var token = cts.Token;
 
-        LoadedCover? loaded;
+        ImmersiveColorSpec? spec;
         try
         {
-            loaded = await CoverImageLoader.LoadAsync(track.CoverUrl, token).ConfigureAwait(false);
+            spec = await CoverColorExtractor.TryExtractColorSpecFromUrlAsync(track.CoverUrl, token).ConfigureAwait(false);
         }
         catch (OperationCanceledException)
         {
             return;
         }
 
+        if (spec is null)
+        {
+            return;
+        }
+
+        var extractedSpec = spec.Value;
         Dispatcher.UIThread.Post(() =>
         {
             if (version != _coverLoadVersion || token.IsCancellationRequested)
@@ -412,15 +480,7 @@ public partial class MainViewModel : ViewModelBase
                 return;
             }
 
-            if (loaded is not null)
-            {
-                CurrentTrackCoverBitmap = loaded.Bitmap;
-                ImmersivePalette = CoverColorExtractor.BuildPalette(loaded.ColorSpec);
-            }
-            else
-            {
-                CurrentTrackCoverBitmap = null;
-            }
+            ImmersivePalette = CoverColorExtractor.BuildPalette(extractedSpec);
         });
     }
 
@@ -684,7 +744,7 @@ public partial class MainViewModel : ViewModelBase
         SelectedNav = destination;
         (CurrentPageTitle, CurrentPageSubtitle) = destination switch
         {
-            NavDestination.Discover => ("为你推荐", "根据你的听歌口味与概念版发现流实时生成"),
+            NavDestination.Discover => (DiscoverPageTitle, DiscoverPageSubtitle),
             NavDestination.Library => ("乐库", "精选歌单、官方排行榜、歌手与新歌速递"),
             NavDestination.PrivateFm => ("私人 FM · 猜你喜欢", "基于红心曲库与场景偏好的无限音乐流"),
             NavDestination.LikedSongs => ("我喜欢的音乐", $"共 {CurrentTracks.Count(t => t.IsLiked)} 首红心收藏 · 支持本地与云端同步"),
@@ -737,11 +797,28 @@ public partial class MainViewModel : ViewModelBase
     private void ToggleCollectedPlaylists() => IsCollectedPlaylistsExpanded = !IsCollectedPlaylistsExpanded;
 
     [RelayCommand]
-    private void ToggleLogin()
+    private async Task OpenLoginDialogAsync()
     {
-        IsLoggedIn = !IsLoggedIn;
-        UserName = IsLoggedIn ? "Sorah 听友" : "未登录";
-        VipBadgeText = IsLoggedIn ? "概念 VIP" : "点击登录";
+        _accountService?.ClearNotice();
+        if (LoginDialog is not null)
+        {
+            await LoginDialog.OpenAsync();
+        }
+    }
+
+    [RelayCommand]
+    private async Task LogoutAsync()
+    {
+        if (_accountService is not null)
+        {
+            await _accountService.LogoutAsync();
+        }
+    }
+
+    [RelayCommand]
+    private void DismissAccountNotice()
+    {
+        _accountService?.ClearNotice();
     }
 
     [RelayCommand]

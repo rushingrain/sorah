@@ -6,9 +6,9 @@ namespace KuGouMusic.Sdk.Configuration;
 public sealed class KuGouClientOptions
 {
     /// <summary>
-    /// Target KuGou client platform (Standard or Lite).
+    /// Target KuGou client platform (Standard or Lite). Defaults to Lite (Concept).
     /// </summary>
-    public KuGouPlatform Platform { get; set; } = KuGouPlatform.Standard;
+    public KuGouPlatform Platform { get; set; } = KuGouPlatform.Lite;
 
     /// <summary>
     /// Default gateway base URI.
@@ -19,6 +19,16 @@ public sealed class KuGouClientOptions
     /// Login user service base URI.
     /// </summary>
     public Uri LoginUserBaseUri { get; set; } = new(KuGouProtocolConstants.DefaultLoginUserBaseUrl);
+
+    /// <summary>
+    /// User service base URI (used for device registration).
+    /// </summary>
+    public Uri UserServiceBaseUri { get; set; } = new(KuGouProtocolConstants.DefaultUserServiceBaseUrl);
+
+    /// <summary>
+    /// Token login/refresh service base URI.
+    /// </summary>
+    public Uri LoginByTokenBaseUri { get; set; } = new(KuGouProtocolConstants.DefaultLoginByTokenBaseUrl);
 
     /// <summary>
     /// User-Agent header sent on standard API requests.

@@ -31,6 +31,59 @@ internal sealed class KuGouRequestExecutor
         KuGouRequest request,
         CancellationToken cancellationToken = default)
     {
+        (HttpStatusCode statusCode, byte[] rawBytes) = await ExecuteHttpAsync(request, cancellationToken)
+            .ConfigureAwait(false);
+
+        string rawBody = Encoding.UTF8.GetString(rawBytes);
+
+        KuGouApiResponse<T>? envelope;
+        try
+        {
+            envelope = JsonSerializer.Deserialize<KuGouApiResponse<T>>(rawBody, KuGouJsonOptions.Response);
+        }
+        catch (JsonException ex)
+        {
+            throw new KuGouApiException(
+                "Failed to deserialize KuGou API response.",
+                httpStatusCode: statusCode,
+                rawBody: rawBody,
+                innerException: ex);
+        }
+
+        if (envelope is null)
+        {
+            throw new KuGouApiException(
+                "KuGou API returned an empty JSON payload.",
+                httpStatusCode: statusCode,
+                rawBody: rawBody);
+        }
+
+        if (!envelope.IsSuccess)
+        {
+            string messageText = envelope.EffectiveErrorMessage ?? "KuGou API request failed.";
+            throw new KuGouApiException(
+                $"{messageText} (status={envelope.Status}, error_code={envelope.EffectiveErrorCode})",
+                httpStatusCode: statusCode,
+                apiStatus: envelope.Status,
+                errorCode: envelope.EffectiveErrorCode,
+                rawBody: rawBody);
+        }
+
+        return envelope;
+    }
+
+    public async Task<byte[]> SendRawAsync(
+        KuGouRequest request,
+        CancellationToken cancellationToken = default)
+    {
+        (_, byte[] rawBytes) = await ExecuteHttpAsync(request, cancellationToken).ConfigureAwait(false);
+        return rawBytes;
+    }
+
+    private async Task<(HttpStatusCode StatusCode, byte[] RawBytes)> ExecuteHttpAsync(
+        KuGouRequest request,
+        CancellationToken cancellationToken)
+    {
         ArgumentNullException.ThrowIfNull(request);
 
         KuGouSessionSnapshot snapshot = _session.GetSnapshot();
@@ -79,50 +132,18 @@ internal sealed class KuGouRequestExecutor
         {
             CaptureSetCookies(response);
 
-            string rawBody = await response.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
+            byte[] rawBytes = await response.Content.ReadAsByteArrayAsync(cancellationToken).ConfigureAwait(false);
 
             if (!response.IsSuccessStatusCode)
             {
+                string rawBody = Encoding.UTF8.GetString(rawBytes);
                 throw new KuGouApiException(
                     $"KuGou API returned HTTP {(int)response.StatusCode} ({response.ReasonPhrase}).",
                     httpStatusCode: response.StatusCode,
                     rawBody: rawBody);
             }
 
-            KuGouApiResponse<T>? envelope;
-            try
-            {
-                envelope = JsonSerializer.Deserialize<KuGouApiResponse<T>>(rawBody, KuGouJsonOptions.Response);
-            }
-            catch (JsonException ex)
-            {
-                throw new KuGouApiException(
-                    "Failed to deserialize KuGou API response.",
-                    httpStatusCode: response.StatusCode,
-                    rawBody: rawBody,
-                    innerException: ex);
-            }
-
-            if (envelope is null)
-            {
-                throw new KuGouApiException(
-                    "KuGou API returned an empty JSON payload.",
-                    httpStatusCode: response.StatusCode,
-                    rawBody: rawBody);
-            }
-
-            if (!envelope.IsSuccess)
-            {
-                string messageText = envelope.EffectiveErrorMessage ?? "KuGou API request failed.";
-                throw new KuGouApiException(
-                    $"{messageText} (status={envelope.Status}, error_code={envelope.EffectiveErrorCode})",
-                    httpStatusCode: response.StatusCode,
-                    apiStatus: envelope.Status,
-                    errorCode: envelope.EffectiveErrorCode,
-                    rawBody: rawBody);
-            }
-
-            return envelope;
+            return (response.StatusCode, rawBytes);
         }
     }
 

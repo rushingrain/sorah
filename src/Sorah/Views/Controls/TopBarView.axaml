@@ -1,4 +1,5 @@
 <UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:asyncImageLoader="clr-namespace:AsyncImageLoader;assembly=AsyncImageLoader.Avalonia"
              xmlns:vm="using:Sorah.ViewModels"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="Sorah.Views.Controls.TopBarView"
@@ -78,31 +79,47 @@
           <Button x:Name="AccountTriggerButton" Classes="topbar-account" Click="OnAccountTriggerClicked">
             <StackPanel VerticalAlignment="Center" Orientation="Horizontal" Spacing="7">
               <!--  Circular Avatar  -->
-              <Border Width="28"
+              <Border Classes="topbar-avatar"
+                      Classes.logged-in="{Binding IsLoggedIn}"
+                      Width="28"
                       Height="28"
-                      Background="#FFFFFF"
+                      ClipToBounds="True"
                       CornerRadius="14">
-                <TextBlock HorizontalAlignment="Center"
-                           VerticalAlignment="Center"
-                           Foreground="{DynamicResource BrandPrimaryBrush}"
-                           FontSize="13"
-                           FontWeight="SemiBold"
-                           Text="S" />
+                <Grid>
+                  <TextBlock HorizontalAlignment="Center"
+                             VerticalAlignment="Center"
+                             Foreground="{DynamicResource BrandPrimaryBrush}"
+                             FontSize="13"
+                             FontWeight="SemiBold"
+                             IsVisible="{Binding IsLoggedIn}"
+                             Text="{Binding UserAvatarInitial}" />
+                  <PathIcon Width="14"
+                            Height="14"
+                            Foreground="{DynamicResource TextOnBrandBrush}"
+                            IsVisible="{Binding !IsLoggedIn}"
+                            Data="{StaticResource IconArtist}" />
+                  <Image IsVisible="{Binding UserAvatarUrl, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                         asyncImageLoader:ImageLoader.Source="{Binding UserAvatarUrl}"
+                         Stretch="UniformToFill" />
+                </Grid>
               </Border>
 
               <!--  Muted White Nickname (brightens on hover)  -->
               <TextBlock Classes="account-name"
+                         MaxWidth="110"
                          VerticalAlignment="Center"
                          FontSize="13"
                          FontWeight="Normal"
-                         Text="{Binding UserName}" />
+                         Text="{Binding UserName}"
+                         TextTrimming="CharacterEllipsis" />
 
-              <!--  Simple VIP Emblem  -->
+              <!--  Simple VIP Emblem (shown once VIP detail endpoint is integrated)  -->
               <Border Height="15"
                       Padding="4,0"
                       VerticalAlignment="Center"
                       Background="#FFFBE6"
-                      CornerRadius="7">
+                      CornerRadius="7"
+                      IsVisible="False">
                 <StackPanel VerticalAlignment="Center" Orientation="Horizontal" Spacing="2">
                   <PathIcon Width="9"
                             Height="9"
@@ -121,6 +138,7 @@
                         Width="10"
                         Height="10"
                         VerticalAlignment="Center"
+                        IsVisible="{Binding IsLoggedIn}"
                         Data="{StaticResource IconChevronDown}" />
             </StackPanel>
           </Button>
