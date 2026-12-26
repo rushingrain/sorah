@@ -1,5 +1,4 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <StreamGeometry x:Key="IconMusicNote">M12 3V13.55C11.41 13.21 10.73 13 10 13C7.79 13 6 14.79 6 17C6 19.21 7.79 21 10 21C12.21 21 14 19.21 14 17V7H18V3H12Z</StreamGeometry>
   <StreamGeometry x:Key="IconChevronLeft">M15.41 7.41L14 6L8 12L14 18L15.41 16.59L10.83 12L15.41 7.41Z</StreamGeometry>
   <StreamGeometry x:Key="IconChevronRight">M10 6L8.59 7.41L13.17 12L8.59 16.59L10 18L16 12L10 6Z</StreamGeometry>

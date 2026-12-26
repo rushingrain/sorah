@@ -39,10 +39,14 @@ public static class CoverImageLoader
     public static async Task<LoadedCover?> LoadAsync(string? url, CancellationToken cancellationToken = default)
     {
         if (string.IsNullOrWhiteSpace(url))
+        {
             return null;
+        }
 
         if (TryGetCached(url, out var cached))
+        {
             return cached;
+        }
 
         var entry = InFlight.GetOrAdd(url, CreateInFlightEntry);
         return await entry.Value.WaitAsync(cancellationToken).ConfigureAwait(false);

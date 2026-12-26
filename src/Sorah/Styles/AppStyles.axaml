@@ -1,19 +1,19 @@
 <Styles xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:Sorah.Views.Controls"
         xmlns:primitives="using:Avalonia.Controls.Primitives"
-        xmlns:controls="using:Sorah.Views.Controls">
-  <!-- Transparent PopupRoot so rounded/speech-bubble popups never show grey square corners -->
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!--  Transparent PopupRoot so rounded/speech-bubble popups never show grey square corners  -->
   <Style Selector="primitives|PopupRoot">
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="TransparencyLevelHint" Value="Transparent" />
   </Style>
 
-  <!-- Global typography defaults -->
+  <!--  Global typography defaults  -->
   <Style Selector="TextBlock">
     <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
   </Style>
 
-  <!-- Global ToolTip Style (placed after TextBlock so white foreground overrides #2C323B) -->
+  <!--  Global ToolTip Style (placed after TextBlock so white foreground overrides #2C323B)  -->
   <Style Selector="ToolTip">
     <Setter Property="Background" Value="#232933" />
     <Setter Property="Foreground" Value="#FFFFFF" />
@@ -33,12 +33,12 @@
     <Setter Property="FontFeatures" Value="tnum" />
   </Style>
 
-  <!-- Hover-only ScrollBar visibility for Sidebar & Route Content -->
+  <!--  Hover-only ScrollBar visibility for Sidebar & Route Content  -->
   <Style Selector="ScrollViewer.hover-scroll /template/ ScrollBar">
     <Setter Property="Opacity" Value="0" />
     <Setter Property="Transitions">
       <Transitions>
-        <DoubleTransition Property="Opacity" Duration="0:0:0.15" />
+        <DoubleTransition Duration="0:0:0.15" Property="Opacity" />
       </Transitions>
     </Setter>
   </Style>
@@ -46,7 +46,7 @@
     <Setter Property="Opacity" Value="1" />
   </Style>
 
-  <!-- TopBar Icon Buttons: compact 26x26, no box/background/black on hover, brighten glow instead -->
+  <!--  TopBar Icon Buttons: compact 26x26, no box/background/black on hover, brighten glow instead  -->
   <Style Selector="Button.topbar-icon">
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="Foreground" Value="{DynamicResource TextOnBrandBrush}" />
@@ -82,7 +82,7 @@
     </Style>
   </Style>
 
-  <!-- TopBar Back Button (bordered, brightens on hover without black/fill) -->
+  <!--  TopBar Back Button (bordered, brightens on hover without black/fill)  -->
   <Style Selector="Button.topbar-back">
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="Foreground" Value="{DynamicResource TextOnBrandBrush}" />
@@ -121,7 +121,7 @@
     </Style>
   </Style>
 
-  <!-- TopBar Search Box (crisp 6px radius) -->
+  <!--  TopBar Search Box (crisp 6px radius)  -->
   <Style Selector="TextBox.topbar-search">
     <Setter Property="Background" Value="{DynamicResource SurfaceGlassWhiteBrush}" />
     <Setter Property="Foreground" Value="{DynamicResource TextOnBrandBrush}" />
@@ -143,7 +143,7 @@
     </Style>
   </Style>
 
-  <!-- TopBar Borderless Account Trigger (muted white normally, bright white on hover) -->
+  <!--  TopBar Borderless Account Trigger (muted white normally, bright white on hover)  -->
   <Style Selector="Button.topbar-account">
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="Foreground" Value="#CCFFFFFF" />
@@ -172,14 +172,14 @@
     </Style>
   </Style>
 
-  <!-- Animated Popup Card (Search Suggestions & Account Card) -->
+  <!--  Animated Popup Card (Search Suggestions & Account Card)  -->
   <Style Selector="Border.popup-card">
     <Setter Property="Opacity" Value="0" />
     <Setter Property="RenderTransform" Value="translate(0px, -8px)" />
     <Setter Property="Transitions">
       <Transitions>
-        <DoubleTransition Property="Opacity" Duration="0:0:0.18" />
-        <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.18" Easing="CubicEaseOut" />
+        <DoubleTransition Duration="0:0:0.18" Property="Opacity" />
+        <TransformOperationsTransition Duration="0:0:0.18" Easing="CubicEaseOut" Property="RenderTransform" />
       </Transitions>
     </Setter>
   </Style>
@@ -188,7 +188,7 @@
     <Setter Property="RenderTransform" Value="translate(0px, 0px)" />
   </Style>
 
-  <!-- Account Card Menu Items -->
+  <!--  Account Card Menu Items  -->
   <Style Selector="Button.account-menu-item">
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
@@ -221,7 +221,7 @@
     </Style>
   </Style>
 
-  <!-- Sidebar Navigation Items (4px radius) -->
+  <!--  Sidebar Navigation Items (4px radius)  -->
   <Style Selector="Button.nav-item">
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
@@ -284,7 +284,7 @@
     </Style>
   </Style>
 
-  <!-- Sidebar Section Header Button -->
+  <!--  Sidebar Section Header Button  -->
   <Style Selector="Button.sidebar-section">
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="Foreground" Value="{DynamicResource TextTertiaryBrush}" />
@@ -312,7 +312,7 @@
     </Style>
   </Style>
 
-  <!-- Sidebar Small Action Button (e.g. 新建歌单 +) -->
+  <!--  Sidebar Small Action Button (e.g. 新建歌单 +)  -->
   <Style Selector="Button.sidebar-action">
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="Foreground" Value="{DynamicResource TextTertiaryBrush}" />
@@ -336,7 +336,7 @@
     </Style>
   </Style>
 
-  <!-- Secondary Tab Pills (4px crisp radius) -->
+  <!--  Secondary Tab Pills (4px crisp radius)  -->
   <Style Selector="Button.tab-pill">
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
@@ -356,7 +356,7 @@
     </Style>
   </Style>
 
-  <!-- Primary Brand Action Button (4px crisp radius) -->
+  <!--  Primary Brand Action Button (4px crisp radius)  -->
   <Style Selector="Button.brand-pill">
     <Setter Property="Background" Value="{DynamicResource BrandPrimaryBrush}" />
     <Setter Property="Foreground" Value="{DynamicResource TextOnBrandBrush}" />
@@ -372,7 +372,7 @@
     </Style>
   </Style>
 
-  <!-- Player Controls: no hover box or border, darken foreground only -->
+  <!--  Player Controls: no hover box or border, darken foreground only  -->
   <Style Selector="Button.player-icon">
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
@@ -406,7 +406,7 @@
     </Style>
   </Style>
 
-  <!-- Text-only Action Button (no hover background, darken foreground only) -->
+  <!--  Text-only Action Button (no hover background, darken foreground only)  -->
   <Style Selector="Button.text-action">
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
@@ -446,7 +446,7 @@
     </Style>
   </Style>
 
-  <!-- High-Density 48px Zebra Song Table Row -->
+  <!--  High-Density 48px Zebra Song Table Row  -->
   <Style Selector="Border.song-row">
     <Setter Property="Height" Value="48" />
     <Setter Property="CornerRadius" Value="4" />
@@ -466,14 +466,14 @@
     </Style>
   </Style>
 
-  <!-- Queue Drawer Slide Transition (Right-to-Left Open, Left-to-Right Close) -->
+  <!--  Queue Drawer Slide Transition (Right-to-Left Open, Left-to-Right Close)  -->
   <Style Selector="controls|QueueDrawerView">
     <Setter Property="RenderTransform" Value="translate(390px, 0px)" />
     <Setter Property="Opacity" Value="0" />
     <Setter Property="Transitions">
       <Transitions>
-        <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.24" Easing="CubicEaseOut" />
-        <DoubleTransition Property="Opacity" Duration="0:0:0.20" />
+        <TransformOperationsTransition Duration="0:0:0.24" Easing="CubicEaseOut" Property="RenderTransform" />
+        <DoubleTransition Duration="0:0:0.20" Property="Opacity" />
       </Transitions>
     </Setter>
   </Style>
@@ -482,7 +482,7 @@
     <Setter Property="Opacity" Value="1" />
   </Style>
 
-  <!-- Queue Drawer Row Hover (non-clickable row container, hover highlight + cover overlay) -->
+  <!--  Queue Drawer Row Hover (non-clickable row container, hover highlight + cover overlay)  -->
   <Style Selector="Border.queue-row">
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="Padding" Value="10,9" />
@@ -494,7 +494,7 @@
       <Setter Property="Opacity" Value="0" />
       <Setter Property="Transitions">
         <Transitions>
-          <DoubleTransition Property="Opacity" Duration="0:0:0.12" />
+          <DoubleTransition Duration="0:0:0.12" Property="Opacity" />
         </Transitions>
       </Setter>
     </Style>
@@ -503,7 +503,7 @@
     </Style>
   </Style>
 
-  <!-- Queue Drawer Cover Button (non-focusable so clicking partially-scrolled items never jumps ScrollViewer) -->
+  <!--  Queue Drawer Cover Button (non-focusable so clicking partially-scrolled items never jumps ScrollViewer)  -->
   <Style Selector="Button.queue-cover-btn">
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="BorderThickness" Value="0" />
@@ -518,7 +518,7 @@
     </Style>
   </Style>
 
-  <!-- Queue Drawer Playing Track Highlight -->
+  <!--  Queue Drawer Playing Track Highlight  -->
   <Style Selector="TextBlock.queue-title">
     <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
     <Style Selector="^.playing">
@@ -533,7 +533,7 @@
     </Style>
   </Style>
 
-  <!-- BottomPlayerBar Quality Badge (tight padding, balanced with player icons) -->
+  <!--  BottomPlayerBar Quality Badge (tight padding, balanced with player icons)  -->
   <Style Selector="Border.player-quality-badge">
     <Setter Property="Background" Value="{DynamicResource BrandPrimaryLightBrush}" />
     <Setter Property="BorderBrush" Value="{DynamicResource BrandPrimaryBrush}" />
@@ -552,7 +552,7 @@
     </Style>
   </Style>
 
-  <!-- Semantic Badges: unified to BrandPrimaryBrush with tinted (default) and pure-white (.white-bg) variants -->
+  <!--  Semantic Badges: unified to BrandPrimaryBrush with tinted (default) and pure-white (.white-bg) variants  -->
   <Style Selector="Border.badge-vip">
     <Setter Property="Background" Value="{DynamicResource BrandPrimaryLightBrush}" />
     <Setter Property="BorderBrush" Value="{DynamicResource BrandPrimaryBrush}" />
@@ -679,7 +679,7 @@
     </Style>
   </Style>
 
-  <!-- Discover Section Title Link (keep original color on hover) -->
+  <!--  Discover Section Title Link (keep original color on hover)  -->
   <Style Selector="Button.section-title-link">
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
@@ -708,7 +708,7 @@
     </Style>
   </Style>
 
-  <!-- Carousel Prev / Next Icon Button (hidden until gutter hover) -->
+  <!--  Carousel Prev / Next Icon Button (hidden until gutter hover)  -->
   <Style Selector="Button.carousel-nav">
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="BorderThickness" Value="0" />
@@ -743,7 +743,7 @@
     <Setter Property="Opacity" Value="0" />
     <Setter Property="Transitions">
       <Transitions>
-        <DoubleTransition Property="Opacity" Duration="0:0:0.15" />
+        <DoubleTransition Duration="0:0:0.15" Property="Opacity" />
       </Transitions>
     </Setter>
   </Style>
@@ -755,7 +755,7 @@
     <Setter Property="Cursor" Value="Arrow" />
   </Style>
 
-  <!-- Playlist Card Button (transparent container, no grey hover box) -->
+  <!--  Playlist Card Button (transparent container, no grey hover box)  -->
   <Style Selector="Button.playlist-card">
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="BorderThickness" Value="0" />
@@ -771,14 +771,14 @@
     </Style>
   </Style>
 
-  <!-- Discover New Song Card (transparent default, sky-tinted highlight on hover + cover play overlay) -->
+  <!--  Discover New Song Card (transparent default, sky-tinted highlight on hover + cover play overlay)  -->
   <Style Selector="Border.new-song-card">
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="CornerRadius" Value="6" />
     <Setter Property="Padding" Value="8,8" />
     <Setter Property="Transitions">
       <Transitions>
-        <BrushTransition Property="Background" Duration="0:0:0.15" />
+        <BrushTransition Duration="0:0:0.15" Property="Background" />
       </Transitions>
     </Setter>
     <Style Selector="^:pointerover">
@@ -788,7 +788,7 @@
       <Setter Property="Opacity" Value="0" />
       <Setter Property="Transitions">
         <Transitions>
-          <DoubleTransition Property="Opacity" Duration="0:0:0.12" />
+          <DoubleTransition Duration="0:0:0.12" Property="Opacity" />
         </Transitions>
       </Setter>
     </Style>
@@ -797,7 +797,7 @@
     </Style>
   </Style>
 
-  <!-- Discover Top Quick-Entry Cards (borderless, smooth elevation shadow on hover) -->
+  <!--  Discover Top Quick-Entry Cards (borderless, smooth elevation shadow on hover)  -->
   <Style Selector="Button.quick-entry-btn">
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="BorderThickness" Value="0" />
@@ -822,9 +822,9 @@
     <Setter Property="RenderTransform" Value="translate(0px, 0px)" />
     <Setter Property="Transitions">
       <Transitions>
-        <BoxShadowsTransition Property="BoxShadow" Duration="0:0:0.18" />
-        <BrushTransition Property="Background" Duration="0:0:0.18" />
-        <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.18" Easing="CubicEaseOut" />
+        <BoxShadowsTransition Duration="0:0:0.18" Property="BoxShadow" />
+        <BrushTransition Duration="0:0:0.18" Property="Background" />
+        <TransformOperationsTransition Duration="0:0:0.18" Easing="CubicEaseOut" Property="RenderTransform" />
       </Transitions>
     </Setter>
   </Style>
@@ -838,7 +838,7 @@
     <Setter Property="RenderTransform" Value="translate(0px, 0px)" />
   </Style>
 
-  <!-- Immersive Lyrics View: Pure-icon collapse button (no border/bg, brightens on hover) -->
+  <!--  Immersive Lyrics View: Pure-icon collapse button (no border/bg, brightens on hover)  -->
   <Style Selector="Button.immersive-close">
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="BorderThickness" Value="0" />
@@ -863,15 +863,15 @@
     </Style>
   </Style>
 
-  <!-- Immersive Lyrics Lines -->
+  <!--  Immersive Lyrics Lines  -->
   <Style Selector="TextBlock.lyric-line">
     <Setter Property="FontSize" Value="19" />
     <Setter Property="FontWeight" Value="Normal" />
     <Setter Property="Foreground" Value="#88FFFFFF" />
     <Setter Property="Transitions">
       <Transitions>
-        <DoubleTransition Property="FontSize" Duration="0:0:0.18" />
-        <BrushTransition Property="Foreground" Duration="0:0:0.18" />
+        <DoubleTransition Duration="0:0:0.18" Property="FontSize" />
+        <BrushTransition Duration="0:0:0.18" Property="Foreground" />
       </Transitions>
     </Setter>
     <Style Selector="^.scroll-focused">
@@ -885,7 +885,7 @@
     </Style>
   </Style>
 
-  <!-- Immersive Lyrics Scroll Seek Bubble (compact, transparent with border, muted -> bright on hover) -->
+  <!--  Immersive Lyrics Scroll Seek Bubble (compact, transparent with border, muted -> bright on hover)  -->
   <Style Selector="Button.lyric-seek-pill">
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="BorderBrush" Value="#55FFFFFF" />
@@ -917,7 +917,7 @@
     </Style>
   </Style>
 
-  <!-- Base defaults for BottomPlayerBar elements overridden in .immersive (never set inline LocalValue!) -->
+  <!--  Base defaults for BottomPlayerBar elements overridden in .immersive (never set inline LocalValue!)  -->
   <Style Selector="Border.player-bar-surface">
     <Setter Property="Background" Value="{DynamicResource SurfaceWindowBrush}" />
     <Setter Property="BorderBrush" Value="Transparent" />
@@ -930,7 +930,7 @@
     <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
   </Style>
 
-  <!-- BottomPlayerBar Adaptive Translucent Dark Surface + White-Text Theme when Immersive Lyrics View is Open -->
+  <!--  BottomPlayerBar Adaptive Translucent Dark Surface + White-Text Theme when Immersive Lyrics View is Open  -->
   <Style Selector="controls|BottomPlayerBarView.immersive">
     <Style Selector="^ Border.player-bar-surface">
       <Setter Property="Background" Value="#2C000000" />
@@ -997,9 +997,11 @@
     </Style>
   </Style>
 
-  <!-- ToolTip text must stay white: tooltips are logical children of their buttons, so
-       button descendant rules (e.g. Button.player-icon:pointerover TextBlock) would otherwise
-       leak into them. Triggered (:open) + last in file => always wins. -->
+  <!--
+    ToolTip text must stay white: tooltips are logical children of their buttons, so
+    button descendant rules (e.g. Button.player-icon:pointerover TextBlock) would otherwise
+    leak into them. Triggered (:open) + last in file => always wins.
+  -->
   <Style Selector="ToolTip:open /template/ ContentPresenter">
     <Setter Property="Foreground" Value="#FFFFFF" />
   </Style>

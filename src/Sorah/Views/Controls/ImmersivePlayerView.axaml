@@ -1,120 +1,111 @@
 <UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:vm="using:Sorah.ViewModels"
              xmlns:models="using:Sorah.Models"
+             xmlns:vm="using:Sorah.ViewModels"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="Sorah.Views.Controls.ImmersivePlayerView"
              x:DataType="vm:MainViewModel">
   <Grid ClipToBounds="True">
-    <!-- Static 4-Layer Diffused Mesh Background (zero BlurEffect overhead, no cover silhouette) -->
+    <!--  Static 4-Layer Diffused Mesh Background (zero BlurEffect overhead, no cover silhouette)  -->
     <Border Background="{Binding ImmersivePalette.BaseBrush}" IsHitTestVisible="False" />
     <Border Background="{Binding ImmersivePalette.GlowPrimaryBrush}" IsHitTestVisible="False" />
     <Border Background="{Binding ImmersivePalette.GlowSecondaryBrush}" IsHitTestVisible="False" />
     <Border Background="{Binding ImmersivePalette.GlowAccentBrush}" IsHitTestVisible="False" />
 
     <Grid RowDefinitions="82,*,76">
-      <!-- Row 0: Top Safe Area & Pure-Icon Collapse Button -->
-      <Border Grid.Row="0"
-              Background="Transparent"
-              PointerPressed="OnDragSurfacePointerPressed">
+      <!--  Row 0: Top Safe Area & Pure-Icon Collapse Button  -->
+      <Border Grid.Row="0" Background="Transparent" PointerPressed="OnDragSurfacePointerPressed">
         <Grid RowDefinitions="Auto,*">
           <Border Grid.Row="0"
                   Height="24"
-                  IsVisible="{Binding IsMacOS}"
-                  Background="Transparent" />
-          <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto" VerticalAlignment="Center">
-            <Button Grid.Column="0"
-                    Classes="immersive-close"
+                  Background="Transparent"
+                  IsVisible="{Binding IsMacOS}" />
+          <Grid Grid.Row="1" VerticalAlignment="Center" ColumnDefinitions="Auto,*,Auto">
+            <Button Classes="immersive-close"
+                    Grid.Column="0"
                     Margin="22,0,0,0"
-                    ToolTip.Tip="收起播放页"
-                    Command="{Binding ToggleImmersivePlayerCommand}">
-              <PathIcon Data="{StaticResource IconChevronDown}" Width="18" Height="18" />
+                    Command="{Binding ToggleImmersivePlayerCommand}"
+                    ToolTip.Tip="收起播放页">
+              <PathIcon Width="18" Height="18" Data="{StaticResource IconChevronDown}" />
             </Button>
 
             <Border Grid.Column="1" Background="Transparent" />
 
             <Border Grid.Column="2"
                     Width="138"
-                    IsVisible="{Binding IsWindows}"
-                    Background="Transparent" />
+                    Background="Transparent"
+                    IsVisible="{Binding IsWindows}" />
           </Grid>
         </Grid>
       </Border>
 
-      <!-- Row 1: Left Cover Only | Right Header + Narrowed Scrollable Lyrics -->
-      <Grid Grid.Row="1"
-            ColumnDefinitions="1*,1.15*"
-            Margin="64,8,64,20">
-        <!-- Left: Album Cover Only -->
+      <!--  Row 1: Left Cover Only | Right Header + Narrowed Scrollable Lyrics  -->
+      <Grid Grid.Row="1" Margin="64,8,64,20" ColumnDefinitions="1*,1.15*">
+        <!--  Left: Album Cover Only  -->
         <Border Grid.Column="0"
                 Width="300"
                 Height="300"
-                CornerRadius="10"
-                ClipToBounds="True"
                 HorizontalAlignment="Center"
                 VerticalAlignment="Center"
                 Background="{Binding CurrentTrack.CoverHex}"
-                BoxShadow="0 20 50 0 #55000000">
+                CornerRadius="10"
+                BoxShadow="0 20 50 0 #55000000"
+                ClipToBounds="True">
           <Grid>
-            <PathIcon Data="{StaticResource IconMusicNote}"
-                      Width="78" Height="78"
-                      Foreground="#CCFFFFFF" />
-            <Image Source="{Binding CurrentTrackCoverBitmap}"
-                   Stretch="UniformToFill"
-                   IsVisible="{Binding CurrentTrackCoverBitmap, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            <PathIcon Width="78"
+                      Height="78"
+                      Foreground="#CCFFFFFF"
+                      Data="{StaticResource IconMusicNote}" />
+            <Image IsVisible="{Binding CurrentTrackCoverBitmap, Converter={x:Static ObjectConverters.IsNotNull}}" Source="{Binding CurrentTrackCoverBitmap}" Stretch="UniformToFill" />
           </Grid>
         </Border>
 
-        <!-- Right: Song Title + Tags, Album & Artist, Narrowed Lyrics Viewport -->
+        <!--  Right: Song Title + Tags, Album & Artist, Narrowed Lyrics Viewport  -->
         <Grid Grid.Column="1"
-              RowDefinitions="Auto,*"
               MaxWidth="480"
+              Margin="28,0,0,0"
               HorizontalAlignment="Stretch"
-              Margin="28,0,0,0">
-          <!-- Line 1: Song Title | Line 2: Album & Artist -->
+              RowDefinitions="Auto,*">
+          <!--  Line 1: Song Title | Line 2: Album & Artist  -->
           <StackPanel Grid.Row="0" Margin="0,6,0,22" Spacing="8">
-            <TextBlock Text="{Binding CurrentTrack.Title}"
+            <TextBlock Foreground="#FFFFFF"
                        FontSize="26"
                        FontWeight="SemiBold"
-                       Foreground="#FFFFFF"
+                       Text="{Binding CurrentTrack.Title}"
                        TextTrimming="CharacterEllipsis" />
             <StackPanel Orientation="Horizontal" Spacing="20">
-              <TextBlock Text="{Binding CurrentTrack.Album, StringFormat='专辑：{0}'}"
+              <TextBlock Foreground="#A8FFFFFF"
                          FontSize="13.5"
-                         Foreground="#A8FFFFFF"
+                         Text="{Binding CurrentTrack.Album, StringFormat='专辑：{0}'}"
                          TextTrimming="CharacterEllipsis" />
-              <TextBlock Text="{Binding CurrentTrack.Artist, StringFormat='歌手：{0}'}"
+              <TextBlock Foreground="#A8FFFFFF"
                          FontSize="13.5"
-                         Foreground="#A8FFFFFF"
+                         Text="{Binding CurrentTrack.Artist, StringFormat='歌手：{0}'}"
                          TextTrimming="CharacterEllipsis" />
             </StackPanel>
           </StackPanel>
 
-          <!-- Lyrics Scroll Area (hidden scrollbar + right-edge scroll seek pointer bubble) -->
-          <Grid x:Name="LyricsViewport"
-                Grid.Row="1"
-                ClipToBounds="True">
+          <!--  Lyrics Scroll Area (hidden scrollbar + right-edge scroll seek pointer bubble)  -->
+          <Grid x:Name="LyricsViewport" Grid.Row="1" ClipToBounds="True">
             <ScrollViewer x:Name="LyricsScrollViewer"
-                          VerticalScrollBarVisibility="Hidden"
                           HorizontalScrollBarVisibility="Disabled"
-                          ScrollChanged="OnLyricsScrollChanged">
-              <ItemsControl x:Name="LyricsItemsControl"
-                            ItemsSource="{Binding SampleLyrics}"
-                            Padding="0,110,124,170">
+                          ScrollChanged="OnLyricsScrollChanged"
+                          VerticalScrollBarVisibility="Hidden">
+              <ItemsControl x:Name="LyricsItemsControl" Padding="0,110,124,170" ItemsSource="{Binding SampleLyrics}">
                 <ItemsControl.ItemTemplate>
                   <DataTemplate x:DataType="models:LyricLine">
                     <TextBlock Classes="lyric-line"
+                               Margin="0,12"
                                Classes.current="{Binding IsCurrent}"
                                Classes.scroll-focused="{Binding IsScrollFocused}"
-                               Text="{Binding Text}"
                                LineHeight="32"
-                               TextWrapping="Wrap"
-                               Margin="0,12" />
+                               Text="{Binding Text}"
+                               TextWrapping="Wrap" />
                   </DataTemplate>
                 </ItemsControl.ItemTemplate>
               </ItemsControl>
             </ScrollViewer>
 
-            <!-- Fixed Right-Edge Seek Pointer Bubble (no horizontal line, transparent with border) -->
+            <!--  Fixed Right-Edge Seek Pointer Bubble (no horizontal line, transparent with border)  -->
             <Grid x:Name="SeekPointerOverlay"
                   HorizontalAlignment="Right"
                   VerticalAlignment="Top"
@@ -122,25 +113,26 @@
                   IsHitTestVisible="False">
               <Grid.Transitions>
                 <Transitions>
-                  <DoubleTransition Property="Opacity" Duration="0:0:0.18" />
+                  <DoubleTransition Duration="0:0:0.18" Property="Opacity" />
                 </Transitions>
               </Grid.Transitions>
 
               <Button x:Name="SeekPreviewButton"
                       Classes="lyric-seek-pill"
-                      ToolTip.Tip="跳转到此处播放"
                       PointerEntered="OnSeekPillPointerEntered"
-                      PointerExited="OnSeekPillPointerExited">
-                <StackPanel Orientation="Horizontal" Spacing="3.5" VerticalAlignment="Center">
-                  <PathIcon Data="{StaticResource IconPlay}"
-                            Width="8.5" Height="8.5"
-                            VerticalAlignment="Center" />
+                      PointerExited="OnSeekPillPointerExited"
+                      ToolTip.Tip="跳转到此处播放">
+                <StackPanel VerticalAlignment="Center" Orientation="Horizontal" Spacing="3.5">
+                  <PathIcon Width="8.5"
+                            Height="8.5"
+                            VerticalAlignment="Center"
+                            Data="{StaticResource IconPlay}" />
                   <TextBlock x:Name="SeekPreviewTimeText"
                              Classes="tnum"
-                             Text="01:24"
+                             VerticalAlignment="Center"
                              FontSize="11"
                              FontWeight="Medium"
-                             VerticalAlignment="Center" />
+                             Text="01:24" />
                 </StackPanel>
               </Button>
             </Grid>
@@ -148,7 +140,7 @@
         </Grid>
       </Grid>
 
-      <!-- Row 2: Reserved 76px Space for Adaptive BottomPlayerBarView -->
+      <!--  Row 2: Reserved 76px Space for Adaptive BottomPlayerBarView  -->
       <Border Grid.Row="2" Background="Transparent" IsHitTestVisible="False" />
     </Grid>
   </Grid>

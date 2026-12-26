@@ -1,153 +1,155 @@
 <UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Sorah.ViewModels"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="Sorah.Views.Controls.TopBarView"
              x:DataType="vm:MainViewModel">
-  <Border Height="82"
-          Background="{DynamicResource BrandTopBarGradientBrush}"
-          PointerPressed="OnDragSurfacePointerPressed">
+  <Border Height="82" Background="{DynamicResource BrandTopBarGradientBrush}" PointerPressed="OnDragSurfacePointerPressed">
     <Grid RowDefinitions="Auto,*">
-      <!-- macOS Traffic Lights Top Safe Area -->
+      <!--  macOS Traffic Lights Top Safe Area  -->
       <Border Grid.Row="0"
               Height="24"
-              IsVisible="{Binding IsMacOS}"
-              Background="Transparent" />
+              Background="Transparent"
+              IsVisible="{Binding IsMacOS}" />
 
-      <Grid Grid.Row="1" ColumnDefinitions="200,Auto,*,Auto,Auto" VerticalAlignment="Center">
-        <!-- Far-Left Logo Column -->
+      <Grid Grid.Row="1" VerticalAlignment="Center" ColumnDefinitions="200,Auto,*,Auto,Auto">
+        <!--  Far-Left Logo Column  -->
         <StackPanel Grid.Column="0"
-                    Orientation="Horizontal"
-                    Spacing="10"
                     Margin="28,0,0,0"
-                    VerticalAlignment="Center">
-          <Border Width="34" Height="34"
-                  CornerRadius="6"
-                  Background="#28FFFFFF">
-            <PathIcon Data="{StaticResource IconMusicNote}"
-                      Width="20" Height="20"
-                      Foreground="{DynamicResource TextOnBrandBrush}" />
+                    VerticalAlignment="Center"
+                    Orientation="Horizontal"
+                    Spacing="10">
+          <Border Width="34"
+                  Height="34"
+                  Background="#28FFFFFF"
+                  CornerRadius="6">
+            <PathIcon Width="20"
+                      Height="20"
+                      Foreground="{DynamicResource TextOnBrandBrush}"
+                      Data="{StaticResource IconMusicNote}" />
           </Border>
-          <TextBlock Text="Sorah"
+          <TextBlock VerticalAlignment="Center"
+                     Foreground="{DynamicResource TextOnBrandBrush}"
                      FontSize="20"
                      FontWeight="SemiBold"
-                     Foreground="{DynamicResource TextOnBrandBrush}"
-                     VerticalAlignment="Center" />
+                     Text="Sorah" />
         </StackPanel>
 
-        <!-- Back Navigation + Short Search Box -->
+        <!--  Back Navigation + Short Search Box  -->
         <StackPanel Grid.Column="1"
-                    Orientation="Horizontal"
-                    Spacing="10"
                     Margin="38,0,0,0"
-                    VerticalAlignment="Center">
+                    VerticalAlignment="Center"
+                    Orientation="Horizontal"
+                    Spacing="10">
           <Button Classes="topbar-back"
-                  Command="{Binding GoBackCommand}"
                   IsEnabled="{Binding CanGoBack}"
+                  Command="{Binding GoBackCommand}"
                   ToolTip.Tip="后退">
-            <PathIcon Data="{StaticResource IconChevronLeft}" Width="14" Height="14" />
+            <PathIcon Width="14" Height="14" Data="{StaticResource IconChevronLeft}" />
           </Button>
 
           <Grid Width="256">
             <TextBox x:Name="SearchBox"
                      Classes="topbar-search"
-                     Text="{Binding SearchText}"
-                     PlaceholderText="{Binding SearchPlaceholder}"
                      GotFocus="OnSearchBoxGotFocus"
+                     KeyDown="OnSearchBoxKeyDown"
+                     PlaceholderText="{Binding SearchPlaceholder}"
                      PointerPressed="OnSearchBoxPointerPressed"
-                     KeyDown="OnSearchBoxKeyDown" />
-            <PathIcon Data="{StaticResource IconSearch}"
-                      Width="14" Height="14"
-                      Foreground="{DynamicResource TextOnBrandMutedBrush}"
+                     Text="{Binding SearchText}" />
+            <PathIcon Width="14"
+                      Height="14"
+                      Margin="12,0,0,0"
                       HorizontalAlignment="Left"
                       VerticalAlignment="Center"
-                      Margin="12,0,0,0"
+                      Foreground="{DynamicResource TextOnBrandMutedBrush}"
+                      Data="{StaticResource IconSearch}"
                       IsHitTestVisible="False" />
           </Grid>
         </StackPanel>
 
-        <!-- Drag Spacer -->
+        <!--  Drag Spacer  -->
         <Border Grid.Column="2" Background="Transparent" />
 
-        <!-- Right: Borderless Account Trigger + Compact Utility Toolbar -->
+        <!--  Right: Borderless Account Trigger + Compact Utility Toolbar  -->
         <StackPanel Grid.Column="3"
-                    Orientation="Horizontal"
-                    Spacing="10"
                     Margin="0,0,14,0"
-                    VerticalAlignment="Center">
-          <Button x:Name="AccountTriggerButton"
-                  Classes="topbar-account"
-                  Click="OnAccountTriggerClicked">
-            <StackPanel Orientation="Horizontal" Spacing="7" VerticalAlignment="Center">
-              <!-- Circular Avatar -->
-              <Border Width="28" Height="28"
-                      CornerRadius="14"
-                      Background="#FFFFFF">
-                <TextBlock Text="S"
+                    VerticalAlignment="Center"
+                    Orientation="Horizontal"
+                    Spacing="10">
+          <Button x:Name="AccountTriggerButton" Classes="topbar-account" Click="OnAccountTriggerClicked">
+            <StackPanel VerticalAlignment="Center" Orientation="Horizontal" Spacing="7">
+              <!--  Circular Avatar  -->
+              <Border Width="28"
+                      Height="28"
+                      Background="#FFFFFF"
+                      CornerRadius="14">
+                <TextBlock HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           Foreground="{DynamicResource BrandPrimaryBrush}"
                            FontSize="13"
                            FontWeight="SemiBold"
-                           Foreground="{DynamicResource BrandPrimaryBrush}"
-                           HorizontalAlignment="Center"
-                           VerticalAlignment="Center" />
+                           Text="S" />
               </Border>
 
-              <!-- Muted White Nickname (brightens on hover) -->
+              <!--  Muted White Nickname (brightens on hover)  -->
               <TextBlock Classes="account-name"
-                         Text="{Binding UserName}"
+                         VerticalAlignment="Center"
                          FontSize="13"
                          FontWeight="Normal"
-                         VerticalAlignment="Center" />
+                         Text="{Binding UserName}" />
 
-              <!-- Simple VIP Emblem -->
-              <Border Background="#FFFBE6"
-                      CornerRadius="7"
-                      Height="15"
+              <!--  Simple VIP Emblem  -->
+              <Border Height="15"
                       Padding="4,0"
-                      VerticalAlignment="Center">
-                <StackPanel Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
-                  <PathIcon Data="{StaticResource IconCrown}"
-                            Width="9" Height="9"
-                            Foreground="{DynamicResource BadgeVipBrush}" />
-                  <TextBlock Text="VIP"
+                      VerticalAlignment="Center"
+                      Background="#FFFBE6"
+                      CornerRadius="7">
+                <StackPanel VerticalAlignment="Center" Orientation="Horizontal" Spacing="2">
+                  <PathIcon Width="9"
+                            Height="9"
+                            Foreground="{DynamicResource BadgeVipBrush}"
+                            Data="{StaticResource IconCrown}" />
+                  <TextBlock VerticalAlignment="Center"
+                             Foreground="{DynamicResource BadgeVipBrush}"
                              FontSize="8.5"
                              FontWeight="SemiBold"
-                             Foreground="{DynamicResource BadgeVipBrush}"
-                             VerticalAlignment="Center" />
+                             Text="VIP" />
                 </StackPanel>
               </Border>
 
-              <!-- Dropdown Chevron (reusing IconChevronDown) -->
+              <!--  Dropdown Chevron (reusing IconChevronDown)  -->
               <PathIcon Classes="account-chevron"
-                        Data="{StaticResource IconChevronDown}"
-                        Width="10" Height="10"
-                        VerticalAlignment="Center" />
+                        Width="10"
+                        Height="10"
+                        VerticalAlignment="Center"
+                        Data="{StaticResource IconChevronDown}" />
             </StackPanel>
           </Button>
 
-          <!-- Compact Utility Buttons: Mail, Settings, Skin, Mini Player -->
-          <StackPanel Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
+          <!--  Compact Utility Buttons: Mail, Settings, Skin, Mini Player  -->
+          <StackPanel VerticalAlignment="Center" Orientation="Horizontal" Spacing="2">
             <Button Classes="topbar-icon" ToolTip.Tip="消息中心">
-              <PathIcon Data="{StaticResource IconMail}" Width="14.5" Height="14.5" />
+              <PathIcon Width="14.5" Height="14.5" Data="{StaticResource IconMail}" />
             </Button>
 
             <Button Classes="topbar-icon" ToolTip.Tip="设置（音频设备 / 音质 / 快捷键）">
-              <PathIcon Data="{StaticResource IconSettings}" Width="14.5" Height="14.5" />
+              <PathIcon Width="14.5" Height="14.5" Data="{StaticResource IconSettings}" />
             </Button>
 
             <Button Classes="topbar-icon" ToolTip.Tip="个性皮肤">
-              <PathIcon Data="{StaticResource IconSkin}" Width="14.5" Height="14.5" />
+              <PathIcon Width="14.5" Height="14.5" Data="{StaticResource IconSkin}" />
             </Button>
 
             <Button Classes="topbar-icon" ToolTip.Tip="迷你小窗模式">
-              <PathIcon Data="{StaticResource IconMiniPlayer}" Width="14.5" Height="14.5" />
+              <PathIcon Width="14.5" Height="14.5" Data="{StaticResource IconMiniPlayer}" />
             </Button>
           </StackPanel>
         </StackPanel>
 
-        <!-- Windows Native Caption Buttons Safe Area (138px) -->
+        <!--  Windows Native Caption Buttons Safe Area (138px)  -->
         <Border Grid.Column="4"
                 Width="138"
-                IsVisible="{Binding IsWindows}"
-                Background="Transparent" />
+                Background="Transparent"
+                IsVisible="{Binding IsWindows}" />
       </Grid>
     </Grid>
   </Border>

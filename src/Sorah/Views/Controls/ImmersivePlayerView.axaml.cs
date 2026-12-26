@@ -27,7 +27,9 @@ public partial class ImmersivePlayerView : UserControl
         {
             _seekOverlayHideTimer.Stop();
             if (!_isHoveringSeekPill)
+            {
                 HideSeekPointerOverlay();
+            }
         };
 
         LyricsViewport.SizeChanged += (_, _) => UpdateSeekPointerVerticalPosition();
@@ -36,25 +38,33 @@ public partial class ImmersivePlayerView : UserControl
     private void OnDragSurfacePointerPressed(object? sender, PointerPressedEventArgs e)
     {
         if (!e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
+        {
             return;
+        }
 
         if (e.Source is Control source)
         {
             for (var current = source; current is not null; current = current.Parent as Control)
             {
                 if (current is Button)
+                {
                     return;
+                }
             }
         }
 
         if (TopLevel.GetTopLevel(this) is Window window)
         {
             if (e.ClickCount == 2)
+            {
                 window.WindowState = window.WindowState == WindowState.Maximized
                     ? WindowState.Normal
                     : WindowState.Maximized;
+            }
             else
+            {
                 window.BeginMoveDrag(e);
+            }
         }
     }
 
@@ -69,7 +79,9 @@ public partial class ImmersivePlayerView : UserControl
         }
 
         if (Math.Abs(currentOffset.Y - _lastScrollOffset.Y) < 0.5)
+        {
             return;
+        }
 
         _lastScrollOffset = currentOffset;
         UpdateSeekPointerVerticalPosition();
@@ -81,7 +93,9 @@ public partial class ImmersivePlayerView : UserControl
     {
         var viewportHeight = LyricsViewport.Bounds.Height;
         if (viewportHeight <= 0)
+        {
             return;
+        }
 
         var pointerY = Math.Round(viewportHeight * 0.38);
         SeekPointerOverlay.Margin = new Thickness(0, Math.Max(0, pointerY - 11), 0, 0);
@@ -91,7 +105,9 @@ public partial class ImmersivePlayerView : UserControl
     {
         var viewportHeight = LyricsViewport.Bounds.Height;
         if (viewportHeight <= 0)
+        {
             return;
+        }
 
         var pointerY = viewportHeight * 0.38;
         LyricLine? closestLine = null;
@@ -100,11 +116,15 @@ public partial class ImmersivePlayerView : UserControl
         for (var i = 0; i < LyricsItemsControl.ItemCount; i++)
         {
             if (LyricsItemsControl.ContainerFromIndex(i) is not Control container)
+            {
                 continue;
+            }
 
             var topLeft = container.TranslatePoint(new Point(0, 0), LyricsViewport);
             if (topLeft is null)
+            {
                 continue;
+            }
 
             var centerY = topLeft.Value.Y + container.Bounds.Height / 2.0;
             var distance = Math.Abs(centerY - pointerY);
@@ -118,7 +138,9 @@ public partial class ImmersivePlayerView : UserControl
         if (closestLine is not null)
         {
             if (_scrollFocusedLine is not null && _scrollFocusedLine != closestLine)
+            {
                 _scrollFocusedLine.IsScrollFocused = false;
+            }
 
             _scrollFocusedLine = closestLine;
             _scrollFocusedLine.IsScrollFocused = true;

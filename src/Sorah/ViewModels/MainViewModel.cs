@@ -408,7 +408,9 @@ public partial class MainViewModel : ViewModelBase
         Dispatcher.UIThread.Post(() =>
         {
             if (version != _coverLoadVersion || token.IsCancellationRequested)
+            {
                 return;
+            }
 
             if (loaded is not null)
             {
@@ -425,15 +427,21 @@ public partial class MainViewModel : ViewModelBase
     private void UpdateActiveLyricByTime(TimeSpan currentTime)
     {
         if (SampleLyrics.Count == 0)
+        {
             return;
+        }
 
         var activeIndex = -1;
         for (var i = 0; i < SampleLyrics.Count; i++)
         {
             if (SampleLyrics[i].Timestamp <= currentTime)
+            {
                 activeIndex = i;
+            }
             else
+            {
                 break;
+            }
         }
 
         for (var i = 0; i < SampleLyrics.Count; i++)
@@ -461,7 +469,9 @@ public partial class MainViewModel : ViewModelBase
     public void UpdatePlaylistLayout(double availableWidth)
     {
         if (availableWidth <= 100)
+        {
             return;
+        }
 
         const double gap = 14.0;
         const double targetCover = 116.0;
@@ -473,15 +483,21 @@ public partial class MainViewModel : ViewModelBase
         var pageSize = Math.Clamp((int)Math.Round((availableWidth + gap) / (targetCover + gap)), minPageSize, maxPageSize);
 
         while (pageSize < maxPageSize && (availableWidth - gap * (pageSize - 1)) / pageSize > maxCover)
+        {
             pageSize++;
+        }
 
         while (pageSize > minPageSize && (availableWidth - gap * (pageSize - 1)) / pageSize < minCover)
+        {
             pageSize--;
+        }
 
         var coverSize = Math.Floor(Math.Clamp((availableWidth - gap * (pageSize - 1)) / pageSize, minCover, maxCover));
 
         if (Math.Abs(coverSize - PlaylistCoverSize) > 0.01)
+        {
             PlaylistCoverSize = coverSize;
+        }
 
         if (pageSize != PlaylistPageSize || VisibleRecommendedPlaylists.Count != pageSize)
         {
@@ -494,7 +510,9 @@ public partial class MainViewModel : ViewModelBase
     private void NextRecommendedPage()
     {
         if (_recommendedPageIndex >= RecommendedTotalPages - 1)
+        {
             return;
+        }
 
         _recommendedPageIndex++;
         RefreshVisibleRecommendedPlaylists();
@@ -504,7 +522,9 @@ public partial class MainViewModel : ViewModelBase
     private void PreviousRecommendedPage()
     {
         if (_recommendedPageIndex <= 0)
+        {
             return;
+        }
 
         _recommendedPageIndex--;
         RefreshVisibleRecommendedPlaylists();
@@ -610,7 +630,9 @@ public partial class MainViewModel : ViewModelBase
     private void Navigate(NavDestination destination)
     {
         if (SelectedNav == destination && destination != NavDestination.PlaylistDetail)
+        {
             return;
+        }
 
         _backStack.Add(SelectedNav);
         _forwardStack.Clear();
@@ -632,7 +654,11 @@ public partial class MainViewModel : ViewModelBase
     [RelayCommand]
     private void GoBack()
     {
-        if (_backStack.Count == 0) return;
+        if (_backStack.Count == 0)
+        {
+            return;
+        }
+
         _forwardStack.Add(SelectedNav);
         var prev = _backStack[^1];
         _backStack.RemoveAt(_backStack.Count - 1);
@@ -642,7 +668,11 @@ public partial class MainViewModel : ViewModelBase
     [RelayCommand]
     private void GoForward()
     {
-        if (_forwardStack.Count == 0) return;
+        if (_forwardStack.Count == 0)
+        {
+            return;
+        }
+
         _backStack.Add(SelectedNav);
         var next = _forwardStack[^1];
         _forwardStack.RemoveAt(_forwardStack.Count - 1);
@@ -678,10 +708,14 @@ public partial class MainViewModel : ViewModelBase
     private void SubmitSearch()
     {
         if (string.IsNullOrWhiteSpace(SearchText))
+        {
             SearchText = "晴天";
+        }
 
         if (!SearchHistory.Contains(SearchText))
+        {
             SearchHistory.Insert(0, SearchText);
+        }
 
         Navigate(NavDestination.SearchResults);
     }
@@ -730,9 +764,15 @@ public partial class MainViewModel : ViewModelBase
         }
 
         foreach (var item in CurrentTracks)
+        {
             item.IsPlaying = false;
+        }
+
         foreach (var item in PlayQueue)
+        {
             item.IsPlaying = false;
+        }
+
         NewSongsSection.ClearPlayingState();
         HiddenGemsSection.ClearPlayingState();
 
@@ -753,7 +793,11 @@ public partial class MainViewModel : ViewModelBase
 
     private void StepTrack(int delta)
     {
-        if (PlayQueue.Count == 0) return;
+        if (PlayQueue.Count == 0)
+        {
+            return;
+        }
+
         var idx = PlayQueue.IndexOf(CurrentTrack);
         var nextIdx = (idx + delta + PlayQueue.Count) % PlayQueue.Count;
         PlayTrack(PlayQueue[nextIdx]);
