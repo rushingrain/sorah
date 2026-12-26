@@ -38,9 +38,14 @@ public partial class MainWindow : Window
     private void OnWindowSizeChanged(object? sender, SizeChangedEventArgs e)
     {
         if (SearchPopupBorder.Classes.Contains("open"))
+        {
             PositionSearchOverlay();
+        }
+
         if (AccountPopupBorder.Classes.Contains("open"))
+        {
             PositionAccountOverlay();
+        }
     }
 
     private void OpenSearchOverlay()
@@ -82,7 +87,9 @@ public partial class MainWindow : Window
     {
         var pos = TopBar.SearchAnchor.TranslatePoint(new Point(0, 0), this);
         if (pos is null)
+        {
             return;
+        }
 
         var left = Math.Clamp(pos.Value.X - 28, 12, Math.Max(12, Bounds.Width - 312));
         SearchPopupBorder.Margin = new Thickness(left, 82, 0, 0);
@@ -92,7 +99,9 @@ public partial class MainWindow : Window
     {
         var pos = TopBar.AccountAnchor.TranslatePoint(new Point(TopBar.AccountAnchor.Bounds.Width, 0), this);
         if (pos is null)
+        {
             return;
+        }
 
         var left = Math.Clamp(pos.Value.X - 244, 12, Math.Max(12, Bounds.Width - 256));
         AccountPopupBorder.Margin = new Thickness(left, 82, 0, 0);
@@ -144,7 +153,9 @@ public partial class MainWindow : Window
         }
 
         if (source?.FindAncestorOfType<TextBox>() is not null)
+        {
             return;
+        }
 
         FocusManager?.Focus(null);
     }
@@ -154,7 +165,10 @@ public partial class MainWindow : Window
         while (control is not null)
         {
             if (control is Border b && b.Name == borderName)
+            {
                 return true;
+            }
+
             control = control.Parent as Control;
         }
 

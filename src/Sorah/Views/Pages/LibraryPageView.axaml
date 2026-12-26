@@ -1,14 +1,14 @@
 <UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:vm="using:Sorah.ViewModels"
              xmlns:models="using:Sorah.Models"
+             xmlns:vm="using:Sorah.ViewModels"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="Sorah.Views.Pages.LibraryPageView"
              x:DataType="vm:MainViewModel">
   <ScrollViewer Classes="hover-scroll" VerticalScrollBarVisibility="Auto">
     <StackPanel Margin="38,20,38,28" Spacing="20">
-      <!-- Page Header + Secondary Tabs -->
+      <!--  Page Header + Secondary Tabs  -->
       <StackPanel Spacing="12">
-        <TextBlock Text="乐库" FontSize="22" FontWeight="SemiBold" />
+        <TextBlock FontSize="22" FontWeight="SemiBold" Text="乐库" />
         <ItemsControl ItemsSource="{Binding LibraryTabs}">
           <ItemsControl.ItemsPanel>
             <ItemsPanelTemplate>
@@ -17,9 +17,7 @@
           </ItemsControl.ItemsPanel>
           <ItemsControl.ItemTemplate>
             <DataTemplate x:DataType="x:String">
-              <Button Classes="tab-pill"
-                      Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).SelectLibraryTabCommand}"
-                      CommandParameter="{Binding}">
+              <Button Classes="tab-pill" Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).SelectLibraryTabCommand}" CommandParameter="{Binding}">
                 <TextBlock Text="{Binding}" />
               </Button>
             </DataTemplate>
@@ -27,33 +25,29 @@
         </ItemsControl>
       </StackPanel>
 
-      <!-- Active Tab Label -->
-      <Border Background="{DynamicResource BrandPrimaryLightBrush}"
-              CornerRadius="6"
-              Padding="20,18">
+      <!--  Active Tab Label  -->
+      <Border Padding="20,18" Background="{DynamicResource BrandPrimaryLightBrush}" CornerRadius="6">
         <Grid ColumnDefinitions="*,Auto">
-          <StackPanel Grid.Column="0" Spacing="6" VerticalAlignment="Center">
-            <TextBlock Text="{Binding SelectedLibraryTab, StringFormat='乐库 · {0}'}"
+          <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="6">
+            <TextBlock Foreground="{DynamicResource BrandPrimaryBrush}"
                        FontSize="18"
                        FontWeight="SemiBold"
-                       Foreground="{DynamicResource BrandPrimaryBrush}" />
-            <TextBlock Text="整合乐库 Banner、编辑精选专区、分类歌单（主题/音效）、官方排行榜、歌手库、新碟上架与场景电台"
-                       FontSize="12.5"
-                       Foreground="{DynamicResource TextSecondaryBrush}" />
+                       Text="{Binding SelectedLibraryTab, StringFormat='乐库 · {0}'}" />
+            <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12.5" Text="整合乐库 Banner、编辑精选专区、分类歌单（主题/音效）、官方排行榜、歌手库、新碟上架与场景电台" />
           </StackPanel>
-          <Button Grid.Column="1"
-                  Classes="brand-pill"
+          <Button Classes="brand-pill"
+                  Grid.Column="1"
                   VerticalAlignment="Center"
                   Command="{Binding NavigateCommand}"
                   CommandParameter="{x:Static models:NavDestination.LikedSongs}">
-            <TextBlock Text="查看歌曲列表示例" Foreground="{DynamicResource TextOnBrandBrush}" />
+            <TextBlock Foreground="{DynamicResource TextOnBrandBrush}" Text="查看歌曲列表示例" />
           </Button>
         </Grid>
       </Border>
 
-      <!-- Library Playlist Grid -->
+      <!--  Library Playlist Grid  -->
       <StackPanel Spacing="12">
-        <TextBlock Text="编辑精选与分类歌单" FontSize="16.5" FontWeight="SemiBold" />
+        <TextBlock FontSize="16.5" FontWeight="SemiBold" Text="编辑精选与分类歌单" />
         <ItemsControl ItemsSource="{Binding RecommendedPlaylists}">
           <ItemsControl.ItemsPanel>
             <ItemsPanelTemplate>
@@ -62,31 +56,28 @@
           </ItemsControl.ItemsPanel>
           <ItemsControl.ItemTemplate>
             <DataTemplate x:DataType="models:PlaylistSummary">
-              <Button Background="Transparent"
-                      BorderThickness="0"
+              <Button Margin="0,0,12,0"
                       Padding="0"
-                      Margin="0,0,12,0"
                       HorizontalAlignment="Stretch"
                       HorizontalContentAlignment="Stretch"
-                      Cursor="Hand"
+                      Background="Transparent"
+                      BorderThickness="0"
                       Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).OpenPlaylistCommand}"
-                      CommandParameter="{Binding}">
+                      CommandParameter="{Binding}"
+                      Cursor="Hand">
                 <StackPanel Spacing="7">
-                  <Border Height="132"
-                          CornerRadius="6"
-                          Background="{Binding AccentHex}">
-                    <PathIcon Data="{StaticResource IconLibrary}"
-                              Width="32" Height="32"
-                              Foreground="#CCFFFFFF" />
+                  <Border Height="132" Background="{Binding AccentHex}" CornerRadius="6">
+                    <PathIcon Width="32"
+                              Height="32"
+                              Foreground="#CCFFFFFF"
+                              Data="{StaticResource IconLibrary}" />
                   </Border>
-                  <TextBlock Text="{Binding Name}"
-                             FontSize="13"
+                  <TextBlock FontSize="13"
                              FontWeight="Medium"
-                             TextWrapping="Wrap"
-                             MaxLines="2" />
-                  <TextBlock Text="{Binding Subtitle}"
-                             FontSize="11.5"
-                             Foreground="{DynamicResource TextTertiaryBrush}" />
+                             MaxLines="2"
+                             Text="{Binding Name}"
+                             TextWrapping="Wrap" />
+                  <TextBlock Foreground="{DynamicResource TextTertiaryBrush}" FontSize="11.5" Text="{Binding Subtitle}" />
                 </StackPanel>
               </Button>
             </DataTemplate>

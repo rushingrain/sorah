@@ -1,3 +1,4 @@
+using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace Sorah.Models;
@@ -23,7 +24,7 @@ public partial class TrackItem : ObservableObject
     public bool HasWhiteTag => !string.IsNullOrEmpty(WhiteTag);
     public bool HasHighlightTag => !string.IsNullOrEmpty(HighlightTag);
     public bool IsAlternateRow => Index % 2 == 0;
-    public string IndexText => Index.ToString("D2");
+    public string IndexText => Index.ToString("D2", CultureInfo.InvariantCulture);
 
     [ObservableProperty]
     public partial bool IsLiked { get; set; }

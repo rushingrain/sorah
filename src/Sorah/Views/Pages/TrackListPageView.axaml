@@ -1,78 +1,121 @@
 <UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:vm="using:Sorah.ViewModels"
              xmlns:models="using:Sorah.Models"
+             xmlns:vm="using:Sorah.ViewModels"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="Sorah.Views.Pages.TrackListPageView"
              x:DataType="vm:MainViewModel">
-  <Grid RowDefinitions="Auto,Auto,*" Margin="38,20,38,12">
-    <!-- Page Header -->
-    <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,18">
+  <Grid Margin="38,20,38,12" RowDefinitions="Auto,Auto,*">
+    <!--  Page Header  -->
+    <Grid Grid.Row="0" Margin="0,0,0,18" ColumnDefinitions="*,Auto">
       <StackPanel Grid.Column="0" Spacing="6">
-        <TextBlock Text="{Binding CurrentPageTitle}" FontSize="22" FontWeight="SemiBold" />
-        <TextBlock Text="{Binding CurrentPageSubtitle}"
-                   FontSize="12.5"
-                   Foreground="{DynamicResource TextSecondaryBrush}" />
+        <TextBlock FontSize="22" FontWeight="SemiBold" Text="{Binding CurrentPageTitle}" />
+        <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12.5" Text="{Binding CurrentPageSubtitle}" />
       </StackPanel>
-      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
-        <Button Classes="brand-pill"
-                Command="{Binding PlayTrackCommand}"
-                CommandParameter="{Binding CurrentTrack}">
+      <StackPanel Grid.Column="1"
+                  VerticalAlignment="Center"
+                  Orientation="Horizontal"
+                  Spacing="10">
+        <Button Classes="brand-pill" Command="{Binding PlayTrackCommand}" CommandParameter="{Binding CurrentTrack}">
           <StackPanel Orientation="Horizontal" Spacing="6">
-            <PathIcon Data="{StaticResource IconPlay}" Width="12" Height="12" Foreground="#FFFFFF" />
-            <TextBlock Text="播放全部" Foreground="#FFFFFF" />
+            <PathIcon Width="12"
+                      Height="12"
+                      Foreground="#FFFFFF"
+                      Data="{StaticResource IconPlay}" />
+            <TextBlock Foreground="#FFFFFF" Text="播放全部" />
           </StackPanel>
         </Button>
       </StackPanel>
     </Grid>
 
-    <!-- Table Column Header -->
-    <Grid Grid.Row="1"
-          ColumnDefinitions="64,2.4*,1.2*,1.2*,64"
-          Margin="8,0,8,6">
-      <TextBlock Grid.Column="0" Text="#" FontSize="11.5" FontWeight="Normal" Foreground="{DynamicResource TextTertiaryBrush}" />
-      <TextBlock Grid.Column="1" Text="歌曲标题" FontSize="11.5" FontWeight="Normal" Foreground="{DynamicResource TextTertiaryBrush}" />
-      <TextBlock Grid.Column="2" Text="歌手" FontSize="11.5" FontWeight="Normal" Foreground="{DynamicResource TextTertiaryBrush}" />
-      <TextBlock Grid.Column="3" Text="专辑" FontSize="11.5" FontWeight="Normal" Foreground="{DynamicResource TextTertiaryBrush}" />
-      <TextBlock Grid.Column="4" Text="时长" FontSize="11.5" FontWeight="Normal" Foreground="{DynamicResource TextTertiaryBrush}" HorizontalAlignment="Right" />
+    <!--  Table Column Header  -->
+    <Grid Grid.Row="1" Margin="8,0,8,6" ColumnDefinitions="64,2.4*,1.2*,1.2*,64">
+      <TextBlock Grid.Column="0"
+                 Foreground="{DynamicResource TextTertiaryBrush}"
+                 FontSize="11.5"
+                 FontWeight="Normal"
+                 Text="#" />
+      <TextBlock Grid.Column="1"
+                 Foreground="{DynamicResource TextTertiaryBrush}"
+                 FontSize="11.5"
+                 FontWeight="Normal"
+                 Text="歌曲标题" />
+      <TextBlock Grid.Column="2"
+                 Foreground="{DynamicResource TextTertiaryBrush}"
+                 FontSize="11.5"
+                 FontWeight="Normal"
+                 Text="歌手" />
+      <TextBlock Grid.Column="3"
+                 Foreground="{DynamicResource TextTertiaryBrush}"
+                 FontSize="11.5"
+                 FontWeight="Normal"
+                 Text="专辑" />
+      <TextBlock Grid.Column="4"
+                 HorizontalAlignment="Right"
+                 Foreground="{DynamicResource TextTertiaryBrush}"
+                 FontSize="11.5"
+                 FontWeight="Normal"
+                 Text="时长" />
     </Grid>
 
-    <!-- 48px Zebra High-Density Song Rows -->
-    <ScrollViewer Grid.Row="2" Classes="hover-scroll" VerticalScrollBarVisibility="Auto">
+    <!--  48px Zebra High-Density Song Rows  -->
+    <ScrollViewer Classes="hover-scroll" Grid.Row="2" VerticalScrollBarVisibility="Auto">
       <ItemsControl ItemsSource="{Binding CurrentTracks}">
         <ItemsControl.ItemTemplate>
           <DataTemplate x:DataType="models:TrackItem">
-            <Border Classes="song-row"
-                    Classes.alt="{Binding IsAlternateRow}">
-              <Grid ColumnDefinitions="64,2.4*,1.2*,1.2*,64" VerticalAlignment="Center">
-                <!-- Index + Like -->
-                <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+            <Border Classes="song-row" Classes.alt="{Binding IsAlternateRow}">
+              <Grid VerticalAlignment="Center" ColumnDefinitions="64,2.4*,1.2*,1.2*,64">
+                <!--  Index + Like  -->
+                <StackPanel Grid.Column="0"
+                            VerticalAlignment="Center"
+                            Orientation="Horizontal"
+                            Spacing="8">
                   <TextBlock Classes="tnum"
-                             Text="{Binding IndexText}"
-                             FontSize="12.5"
-                             Foreground="{DynamicResource TextTertiaryBrush}"
                              Width="20"
-                             VerticalAlignment="Center" />
+                             VerticalAlignment="Center"
+                             Foreground="{DynamicResource TextTertiaryBrush}"
+                             FontSize="12.5"
+                             Text="{Binding IndexText}" />
                   <Button Classes="player-icon"
-                          Width="24" Height="24"
+                          Width="24"
+                          Height="24"
                           Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).ToggleLikeTrackCommand}"
                           CommandParameter="{Binding}">
                     <Grid>
-                      <PathIcon Data="{StaticResource IconHeart}" Width="13" Height="13" IsVisible="{Binding !IsLiked}" />
-                      <PathIcon Data="{StaticResource IconHeartFilled}" Width="13" Height="13" Foreground="{DynamicResource BadgeDangerBrush}" IsVisible="{Binding IsLiked}" />
+                      <PathIcon Width="13"
+                                Height="13"
+                                IsVisible="{Binding !IsLiked}"
+                                Data="{StaticResource IconHeart}" />
+                      <PathIcon Width="13"
+                                Height="13"
+                                Foreground="{DynamicResource BadgeDangerBrush}"
+                                IsVisible="{Binding IsLiked}"
+                                Data="{StaticResource IconHeartFilled}" />
                     </Grid>
                   </Button>
                 </StackPanel>
 
-                <!-- Cover + Title + Badges + Hover Quick Actions -->
-                <Grid Grid.Column="1" ColumnDefinitions="*,Auto" VerticalAlignment="Center" Margin="0,0,12,0">
-                  <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
-                    <Border Width="34" Height="34" CornerRadius="4" Background="{Binding CoverHex}">
-                      <PathIcon Data="{StaticResource IconMusicNote}" Width="14" Height="14" Foreground="#DDFFFFFF" />
+                <!--  Cover + Title + Badges + Hover Quick Actions  -->
+                <Grid Grid.Column="1"
+                      Margin="0,0,12,0"
+                      VerticalAlignment="Center"
+                      ColumnDefinitions="*,Auto">
+                  <StackPanel Grid.Column="0"
+                              VerticalAlignment="Center"
+                              Orientation="Horizontal"
+                              Spacing="10">
+                    <Border Width="34"
+                            Height="34"
+                            Background="{Binding CoverHex}"
+                            CornerRadius="4">
+                      <PathIcon Width="14"
+                                Height="14"
+                                Foreground="#DDFFFFFF"
+                                Data="{StaticResource IconMusicNote}" />
                     </Border>
-                    <TextBlock Text="{Binding Title}"
+                    <TextBlock VerticalAlignment="Center"
                                FontSize="13.5"
                                FontWeight="Normal"
-                               VerticalAlignment="Center"
+                               Text="{Binding Title}"
                                TextTrimming="CharacterEllipsis" />
                     <Border Classes="badge-vip" VerticalAlignment="Center" IsVisible="{Binding IsVip}">
                       <TextBlock Text="VIP" />
@@ -88,56 +131,59 @@
                     </Border>
                   </StackPanel>
 
-                  <StackPanel Grid.Column="1"
-                              Classes="row-actions"
+                  <StackPanel Classes="row-actions"
+                              Grid.Column="1"
+                              VerticalAlignment="Center"
                               Orientation="Horizontal"
-                              Spacing="4"
-                              VerticalAlignment="Center">
+                              Spacing="4">
                     <Button Classes="player-icon"
-                            Width="26" Height="26"
-                            ToolTip.Tip="播放"
+                            Width="26"
+                            Height="26"
                             Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).PlayTrackCommand}"
-                            CommandParameter="{Binding}">
-                      <PathIcon Data="{StaticResource IconPlay}" Width="12" Height="12" />
+                            CommandParameter="{Binding}"
+                            ToolTip.Tip="播放">
+                      <PathIcon Width="12" Height="12" Data="{StaticResource IconPlay}" />
                     </Button>
                     <Button Classes="player-icon"
-                            Width="26" Height="26"
+                            Width="26"
+                            Height="26"
                             ToolTip.Tip="添加到歌单">
-                      <PathIcon Data="{StaticResource IconPlus}" Width="12" Height="12" />
+                      <PathIcon Width="12" Height="12" Data="{StaticResource IconPlus}" />
                     </Button>
                     <Button Classes="player-icon"
-                            Width="26" Height="26"
-                            ToolTip.Tip="评论"
-                            Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).ToggleImmersivePlayerCommand}">
-                      <PathIcon Data="{StaticResource IconComment}" Width="12" Height="12" />
+                            Width="26"
+                            Height="26"
+                            Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).ToggleImmersivePlayerCommand}"
+                            ToolTip.Tip="评论">
+                      <PathIcon Width="12" Height="12" Data="{StaticResource IconComment}" />
                     </Button>
                   </StackPanel>
                 </Grid>
 
-                <!-- Artist -->
+                <!--  Artist  -->
                 <TextBlock Grid.Column="2"
+                           VerticalAlignment="Center"
+                           Foreground="{DynamicResource TextSecondaryBrush}"
+                           FontSize="12.5"
                            Text="{Binding Artist}"
-                           FontSize="12.5"
-                           Foreground="{DynamicResource TextSecondaryBrush}"
-                           VerticalAlignment="Center"
                            TextTrimming="CharacterEllipsis" />
 
-                <!-- Album -->
+                <!--  Album  -->
                 <TextBlock Grid.Column="3"
-                           Text="{Binding Album}"
-                           FontSize="12.5"
-                           Foreground="{DynamicResource TextSecondaryBrush}"
                            VerticalAlignment="Center"
+                           Foreground="{DynamicResource TextSecondaryBrush}"
+                           FontSize="12.5"
+                           Text="{Binding Album}"
                            TextTrimming="CharacterEllipsis" />
 
-                <!-- Duration -->
-                <TextBlock Grid.Column="4"
-                           Classes="tnum"
-                           Text="{Binding DurationText}"
-                           FontSize="12.5"
-                           Foreground="{DynamicResource TextTertiaryBrush}"
+                <!--  Duration  -->
+                <TextBlock Classes="tnum"
+                           Grid.Column="4"
                            HorizontalAlignment="Right"
-                           VerticalAlignment="Center" />
+                           VerticalAlignment="Center"
+                           Foreground="{DynamicResource TextTertiaryBrush}"
+                           FontSize="12.5"
+                           Text="{Binding DurationText}" />
               </Grid>
             </Border>
           </DataTemplate>

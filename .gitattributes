@@ -1,12 +1,19 @@
 * text=auto
 
-*.cs text diff=csharp
-*.axaml text
-*.xaml text
-*.csproj text
-*.slnx text
-*.json text
-*.md text
+*.cs text diff=csharp eol=lf
+*.axaml text eol=lf
+*.xaml text eol=lf
+*.csproj text eol=lf
+*.slnx text eol=lf
+*.props text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.md text eol=lf
+*.sh text eol=lf
+Settings.XamlStyler text eol=lf
+.editorconfig text eol=lf
+.gitignore text eol=lf
 
 *.ico binary
 *.png binary

@@ -1,111 +1,120 @@
 <UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:vm="using:Sorah.ViewModels"
              xmlns:models="using:Sorah.Models"
+             xmlns:vm="using:Sorah.ViewModels"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="Sorah.Views.Controls.QueueDrawerView"
              x:DataType="vm:MainViewModel">
   <Border Width="360"
           HorizontalAlignment="Right"
-          CornerRadius="8,0,0,8"
           Background="{DynamicResource SurfaceWindowBrush}"
           BorderThickness="0"
+          CornerRadius="8,0,0,8"
           BoxShadow="-8 0 28 0 #22000000">
     <Grid RowDefinitions="Auto,*">
-      <!-- Drawer Header (no bottom divider line) -->
+      <!--  Drawer Header (no bottom divider line)  -->
       <Border Grid.Row="0" Padding="18,14">
         <Grid ColumnDefinitions="*,Auto,Auto">
-          <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
-            <TextBlock Text="播放列表" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center" />
+          <StackPanel Grid.Column="0"
+                      VerticalAlignment="Center"
+                      Orientation="Horizontal"
+                      Spacing="6">
+            <TextBlock VerticalAlignment="Center"
+                       FontSize="18"
+                       FontWeight="SemiBold"
+                       Text="播放列表" />
             <TextBlock Classes="tnum"
-                       Text="{Binding QueueCount, StringFormat='({0})'}"
-                       FontSize="13.5"
+                       VerticalAlignment="Center"
                        Foreground="{DynamicResource TextTertiaryBrush}"
-                       VerticalAlignment="Center" />
+                       FontSize="13.5"
+                       Text="{Binding QueueCount, StringFormat='({0})'}" />
           </StackPanel>
 
-          <Button Grid.Column="1"
-                  Classes="text-action"
+          <Button Classes="text-action"
+                  Grid.Column="1"
                   VerticalAlignment="Center"
                   Command="{Binding ClearQueueCommand}">
-            <TextBlock Text="清空" FontSize="12.5" />
+            <TextBlock FontSize="12.5" Text="清空" />
           </Button>
 
-          <Button Grid.Column="2"
-                  Classes="player-icon"
-                  Width="26" Height="26"
-                  ToolTip.Tip="关闭"
-                  Command="{Binding ToggleQueueDrawerCommand}">
-            <PathIcon Data="{StaticResource IconClose}" Width="11" Height="11" />
+          <Button Classes="player-icon"
+                  Grid.Column="2"
+                  Width="26"
+                  Height="26"
+                  Command="{Binding ToggleQueueDrawerCommand}"
+                  ToolTip.Tip="关闭">
+            <PathIcon Width="11" Height="11" Data="{StaticResource IconClose}" />
           </Button>
         </Grid>
       </Border>
 
-      <!-- Queue List -->
-      <ScrollViewer Grid.Row="1" Classes="hover-scroll" VerticalScrollBarVisibility="Auto">
-        <ItemsControl ItemsSource="{Binding PlayQueue}" Margin="10,4,10,10">
+      <!--  Queue List  -->
+      <ScrollViewer Classes="hover-scroll" Grid.Row="1" VerticalScrollBarVisibility="Auto">
+        <ItemsControl Margin="10,4,10,10" ItemsSource="{Binding PlayQueue}">
           <ItemsControl.ItemTemplate>
             <DataTemplate x:DataType="models:TrackItem">
               <Border Classes="queue-row">
                 <Grid ColumnDefinitions="Auto,*,Auto">
-                  <!-- Album Cover Button (only clicking cover toggles play/pause) -->
-                  <Button Grid.Column="0"
-                          Classes="queue-cover-btn"
+                  <!--  Album Cover Button (only clicking cover toggles play/pause)  -->
+                  <Button Classes="queue-cover-btn"
+                          Grid.Column="0"
                           Margin="0,0,10,0"
                           VerticalAlignment="Center"
                           Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).PlayTrackCommand}"
                           CommandParameter="{Binding}">
                     <Border Width="48"
                             Height="48"
-                            CornerRadius="4"
                             Background="{Binding CoverHex}"
+                            CornerRadius="4"
                             ClipToBounds="True">
                       <Grid>
-                        <PathIcon Data="{StaticResource IconMusicNote}"
-                                  Width="18" Height="18"
-                                  Foreground="#DDFFFFFF" />
+                        <PathIcon Width="18"
+                                  Height="18"
+                                  Foreground="#DDFFFFFF"
+                                  Data="{StaticResource IconMusicNote}" />
 
-                        <!-- Active Track Overlay: Pause when playing, Play when paused -->
-                        <Border Background="#66000000"
-                                CornerRadius="4"
-                                IsVisible="{Binding IsPlaying}">
+                        <!--  Active Track Overlay: Pause when playing, Play when paused  -->
+                        <Border Background="#66000000" CornerRadius="4" IsVisible="{Binding IsPlaying}">
                           <Grid>
-                            <PathIcon Data="{StaticResource IconPause}"
-                                      Width="18" Height="18"
+                            <PathIcon Width="18"
+                                      Height="18"
                                       Foreground="#FFFFFF"
-                                      IsVisible="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).IsPlaying}" />
-                            <PathIcon Data="{StaticResource IconPlay}"
-                                      Width="18" Height="18"
+                                      IsVisible="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).IsPlaying}"
+                                      Data="{StaticResource IconPause}" />
+                            <PathIcon Width="18"
+                                      Height="18"
                                       Margin="2,0,0,0"
                                       Foreground="#FFFFFF"
-                                      IsVisible="{Binding !$parent[UserControl].((vm:MainViewModel)DataContext).IsPlaying}" />
+                                      IsVisible="{Binding !$parent[UserControl].((vm:MainViewModel)DataContext).IsPlaying}"
+                                      Data="{StaticResource IconPlay}" />
                           </Grid>
                         </Border>
 
-                        <!-- Non-Active Track Hover Overlay: White Rounded Play Triangle -->
+                        <!--  Non-Active Track Hover Overlay: White Rounded Play Triangle  -->
                         <Border Classes="cover-hover-overlay"
                                 Background="#66000000"
                                 CornerRadius="4"
                                 IsVisible="{Binding !IsPlaying}">
-                          <PathIcon Data="{StaticResource IconPlay}"
-                                    Width="18" Height="18"
+                          <PathIcon Width="18"
+                                    Height="18"
                                     Margin="2,0,0,0"
-                                    Foreground="#FFFFFF" />
+                                    Foreground="#FFFFFF"
+                                    Data="{StaticResource IconPlay}" />
                         </Border>
                       </Grid>
                     </Border>
                   </Button>
 
-                  <!-- Top: Song Title | Bottom: White-bg & Tinted-bg Tags + Artist -->
-                  <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
+                  <!--  Top: Song Title | Bottom: White-bg & Tinted-bg Tags + Artist  -->
+                  <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
                     <TextBlock Classes="queue-title"
                                Classes.playing="{Binding IsPlaying}"
-                               Text="{Binding Title}"
                                FontSize="14.5"
                                FontWeight="Medium"
+                               Text="{Binding Title}"
                                TextTrimming="CharacterEllipsis" />
 
-                    <StackPanel Orientation="Horizontal" Spacing="3" VerticalAlignment="Center">
-                      <!-- White-background tags: VIP, 原唱/试听, MV -->
+                    <StackPanel VerticalAlignment="Center" Orientation="Horizontal" Spacing="3">
+                      <!--  White-background tags: VIP, 原唱/试听, MV  -->
                       <Border Classes="badge-vip white-bg" VerticalAlignment="Center" IsVisible="{Binding IsVip}">
                         <TextBlock Text="VIP" />
                       </Border>
@@ -116,7 +125,7 @@
                         <TextBlock Text="MV" />
                       </Border>
 
-                      <!-- Tinted-background tags: 最近爱听/万人评论, 免VIP, SQ/HQ -->
+                      <!--  Tinted-background tags: 最近爱听/万人评论, 免VIP, SQ/HQ  -->
                       <Border Classes="badge-highlight" VerticalAlignment="Center" IsVisible="{Binding HasHighlightTag}">
                         <TextBlock Text="{Binding HighlightTag}" />
                       </Border>
@@ -128,23 +137,23 @@
                       </Border>
 
                       <TextBlock Classes="queue-artist"
-                                 Classes.playing="{Binding IsPlaying}"
-                                 Text="{Binding Artist}"
-                                 FontSize="12.5"
                                  Margin="3,0,0,0"
-                                 TextTrimming="CharacterEllipsis"
-                                 VerticalAlignment="Center" />
+                                 VerticalAlignment="Center"
+                                 Classes.playing="{Binding IsPlaying}"
+                                 FontSize="12.5"
+                                 Text="{Binding Artist}"
+                                 TextTrimming="CharacterEllipsis" />
                     </StackPanel>
                   </StackPanel>
 
-                  <!-- Duration -->
-                  <TextBlock Grid.Column="2"
-                             Classes="tnum"
-                             Text="{Binding DurationText}"
-                             FontSize="12.5"
-                             Foreground="{DynamicResource TextTertiaryBrush}"
+                  <!--  Duration  -->
+                  <TextBlock Classes="tnum"
+                             Grid.Column="2"
                              Margin="8,0,0,0"
-                             VerticalAlignment="Center" />
+                             VerticalAlignment="Center"
+                             Foreground="{DynamicResource TextTertiaryBrush}"
+                             FontSize="12.5"
+                             Text="{Binding DurationText}" />
                 </Grid>
               </Border>
             </DataTemplate>

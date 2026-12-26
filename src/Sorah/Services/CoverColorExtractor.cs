@@ -62,7 +62,9 @@ public static class CoverColorExtractor
         bool isRgba)
     {
         if (pixels.IsEmpty || width <= 0 || height <= 0 || rowBytes <= 0)
+        {
             return ExtractColorSpec((string?)null);
+        }
 
         const int bucketCount = 36;
         Span<double> weights = stackalloc double[bucketCount];
@@ -74,26 +76,34 @@ public static class CoverColorExtractor
         {
             var rowStart = y * rowBytes;
             if (rowStart >= pixels.Length)
+            {
                 break;
+            }
 
             for (var x = 0; x < width; x++)
             {
                 var idx = rowStart + x * 4;
                 if (idx + 3 >= pixels.Length)
+                {
                     break;
+                }
 
                 var r = isRgba ? pixels[idx] : pixels[idx + 2];
                 var g = pixels[idx + 1];
                 var b = isRgba ? pixels[idx + 2] : pixels[idx];
                 var a = pixels[idx + 3];
                 if (a < 128)
+                {
                     continue;
+                }
 
                 RgbToHsl(Color.FromRgb(r, g, b), out var h, out var s, out var l);
 
                 // Ignore near-black, near-white, and flat gray pixels
                 if (l < 0.06 || l > 0.94 || s < 0.12)
+                {
                     continue;
+                }
 
                 var weight = (0.2 + s * 1.8) * (1.0 - Math.Abs(l - 0.5));
                 var bucket = Math.Clamp((int)(h / 10.0), 0, bucketCount - 1);
@@ -111,11 +121,15 @@ public static class CoverColorExtractor
         for (var i = 0; i < bucketCount; i++)
         {
             if (weights[i] <= 0.05)
+            {
                 continue;
+            }
 
             var avgHue = Math.Atan2(weightedHueSin[i], weightedHueCos[i]) * 180.0 / Math.PI;
             if (avgHue < 0)
+            {
                 avgHue += 360.0;
+            }
 
             var avgSat = weightedSat[i] / weights[i];
             candidates.Add((avgHue, avgSat, weights[i]));
@@ -149,7 +163,9 @@ public static class CoverColorExtractor
             {
                 selected.Add((CorrectMuddyHue(candidate.Hue), Math.Clamp(candidate.Sat, 0.34, 0.62)));
                 if (selected.Count == 3)
+                {
                     break;
+                }
             }
         }
 
@@ -291,11 +307,17 @@ public static class CoverColorExtractor
         s = l > 0.5 ? d / (2.0 - max - min) : d / (max + min);
 
         if (Math.Abs(max - r) < 1e-6)
+        {
             h = (g - b) / d + (g < b ? 6.0 : 0.0);
+        }
         else if (Math.Abs(max - g) < 1e-6)
+        {
             h = (b - r) / d + 2.0;
+        }
         else
+        {
             h = (r - g) / d + 4.0;
+        }
 
         h *= 60.0;
     }
@@ -324,11 +346,31 @@ public static class CoverColorExtractor
 
     private static double HueToRgb(double p, double q, double t)
     {
-        if (t < 0) t += 1.0;
-        if (t > 1) t -= 1.0;
-        if (t < 1.0 / 6.0) return p + (q - p) * 6.0 * t;
-        if (t < 0.5) return q;
-        if (t < 2.0 / 3.0) return p + (q - p) * (2.0 / 3.0 - t) * 6.0;
+        if (t < 0)
+        {
+            t += 1.0;
+        }
+
+        if (t > 1)
+        {
+            t -= 1.0;
+        }
+
+        if (t < 1.0 / 6.0)
+        {
+            return p + (q - p) * 6.0 * t;
+        }
+
+        if (t < 0.5)
+        {
+            return q;
+        }
+
+        if (t < 2.0 / 3.0)
+        {
+            return p + (q - p) * (2.0 / 3.0 - t) * 6.0;
+        }
+
         return p;
     }
 }

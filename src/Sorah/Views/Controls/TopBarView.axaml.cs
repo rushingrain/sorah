@@ -24,16 +24,24 @@ public partial class TopBarView : UserControl
     private void OnDragSurfacePointerPressed(object? sender, PointerPressedEventArgs e)
     {
         if (!e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
+        {
             return;
+        }
 
         if (e.Source is Control source && source.FindAncestorOfType<Button>() is not null)
+        {
             return;
+        }
 
         if (e.Source is Control tbSource && tbSource.FindAncestorOfType<TextBox>() is not null)
+        {
             return;
+        }
 
         if (TopLevel.GetTopLevel(this) is not Window window)
+        {
             return;
+        }
 
         if (e.ClickCount == 2)
         {

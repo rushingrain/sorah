@@ -40,7 +40,9 @@ public partial class TrackGridSectionViewModel : ViewModelBase
     {
         Items.Clear();
         foreach (var item in items)
+        {
             Items.Add(item);
+        }
 
         _pageIndex = 0;
         RefreshVisibleItems();
@@ -49,13 +51,17 @@ public partial class TrackGridSectionViewModel : ViewModelBase
     public void ClearPlayingState()
     {
         foreach (var item in Items)
+        {
             item.IsPlaying = false;
+        }
     }
 
     public void UpdateLayout(double availableWidth)
     {
         if (availableWidth <= 100)
+        {
             return;
+        }
 
         var cols = availableWidth switch
         {
@@ -76,7 +82,9 @@ public partial class TrackGridSectionViewModel : ViewModelBase
     private void NextPage()
     {
         if (_pageIndex >= TotalPages - 1)
+        {
             return;
+        }
 
         _pageIndex++;
         RefreshVisibleItems();
@@ -86,7 +94,9 @@ public partial class TrackGridSectionViewModel : ViewModelBase
     private void PreviousPage()
     {
         if (_pageIndex <= 0)
+        {
             return;
+        }
 
         _pageIndex--;
         RefreshVisibleItems();

@@ -35,7 +35,9 @@ public partial class BottomPlayerBarView : UserControl
     private void OnProgressHoverEntered(object? sender, PointerEventArgs e)
     {
         if (DataContext is MainViewModel { IsImmersivePlayerOpen: true })
+        {
             return;
+        }
 
         ProgressTopShadow.IsVisible = true;
         HoverTimePill.IsVisible = true;
@@ -52,20 +54,26 @@ public partial class BottomPlayerBarView : UserControl
     private void OnProgressValueChanged(object? sender, RangeBaseValueChangedEventArgs e)
     {
         if (HoverTimePill.IsVisible)
+        {
             UpdateHoverTimePillPosition();
+        }
     }
 
     private void OnProgressHostSizeChanged(object? sender, SizeChangedEventArgs e)
     {
         if (HoverTimePill.IsVisible)
+        {
             UpdateHoverTimePillPosition();
+        }
     }
 
     private void UpdateHoverTimePillPosition()
     {
         var hostWidth = ProgressHost.Bounds.Width;
         if (hostWidth <= 0)
+        {
             return;
+        }
 
         var pillWidth = HoverTimePill.Bounds.Width > 0 ? HoverTimePill.Bounds.Width : 92;
         var ratio = Math.Clamp(ProgressSlider.Value / 100.0, 0.0, 1.0);

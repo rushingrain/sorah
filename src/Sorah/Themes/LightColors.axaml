@@ -1,18 +1,17 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <ResourceDictionary.ThemeDictionaries>
     <ResourceDictionary x:Key="Default">
-      <!-- Brand Colors -->
+      <!--  Brand Colors  -->
       <SolidColorBrush x:Key="BrandPrimaryBrush" Color="#1677FF" />
       <SolidColorBrush x:Key="BrandPrimaryHoverBrush" Color="#0958D9" />
       <SolidColorBrush x:Key="BrandPrimaryLightBrush" Color="#E6F4FF" />
-      <LinearGradientBrush x:Key="BrandTopBarGradientBrush" StartPoint="0%,50%" EndPoint="100%,50%">
+      <LinearGradientBrush x:Key="BrandTopBarGradientBrush" EndPoint="100%,50%" StartPoint="0%,50%">
         <GradientStop Color="#0078FF" Offset="0" />
         <GradientStop Color="#1677FF" Offset="0.6" />
         <GradientStop Color="#2F8BFF" Offset="1" />
       </LinearGradientBrush>
 
-      <!-- Surface Colors -->
+      <!--  Surface Colors  -->
       <SolidColorBrush x:Key="SurfaceWindowBrush" Color="#FFFFFF" />
       <SolidColorBrush x:Key="SurfaceSidebarBrush" Color="#F7F9FC" />
       <SolidColorBrush x:Key="SurfaceSidebarHoverBrush" Color="#EDF2F8" />
@@ -23,18 +22,18 @@
       <SolidColorBrush x:Key="SurfaceGlassWhiteBrush" Color="#2EFFFFFF" />
       <SolidColorBrush x:Key="SurfaceGlassWhiteHoverBrush" Color="#45FFFFFF" />
 
-      <!-- Border Colors -->
+      <!--  Border Colors  -->
       <SolidColorBrush x:Key="BorderSubtleBrush" Color="#E8EDF3" />
       <SolidColorBrush x:Key="BorderStrongBrush" Color="#D8E0EA" />
 
-      <!-- Text Colors -->
+      <!--  Text Colors  -->
       <SolidColorBrush x:Key="TextPrimaryBrush" Color="#2C323B" />
       <SolidColorBrush x:Key="TextSecondaryBrush" Color="#6B7280" />
       <SolidColorBrush x:Key="TextTertiaryBrush" Color="#9CA3AF" />
       <SolidColorBrush x:Key="TextOnBrandBrush" Color="#FFFFFF" />
       <SolidColorBrush x:Key="TextOnBrandMutedBrush" Color="#CCFFFFFF" />
 
-      <!-- Semantic Badge Colors -->
+      <!--  Semantic Badge Colors  -->
       <SolidColorBrush x:Key="BadgeVipBrush" Color="#D48806" />
       <SolidColorBrush x:Key="BadgeVipBgBrush" Color="#FFFBE6" />
       <SolidColorBrush x:Key="BadgeFreeVipBrush" Color="#00B42A" />
@@ -45,17 +44,17 @@
     </ResourceDictionary>
 
     <ResourceDictionary x:Key="Light">
-      <!-- Brand Colors -->
+      <!--  Brand Colors  -->
       <SolidColorBrush x:Key="BrandPrimaryBrush" Color="#1677FF" />
       <SolidColorBrush x:Key="BrandPrimaryHoverBrush" Color="#0958D9" />
       <SolidColorBrush x:Key="BrandPrimaryLightBrush" Color="#E6F4FF" />
-      <LinearGradientBrush x:Key="BrandTopBarGradientBrush" StartPoint="0%,50%" EndPoint="100%,50%">
+      <LinearGradientBrush x:Key="BrandTopBarGradientBrush" EndPoint="100%,50%" StartPoint="0%,50%">
         <GradientStop Color="#0078FF" Offset="0" />
         <GradientStop Color="#1677FF" Offset="0.6" />
         <GradientStop Color="#2F8BFF" Offset="1" />
       </LinearGradientBrush>
 
-      <!-- Surface Colors -->
+      <!--  Surface Colors  -->
       <SolidColorBrush x:Key="SurfaceWindowBrush" Color="#FFFFFF" />
       <SolidColorBrush x:Key="SurfaceSidebarBrush" Color="#F7F9FC" />
       <SolidColorBrush x:Key="SurfaceSidebarHoverBrush" Color="#EDF2F8" />
@@ -66,18 +65,18 @@
       <SolidColorBrush x:Key="SurfaceGlassWhiteBrush" Color="#2EFFFFFF" />
       <SolidColorBrush x:Key="SurfaceGlassWhiteHoverBrush" Color="#45FFFFFF" />
 
-      <!-- Border Colors -->
+      <!--  Border Colors  -->
       <SolidColorBrush x:Key="BorderSubtleBrush" Color="#E8EDF3" />
       <SolidColorBrush x:Key="BorderStrongBrush" Color="#D8E0EA" />
 
-      <!-- Text Colors -->
+      <!--  Text Colors  -->
       <SolidColorBrush x:Key="TextPrimaryBrush" Color="#2C323B" />
       <SolidColorBrush x:Key="TextSecondaryBrush" Color="#6B7280" />
       <SolidColorBrush x:Key="TextTertiaryBrush" Color="#9CA3AF" />
       <SolidColorBrush x:Key="TextOnBrandBrush" Color="#FFFFFF" />
       <SolidColorBrush x:Key="TextOnBrandMutedBrush" Color="#CCFFFFFF" />
 
-      <!-- Semantic Badge Colors -->
+      <!--  Semantic Badge Colors  -->
       <SolidColorBrush x:Key="BadgeVipBrush" Color="#D48806" />
       <SolidColorBrush x:Key="BadgeVipBgBrush" Color="#FFFBE6" />
       <SolidColorBrush x:Key="BadgeFreeVipBrush" Color="#00B42A" />

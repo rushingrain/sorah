@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Format & Quality Gate
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+          cache: true
+
+      - name: Restore dependencies and local tools
+        run: |
+          dotnet restore Sorah.slnx
+          dotnet tool restore
+
+      - name: Verify C# formatting and code style
+        run: dotnet format Sorah.slnx --verify-no-changes --no-restore
+
+      - name: Verify Avalonia XAML formatting
+        run: dotnet tool run xstyler -- -r -d src/Sorah -c Settings.XamlStyler -p
+
+      - name: Verify UTF-8 without BOM
+        shell: bash
+        run: |
+          set -euo pipefail
+          failed=0
+          while IFS= read -r -d '' file; do
+            if [ "$(head -c 3 "$file" | od -An -tx1 | tr -d ' \n')" = "efbbbf" ]; then
+              echo "::error file=$file::File contains a UTF-8 BOM. Run ./scripts/format.sh to fix."
+              failed=1
+            fi
+          done < <(find src -type f \( -name '*.cs' -o -name '*.axaml' \) ! -path '*/bin/*' ! -path '*/obj/*' -print0)
+          exit "$failed"
+
+      - name: Build solution (Release)
+        run: dotnet build Sorah.slnx --configuration Release --no-restore
+
+  build-matrix:
+    name: Cross-Platform Build (${{ matrix.os }})
+    needs: quality
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+          cache: true
+
+      - name: Restore dependencies
+        run: dotnet restore Sorah.slnx
+
+      - name: Build solution (Release)
+        run: dotnet build Sorah.slnx --configuration Release --no-restore

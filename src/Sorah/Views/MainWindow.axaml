@@ -1,89 +1,85 @@
 <Window xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:vm="using:Sorah.ViewModels"
         xmlns:controls="using:Sorah.Views.Controls"
-        xmlns:pages="using:Sorah.Views.Pages"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d"
-        d:DesignWidth="1060"
-        d:DesignHeight="720"
+        xmlns:pages="using:Sorah.Views.Pages"
+        xmlns:vm="using:Sorah.ViewModels"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Sorah.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
         Width="1080"
         Height="740"
         MinWidth="1040"
         MinHeight="680"
-        WindowStartupLocation="CenterScreen"
-        ExtendClientAreaToDecorationsHint="True"
-        ExtendClientAreaTitleBarHeightHint="82"
         Background="{DynamicResource SurfaceWindowBrush}"
-        x:Class="Sorah.Views.MainWindow"
-        x:DataType="vm:MainViewModel"
+        ExtendClientAreaTitleBarHeightHint="82"
+        ExtendClientAreaToDecorationsHint="True"
         Icon="/Assets/avalonia-logo.ico"
-        Title="Sorah">
+        Title="Sorah"
+        WindowStartupLocation="CenterScreen"
+        mc:Ignorable="d"
+        d:DesignHeight="720"
+        d:DesignWidth="1060">
 
   <Design.DataContext>
     <vm:MainViewModel />
   </Design.DataContext>
 
   <Grid RowDefinitions="Auto,*,Auto">
-    <!-- Row 0: Full-Width Sky-Blue Top Bar (82px) -->
+    <!--  Row 0: Full-Width Sky-Blue Top Bar (82px)  -->
     <controls:TopBarView x:Name="TopBar" Grid.Row="0" />
 
-    <!-- Row 1: Left Sidebar + Main Content Host + Right Queue Drawer -->
+    <!--  Row 1: Left Sidebar + Main Content Host + Right Queue Drawer  -->
     <Grid Grid.Row="1" ColumnDefinitions="Auto,*">
       <controls:SidebarView Grid.Column="0" />
 
-      <Grid Grid.Column="1"
-            ClipToBounds="True"
-            Background="{DynamicResource SurfaceWindowBrush}">
+      <Grid Grid.Column="1" Background="{DynamicResource SurfaceWindowBrush}" ClipToBounds="True">
         <pages:DiscoverPageView IsVisible="{Binding IsDiscoverPage}" />
         <pages:LibraryPageView IsVisible="{Binding IsLibraryPage}" />
         <pages:TrackListPageView IsVisible="{Binding IsTrackListPage}" />
       </Grid>
     </Grid>
 
-    <!-- Row 2: Top-Edge Progress Bar + 3-Segment Bottom Player Bar (layered above ImmersivePlayerView) -->
+    <!--  Row 2: Top-Edge Progress Bar + 3-Segment Bottom Player Bar (layered above ImmersivePlayerView)  -->
     <controls:BottomPlayerBarView x:Name="BottomPlayerBar"
                                   Grid.Row="2"
-                                  ZIndex="35"
-                                  Classes.immersive="{Binding IsImmersivePlayerOpen}" />
+                                  Classes.immersive="{Binding IsImmersivePlayerOpen}"
+                                  ZIndex="35" />
 
-    <!-- In-Window Floating Overlays (stay attached to Sorah window on app switch) -->
+    <!--  In-Window Floating Overlays (stay attached to Sorah window on app switch)  -->
     <Grid Grid.Row="0" Grid.RowSpan="3" ZIndex="20">
-      <!-- Search Suggestions Card -->
+      <!--  Search Suggestions Card  -->
       <Border x:Name="SearchPopupBorder"
               Classes="popup-card"
-              IsHitTestVisible="False"
-              HorizontalAlignment="Left"
-              VerticalAlignment="Top"
               Width="300"
               Padding="14"
-              CornerRadius="6"
+              HorizontalAlignment="Left"
+              VerticalAlignment="Top"
               Background="{DynamicResource SurfaceWindowBrush}"
               BorderThickness="0"
-              BoxShadow="0 8 24 0 #26000000">
+              CornerRadius="6"
+              BoxShadow="0 8 24 0 #26000000"
+              IsHitTestVisible="False">
         <StackPanel Spacing="12">
           <StackPanel Spacing="6">
-            <TextBlock Text="热搜榜"
+            <TextBlock Foreground="{DynamicResource TextSecondaryBrush}"
                        FontSize="12.5"
                        FontWeight="Medium"
-                       Foreground="{DynamicResource TextSecondaryBrush}" />
+                       Text="热搜榜" />
             <ItemsControl ItemsSource="{Binding HotSearches}">
               <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="x:String">
-                  <Button Background="Transparent"
-                          BorderThickness="0"
+                  <Button Padding="8,5"
                           HorizontalAlignment="Stretch"
                           HorizontalContentAlignment="Left"
-                          Padding="8,5"
+                          Background="Transparent"
+                          BorderThickness="0"
                           CornerRadius="4"
-                          Cursor="Hand"
                           Click="OnSearchSuggestionClicked"
                           Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).SelectHotSearchCommand}"
-                          CommandParameter="{Binding}">
-                    <TextBlock Text="{Binding}"
-                               FontSize="13"
-                               Foreground="{DynamicResource TextPrimaryBrush}" />
+                          CommandParameter="{Binding}"
+                          Cursor="Hand">
+                    <TextBlock Foreground="{DynamicResource TextPrimaryBrush}" FontSize="13" Text="{Binding}" />
                   </Button>
                 </DataTemplate>
               </ItemsControl.ItemTemplate>
@@ -93,10 +89,10 @@
           <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" />
 
           <StackPanel Spacing="6">
-            <TextBlock Text="搜索历史"
+            <TextBlock Foreground="{DynamicResource TextSecondaryBrush}"
                        FontSize="12.5"
                        FontWeight="Medium"
-                       Foreground="{DynamicResource TextSecondaryBrush}" />
+                       Text="搜索历史" />
             <ItemsControl ItemsSource="{Binding SearchHistory}">
               <ItemsControl.ItemsPanel>
                 <ItemsPanelTemplate>
@@ -105,18 +101,16 @@
               </ItemsControl.ItemsPanel>
               <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="x:String">
-                  <Button Background="{DynamicResource SurfaceCardBrush}"
+                  <Button Margin="0,0,6,6"
+                          Padding="10,4"
+                          Background="{DynamicResource SurfaceCardBrush}"
                           BorderThickness="0"
                           CornerRadius="4"
-                          Padding="10,4"
-                          Margin="0,0,6,6"
-                          Cursor="Hand"
                           Click="OnSearchSuggestionClicked"
                           Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).SelectHotSearchCommand}"
-                          CommandParameter="{Binding}">
-                    <TextBlock Text="{Binding}"
-                               FontSize="12"
-                               Foreground="{DynamicResource TextSecondaryBrush}" />
+                          CommandParameter="{Binding}"
+                          Cursor="Hand">
+                    <TextBlock Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" Text="{Binding}" />
                   </Button>
                 </DataTemplate>
               </ItemsControl.ItemTemplate>
@@ -125,86 +119,105 @@
         </StackPanel>
       </Border>
 
-      <!-- Account Info Card -->
+      <!--  Account Info Card  -->
       <Border x:Name="AccountPopupBorder"
               Classes="popup-card"
-              IsHitTestVisible="False"
-              HorizontalAlignment="Left"
-              VerticalAlignment="Top"
               Width="244"
               Padding="12,14,12,10"
-              CornerRadius="8"
+              HorizontalAlignment="Left"
+              VerticalAlignment="Top"
               Background="{DynamicResource SurfaceWindowBrush}"
               BorderThickness="0"
-              BoxShadow="0 8 28 0 #26000000">
+              CornerRadius="8"
+              BoxShadow="0 8 28 0 #26000000"
+              IsHitTestVisible="False">
         <StackPanel Spacing="8">
-          <!-- 3-Column Stats Row -->
-          <UniformGrid Columns="3" Margin="0,2,0,4">
-            <StackPanel Spacing="2" HorizontalAlignment="Center">
-              <TextBlock Classes="tnum" Text="18" FontSize="17" FontWeight="SemiBold" HorizontalAlignment="Center" />
-              <TextBlock Text="好友" FontSize="11.5" Foreground="{DynamicResource TextTertiaryBrush}" HorizontalAlignment="Center" />
+          <!--  3-Column Stats Row  -->
+          <UniformGrid Margin="0,2,0,4" Columns="3">
+            <StackPanel HorizontalAlignment="Center" Spacing="2">
+              <TextBlock Classes="tnum"
+                         HorizontalAlignment="Center"
+                         FontSize="17"
+                         FontWeight="SemiBold"
+                         Text="18" />
+              <TextBlock HorizontalAlignment="Center"
+                         Foreground="{DynamicResource TextTertiaryBrush}"
+                         FontSize="11.5"
+                         Text="好友" />
             </StackPanel>
-            <StackPanel Spacing="2" HorizontalAlignment="Center">
-              <TextBlock Classes="tnum" Text="46" FontSize="17" FontWeight="SemiBold" HorizontalAlignment="Center" />
-              <TextBlock Text="关注" FontSize="11.5" Foreground="{DynamicResource TextTertiaryBrush}" HorizontalAlignment="Center" />
+            <StackPanel HorizontalAlignment="Center" Spacing="2">
+              <TextBlock Classes="tnum"
+                         HorizontalAlignment="Center"
+                         FontSize="17"
+                         FontWeight="SemiBold"
+                         Text="46" />
+              <TextBlock HorizontalAlignment="Center"
+                         Foreground="{DynamicResource TextTertiaryBrush}"
+                         FontSize="11.5"
+                         Text="关注" />
             </StackPanel>
-            <StackPanel Spacing="2" HorizontalAlignment="Center">
-              <TextBlock Classes="tnum" Text="128" FontSize="17" FontWeight="SemiBold" HorizontalAlignment="Center" />
-              <TextBlock Text="粉丝" FontSize="11.5" Foreground="{DynamicResource TextTertiaryBrush}" HorizontalAlignment="Center" />
+            <StackPanel HorizontalAlignment="Center" Spacing="2">
+              <TextBlock Classes="tnum"
+                         HorizontalAlignment="Center"
+                         FontSize="17"
+                         FontWeight="SemiBold"
+                         Text="128" />
+              <TextBlock HorizontalAlignment="Center"
+                         Foreground="{DynamicResource TextTertiaryBrush}"
+                         FontSize="11.5"
+                         Text="粉丝" />
             </StackPanel>
           </UniformGrid>
 
-          <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="4,2" />
+          <Border Height="1" Margin="4,2" Background="{DynamicResource BorderSubtleBrush}" />
 
-          <!-- Menu Rows -->
+          <!--  Menu Rows  -->
           <StackPanel Spacing="2">
             <Button Classes="account-menu-item" Click="OnAccountMenuItemClicked">
               <StackPanel Orientation="Horizontal" Spacing="10">
-                <PathIcon Data="{StaticResource IconCrown}" Width="14.5" Height="14.5" />
-                <TextBlock Text="会员中心" VerticalAlignment="Center" />
+                <PathIcon Width="14.5" Height="14.5" Data="{StaticResource IconCrown}" />
+                <TextBlock VerticalAlignment="Center" Text="会员中心" />
               </StackPanel>
             </Button>
 
             <Button Classes="account-menu-item" Click="OnAccountMenuItemClicked">
               <StackPanel Orientation="Horizontal" Spacing="10">
-                <PathIcon Data="{StaticResource IconBag}" Width="14.5" Height="14.5" />
-                <TextBlock Text="商城" VerticalAlignment="Center" />
+                <PathIcon Width="14.5" Height="14.5" Data="{StaticResource IconBag}" />
+                <TextBlock VerticalAlignment="Center" Text="商城" />
               </StackPanel>
             </Button>
 
             <Button Classes="account-menu-item" Click="OnAccountMenuItemClicked">
               <StackPanel Orientation="Horizontal" Spacing="10">
-                <PathIcon Data="{StaticResource IconArtist}" Width="14.5" Height="14.5" />
-                <TextBlock Text="个人信息设置" VerticalAlignment="Center" />
+                <PathIcon Width="14.5" Height="14.5" Data="{StaticResource IconArtist}" />
+                <TextBlock VerticalAlignment="Center" Text="个人信息设置" />
               </StackPanel>
             </Button>
           </StackPanel>
 
-          <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="4,2" />
+          <Border Height="1" Margin="4,2" Background="{DynamicResource BorderSubtleBrush}" />
 
-          <Button Classes="account-menu-item danger"
-                  Click="OnAccountMenuItemClicked"
-                  Command="{Binding ToggleLoginCommand}">
+          <Button Classes="account-menu-item danger" Click="OnAccountMenuItemClicked" Command="{Binding ToggleLoginCommand}">
             <StackPanel Orientation="Horizontal" Spacing="10">
-              <PathIcon Data="{StaticResource IconLogout}" Width="14.5" Height="14.5" />
-              <TextBlock Text="退出登录" VerticalAlignment="Center" />
+              <PathIcon Width="14.5" Height="14.5" Data="{StaticResource IconLogout}" />
+              <TextBlock VerticalAlignment="Center" Text="退出登录" />
             </StackPanel>
           </Button>
         </StackPanel>
       </Border>
     </Grid>
 
-    <!-- Full-Window Immersive Player Overlay -->
+    <!--  Full-Window Immersive Player Overlay  -->
     <controls:ImmersivePlayerView Grid.Row="0"
                                   Grid.RowSpan="3"
-                                  ZIndex="30"
-                                  IsVisible="{Binding IsImmersivePlayerOpen}" />
+                                  IsVisible="{Binding IsImmersivePlayerOpen}"
+                                  ZIndex="30" />
 
-    <!-- Right 360px Queue Drawer Overlay (above ImmersivePlayerView, below BottomPlayerBarView) -->
+    <!--  Right 360px Queue Drawer Overlay (above ImmersivePlayerView, below BottomPlayerBarView)  -->
     <Grid Grid.Row="1"
-          ZIndex="32"
           ClipToBounds="True"
-          IsHitTestVisible="{Binding IsQueueDrawerOpen}">
+          IsHitTestVisible="{Binding IsQueueDrawerOpen}"
+          ZIndex="32">
       <controls:QueueDrawerView Classes.open="{Binding IsQueueDrawerOpen}" />
     </Grid>
   </Grid>
