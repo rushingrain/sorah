@@ -41,3 +41,6 @@ appsettings.Local.json
 
 # Local tools for dev
 .dev
+
+# config for claude code
+.claude

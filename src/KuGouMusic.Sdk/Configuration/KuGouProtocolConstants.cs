@@ -10,12 +10,16 @@ internal static class KuGouProtocolConstants
     public const int StandardClientVer = 20489;
     public const int LiteAppId = 3116;
     public const int LiteClientVer = 11440;
+    public const int LiteSearchClientVer = 201;
     public const int ApiVer = 20;
 
     public const string DefaultGatewayBaseUrl = "https://gateway.kugou.com";
     public const string DefaultLoginUserBaseUrl = "https://login-user.kugou.com";
     public const string DefaultUserServiceBaseUrl = "https://userservice.kugou.com";
+    public const string DefaultComplexSearchBaseUrl = "https://complexsearch.kugou.com";
     public const string LoginUserRouterHost = "login.user.kugou.com";
+    public const string ComplexSearchRouterHost = "complexsearch.kugou.com";
+    public const string DefaultSearchPlatform = "AndroidFilter";
     public const string QrLoginBaseUrl = "https://h5.kugou.com/apps/loginQRCode/html/index.html";
     public const string DefaultUserAgent = "Android15-1070-11083-46-0-DiscoveryDRADProtocol-wifi";
     public const string DefaultMacAddress = "02:00:00:00:00:00";

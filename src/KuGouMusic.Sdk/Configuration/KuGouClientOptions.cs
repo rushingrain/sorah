@@ -26,6 +26,11 @@ public sealed class KuGouClientOptions
     public Uri UserServiceBaseUri { get; set; } = new(KuGouProtocolConstants.DefaultUserServiceBaseUrl);
 
     /// <summary>
+    /// Complex search service base URI.
+    /// </summary>
+    public Uri ComplexSearchBaseUri { get; set; } = new(KuGouProtocolConstants.DefaultComplexSearchBaseUrl);
+
+    /// <summary>
     /// User-Agent header sent on standard API requests.
     /// </summary>
     public string UserAgent { get; set; } = KuGouProtocolConstants.DefaultUserAgent;

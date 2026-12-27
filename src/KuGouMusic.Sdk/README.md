@@ -12,3 +12,5 @@
 | Auth | `Auth.RegisterDeviceAsync` | `module/register_dev.js` | `android` + AES/RSA | 注册设备指纹并写入 Session `dfid` |
 | Auth | `Auth.RefreshTokenAsync` | `module/login_token.js` | `android` + AES/RSA | 刷新登录态并更新 Session 凭据 |
 | User | `User.GetUserDetailAsync` | `module/user_detail.js` | `android` + RSA | 获取当前登录用户昵称、头像等基础信息 |
+| Search | `Search.SearchComplexAsync` | `module/search_complex.js` | `android` | 综合搜索（聚合单曲、歌手、专辑、歌单等结果） |
+| Search | `Search.SearchAsync` | `module/search.js` | `android` | 按类型搜索（单曲、专辑、歌单、歌词、歌手、MV） |
