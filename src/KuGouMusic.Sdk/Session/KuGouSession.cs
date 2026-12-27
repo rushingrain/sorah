@@ -298,8 +298,7 @@ public sealed class KuGouSession
                 Token,
                 T1,
                 VipType,
-                VipToken,
-                new Dictionary<string, string>(_cookies, StringComparer.OrdinalIgnoreCase));
+                VipToken);
         }
     }
 }
@@ -331,5 +330,4 @@ internal sealed record KuGouSessionSnapshot(
     string? Token,
     string? T1,
     int VipType,
-    string? VipToken,
-    IReadOnlyDictionary<string, string> Cookies);
+    string? VipToken);

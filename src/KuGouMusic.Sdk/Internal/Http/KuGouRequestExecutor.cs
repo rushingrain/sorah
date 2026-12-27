@@ -233,14 +233,6 @@ internal sealed class KuGouRequestExecutor
             }
         }
 
-        if (snapshot.Cookies.Count > 0)
-        {
-            string cookieHeader = string.Join(
-                "; ",
-                snapshot.Cookies.Select(static kvp => $"{kvp.Key}={kvp.Value}"));
-            message.Headers.TryAddWithoutValidation("Cookie", cookieHeader);
-        }
-
         if (request.Headers is not null)
         {
             foreach (KeyValuePair<string, string> kvp in request.Headers)

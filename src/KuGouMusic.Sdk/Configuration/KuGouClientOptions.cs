@@ -26,11 +26,6 @@ public sealed class KuGouClientOptions
     public Uri UserServiceBaseUri { get; set; } = new(KuGouProtocolConstants.DefaultUserServiceBaseUrl);
 
     /// <summary>
-    /// Token login/refresh service base URI.
-    /// </summary>
-    public Uri LoginByTokenBaseUri { get; set; } = new(KuGouProtocolConstants.DefaultLoginByTokenBaseUrl);
-
-    /// <summary>
     /// User-Agent header sent on standard API requests.
     /// </summary>
     public string UserAgent { get; set; } = KuGouProtocolConstants.DefaultUserAgent;

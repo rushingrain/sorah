@@ -1,4 +1,5 @@
 using System;
+using System.Net.Http;
 using AsyncImageLoader.Core.Pipeline;
 using AsyncImageLoader.Core.Sources;
 using Avalonia;
@@ -28,6 +29,7 @@ public partial class App : Application
         {
             var imageLoader = ImageLoaderPipelineBuilder
                 .RamCached()
+                .UseHttpClient(new HttpClient(new HttpsUpgradeImageHandler(new SocketsHttpHandler())), disposeHttpClient: true)
                 .UseSourceResolver(new CompositeImageSourceResolver(
                     new DataUriImageSourceResolver(),
                     new FileImageSourceResolver(),

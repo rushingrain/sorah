@@ -231,17 +231,15 @@
             BorderBrush="{DynamicResource BorderSubtleBrush}"
             BorderThickness="1"
             CornerRadius="8"
-            BoxShadow="0 8 24 0 #26000000"
             IsVisible="{Binding HasAccountNotice}"
+            BoxShadow="0 8 24 0 #26000000"
             ZIndex="40">
       <StackPanel Orientation="Horizontal" Spacing="10">
         <TextBlock VerticalAlignment="Center"
                    Foreground="{DynamicResource TextPrimaryBrush}"
                    FontSize="12.5"
                    Text="{Binding AccountNotice}" />
-        <Button Classes="brand-pill"
-                Padding="10,4"
-                Command="{Binding OpenLoginDialogCommand}">
+        <Button Classes="brand-pill" Padding="10,4" Command="{Binding OpenLoginDialogCommand}">
           <TextBlock Foreground="{DynamicResource TextOnBrandBrush}" FontSize="12" Text="重新登录" />
         </Button>
         <Button Classes="player-icon"
@@ -249,9 +247,7 @@
                 Height="22"
                 Command="{Binding DismissAccountNoticeCommand}"
                 ToolTip.Tip="关闭提示">
-          <PathIcon Width="10"
-                    Height="10"
-                    Data="{StaticResource IconClose}" />
+          <PathIcon Width="10" Height="10" Data="{StaticResource IconClose}" />
         </Button>
       </StackPanel>
     </Border>
@@ -259,8 +255,8 @@
     <!--  QR Login Modal Overlay  -->
     <controls:LoginDialogView Grid.Row="0"
                               Grid.RowSpan="3"
-                              DataContext="{Binding LoginDialog}"
                               IsVisible="{Binding IsOpen}"
+                              DataContext="{Binding LoginDialog}"
                               ZIndex="45" />
   </Grid>
 </Window>

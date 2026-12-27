@@ -80,27 +80,25 @@
             <StackPanel VerticalAlignment="Center" Orientation="Horizontal" Spacing="7">
               <!--  Circular Avatar  -->
               <Border Classes="topbar-avatar"
-                      Classes.logged-in="{Binding IsLoggedIn}"
                       Width="28"
                       Height="28"
-                      ClipToBounds="True"
-                      CornerRadius="14">
+                      CornerRadius="14"
+                      Classes.logged-in="{Binding IsLoggedIn}"
+                      ClipToBounds="True">
                 <Grid>
                   <TextBlock HorizontalAlignment="Center"
                              VerticalAlignment="Center"
                              Foreground="{DynamicResource BrandPrimaryBrush}"
+                             IsVisible="{Binding IsLoggedIn}"
                              FontSize="13"
                              FontWeight="SemiBold"
-                             IsVisible="{Binding IsLoggedIn}"
                              Text="{Binding UserAvatarInitial}" />
                   <PathIcon Width="14"
                             Height="14"
                             Foreground="{DynamicResource TextOnBrandBrush}"
                             IsVisible="{Binding !IsLoggedIn}"
                             Data="{StaticResource IconArtist}" />
-                  <Image IsVisible="{Binding UserAvatarUrl, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
-                         asyncImageLoader:ImageLoader.Source="{Binding UserAvatarUrl}"
-                         Stretch="UniformToFill" />
+                  <Image IsVisible="{Binding UserAvatarUrl, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" asyncImageLoader:ImageLoader.Source="{Binding UserAvatarUrl}" Stretch="UniformToFill" />
                 </Grid>
               </Border>
 

@@ -39,33 +39,29 @@
                   Height="24"
                   Command="{Binding CloseCommand}"
                   ToolTip.Tip="关闭">
-            <PathIcon Width="10"
-                      Height="10"
-                      Data="{StaticResource IconClose}" />
+            <PathIcon Width="10" Height="10" Data="{StaticResource IconClose}" />
           </Button>
         </Grid>
 
         <!--  QR Code Frame  -->
         <Border Width="200"
                 Height="200"
+                Margin="0,16,0,8"
                 Padding="10"
-                Margin="0 16 0 8 "
                 HorizontalAlignment="Center"
                 Background="#FFFFFF"
                 BorderBrush="{DynamicResource BorderSubtleBrush}"
                 BorderThickness="1"
                 CornerRadius="8">
           <Grid>
-            <Image IsVisible="{Binding QrCodeImageUrl, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
-                   asyncImageLoader:ImageLoader.Source="{Binding QrCodeImageUrl}"
-                   Stretch="Uniform" />
+            <Image IsVisible="{Binding QrCodeImageUrl, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" asyncImageLoader:ImageLoader.Source="{Binding QrCodeImageUrl}" Stretch="Uniform" />
 
             <!--  Loading State  -->
             <TextBlock HorizontalAlignment="Center"
                        VerticalAlignment="Center"
                        Foreground="{DynamicResource TextTertiaryBrush}"
-                       FontSize="12.5"
                        IsVisible="{Binding IsLoading}"
+                       FontSize="12.5"
                        Text="加载中..." />
 
             <!--  Expired Overlay  -->
@@ -74,10 +70,10 @@
                     VerticalAlignment="Stretch"
                     Background="#E8FFFFFF"
                     BorderThickness="0"
-                    Command="{Binding RefreshQrCodeCommand}"
                     CornerRadius="6"
-                    Cursor="Hand"
-                    IsVisible="{Binding IsExpired}">
+                    IsVisible="{Binding IsExpired}"
+                    Command="{Binding RefreshQrCodeCommand}"
+                    Cursor="Hand">
               <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="8">
                 <PathIcon Width="22"
                           Height="22"
@@ -103,16 +99,16 @@
           <TextBlock MaxWidth="280"
                      HorizontalAlignment="Center"
                      Foreground="{DynamicResource BadgeDangerBrush}"
-                     FontSize="12"
                      IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                     FontSize="12"
                      Text="{Binding ErrorMessage}"
                      TextAlignment="Center"
                      TextWrapping="Wrap" />
 
           <Button Classes="brand-pill"
                   HorizontalAlignment="Center"
-                  Command="{Binding RefreshQrCodeCommand}"
-                  IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                  IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                  Command="{Binding RefreshQrCodeCommand}">
             <TextBlock Foreground="{DynamicResource TextOnBrandBrush}" Text="重新获取" />
           </Button>
         </StackPanel>

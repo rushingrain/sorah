@@ -274,11 +274,16 @@ internal sealed class AuthService : IAuthService
             dataMap["dev"] = snapshot.Dev;
         }
 
+        var headers = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["x-router"] = KuGouProtocolConstants.LoginUserRouterHost,
+        };
+
         var request = new KuGouRequest(
             Method: HttpMethod.Post,
             Path: "/v5/login_by_token",
-            BaseUri: _options.LoginByTokenBaseUri,
             Body: dataMap,
+            Headers: headers,
             EncryptType: KuGouEncryptType.Android);
 
         KuGouApiResponse<JsonElement> response = await _executor

@@ -121,9 +121,7 @@
                           Height="20"
                           Foreground="#DDFFFFFF"
                           Data="{StaticResource IconMusicNote}" />
-                <Image IsVisible="{Binding CurrentTrack.CoverUrl, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
-                       asyncImageLoader:ImageLoader.Source="{Binding CurrentTrack.CoverUrl}"
-                       Stretch="UniformToFill" />
+                <Image IsVisible="{Binding CurrentTrack.CoverUrl, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" asyncImageLoader:ImageLoader.Source="{Binding CurrentTrack.CoverUrl}" Stretch="UniformToFill" />
               </Grid>
             </Border>
           </Button>
