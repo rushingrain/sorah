@@ -75,7 +75,9 @@ public partial class App : Application
         services.AddSingleton<KuGouClient>();
         services.AddSingleton<ISessionStore, FileSessionStore>();
         services.AddSingleton<IAccountService, AccountService>();
+        services.AddSingleton<IMusicSearchService, MusicSearchService>();
         services.AddSingleton<LoginDialogViewModel>();
+        services.AddSingleton<SearchPageViewModel>();
         services.AddSingleton<MainViewModel>();
     }
 }

@@ -12,10 +12,13 @@ public sealed record PlaylistSummary(
     long PlayCount,
     int TrackCount,
     string AccentHex,
-    bool IsCreatedByUser = false)
+    bool IsCreatedByUser = false,
+    string? CoverUrl = null,
+    string? Gid = null)
 {
     public string FormattedPlayCount => PlayCount switch
     {
+        >= 100_000_000 => string.Format(CultureInfo.InvariantCulture, "{0:0.0}亿", PlayCount / 100_000_000.0),
         >= 10_000 => string.Format(CultureInfo.InvariantCulture, "{0:0.0}w", PlayCount / 10_000.0),
         >= 1_000 => string.Format(CultureInfo.InvariantCulture, "{0:0.0}k", PlayCount / 1_000.0),
         _ => PlayCount.ToString(CultureInfo.InvariantCulture)

@@ -56,14 +56,15 @@
                      PlaceholderText="{Binding SearchPlaceholder}"
                      PointerPressed="OnSearchBoxPointerPressed"
                      Text="{Binding SearchText}" />
-            <PathIcon Width="14"
-                      Height="14"
-                      Margin="12,0,0,0"
-                      HorizontalAlignment="Left"
-                      VerticalAlignment="Center"
-                      Foreground="{DynamicResource TextOnBrandMutedBrush}"
-                      Data="{StaticResource IconSearch}"
-                      IsHitTestVisible="False" />
+            <Button x:Name="SearchSubmitButton"
+                    Classes="topbar-search-btn"
+                    Margin="4,0,0,0"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    Click="OnSearchIconClicked"
+                    ToolTip.Tip="搜索">
+              <PathIcon Width="14" Height="14" Data="{StaticResource IconSearch}" />
+            </Button>
           </Grid>
         </StackPanel>
 

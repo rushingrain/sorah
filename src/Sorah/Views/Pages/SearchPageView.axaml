@@ -1,0 +1,666 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:asyncImageLoader="clr-namespace:AsyncImageLoader;assembly=AsyncImageLoader.Avalonia"
+             xmlns:controls="using:Sorah.Views.Controls"
+             xmlns:models="using:Sorah.Models"
+             xmlns:vm="using:Sorah.ViewModels"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Sorah.Views.Pages.SearchPageView"
+             x:DataType="vm:SearchPageViewModel">
+  <Grid RowDefinitions="Auto,*">
+    <!--  Sticky Top Bar: Keyword Title + Category Tabs (no bottom border)  -->
+    <Border Grid.Row="0" Padding="38,20,38,10" Background="{DynamicResource SurfaceWindowBrush}">
+      <StackPanel Spacing="10">
+        <TextBlock FontSize="24"
+                   FontWeight="SemiBold"
+                   Text="{Binding QueryKeyword}"
+                   TextTrimming="CharacterEllipsis" />
+
+        <ItemsControl ItemsSource="{Binding Tabs}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <StackPanel Orientation="Horizontal" Spacing="28" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="models:SearchTabItem">
+              <Button Classes="search-tab"
+                      Classes.active="{Binding IsSelected}"
+                      Command="{Binding $parent[UserControl].((vm:SearchPageViewModel)DataContext).SelectTabCommand}"
+                      CommandParameter="{Binding Kind}">
+                <StackPanel Spacing="3">
+                  <TextBlock Text="{Binding Label}" />
+                  <Border Classes="search-tab-indicator"
+                          Height="2.5"
+                          Background="{DynamicResource BrandPrimaryBrush}"
+                          CornerRadius="1.5" />
+                </StackPanel>
+              </Button>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </Border>
+
+    <!--  Scrollable Search Content Area  -->
+    <ScrollViewer Classes="hover-scroll" Grid.Row="1" VerticalScrollBarVisibility="Auto">
+      <StackPanel Margin="0,10,0,28" Spacing="24">
+        <!--  Loading State: Centered Ring Spinner + Subtle Label  -->
+        <StackPanel Margin="38,56,38,24"
+                    HorizontalAlignment="Center"
+                    IsVisible="{Binding IsLoading}"
+                    Spacing="12">
+          <Grid Width="30" Height="30" HorizontalAlignment="Center">
+            <Ellipse Width="30"
+                     Height="30"
+                     Stroke="{DynamicResource BorderSubtleBrush}"
+                     StrokeThickness="2.5" />
+            <Path Classes="loading-spinner"
+                  Width="30"
+                  Height="30"
+                  Classes.spinning="{Binding IsLoading}"
+                  Data="M 15,2.5 A 12.5,12.5 0 1 1 2.5,15"
+                  Stroke="{DynamicResource BrandPrimaryBrush}"
+                  StrokeLineCap="Round"
+                  StrokeThickness="2.5" />
+          </Grid>
+          <TextBlock HorizontalAlignment="Center"
+                     Foreground="{DynamicResource TextSecondaryBrush}"
+                     FontSize="13"
+                     Text="loading..." />
+        </StackPanel>
+
+        <!--  Error State  -->
+        <Border Margin="38,8,38,0"
+                Padding="20,18"
+                Background="{DynamicResource SurfaceCardBrush}"
+                CornerRadius="8"
+                IsVisible="{Binding HasError}">
+          <Grid ColumnDefinitions="*,Auto">
+            <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="4">
+              <TextBlock FontSize="14.5" FontWeight="Medium" Text="搜索暂时不可用" />
+              <TextBlock Foreground="{DynamicResource TextSecondaryBrush}"
+                         FontSize="12.5"
+                         Text="{Binding ErrorMessage}"
+                         TextWrapping="Wrap" />
+            </StackPanel>
+            <StackPanel Grid.Column="1"
+                        Margin="16,0,0,0"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal"
+                        Spacing="8">
+              <Button Classes="brand-pill" IsVisible="{Binding NeedsLogin}" Command="{Binding OpenLoginCommand}">
+                <TextBlock Foreground="{DynamicResource TextOnBrandBrush}" Text="去登录" />
+              </Button>
+              <Button Classes="tab-pill" Command="{Binding RetryCommand}">
+                <TextBlock Text="重试" />
+              </Button>
+            </StackPanel>
+          </Grid>
+        </Border>
+
+        <!--  Non-Complex Tab Placeholder  -->
+        <Border Margin="38,8,38,0"
+                Padding="28,36"
+                Background="{DynamicResource SurfaceCardBrush}"
+                CornerRadius="8"
+                IsVisible="{Binding ShowTabPlaceholder}">
+          <StackPanel HorizontalAlignment="Center" Spacing="12">
+            <TextBlock HorizontalAlignment="Center"
+                       FontSize="15.5"
+                       FontWeight="Medium"
+                       Text="{Binding SelectedTabLabel, StringFormat='{}{0}搜索列表即将接入'}" />
+            <TextBlock HorizontalAlignment="Center"
+                       Foreground="{DynamicResource TextSecondaryBrush}"
+                       FontSize="12.5"
+                       Text="当前已接入综合搜索结果页框架，单分类分页列表将在后续步骤接入。" />
+            <Button Classes="brand-pill"
+                    Margin="0,4,0,0"
+                    HorizontalAlignment="Center"
+                    Command="{Binding SelectComplexTabCommand}">
+              <TextBlock Foreground="{DynamicResource TextOnBrandBrush}" Text="返回综合结果" />
+            </Button>
+          </StackPanel>
+        </Border>
+
+        <!--  Empty Complex Results State  -->
+        <Border Margin="38,8,38,0"
+                Padding="28,36"
+                Background="{DynamicResource SurfaceCardBrush}"
+                CornerRadius="8"
+                IsVisible="{Binding IsEmpty}">
+          <StackPanel HorizontalAlignment="Center" Spacing="6">
+            <TextBlock HorizontalAlignment="Center"
+                       FontSize="15"
+                       FontWeight="Medium"
+                       Text="{Binding QueryKeyword, StringFormat='未找到与「{0}」相关的结果'}" />
+            <TextBlock HorizontalAlignment="Center"
+                       Foreground="{DynamicResource TextSecondaryBrush}"
+                       FontSize="12.5"
+                       Text="可以尝试更换关键词或检查拼写后再试" />
+          </StackPanel>
+        </Border>
+
+        <!--  Complex Search Results  -->
+        <StackPanel IsVisible="{Binding ShowComplexResults}" Spacing="26">
+          <!--  Row 3: Top Artist + Top Album Two-Column Spotlight (White flat cards, 2-line layout, larger scale)  -->
+          <Grid Margin="38,0" IsVisible="{Binding HasTopSpotlight}" ColumnDefinitions="*,16,*">
+            <!--  Left Column: Top Artist  -->
+            <Border Classes="spotlight-card" Grid.Column="0" IsVisible="{Binding HasTopArtist}">
+              <Grid ColumnDefinitions="Auto,*">
+                <Border Grid.Column="0"
+                        Width="76"
+                        Height="76"
+                        Margin="0,0,16,0"
+                        Background="{Binding TopArtist.AccentHex}"
+                        CornerRadius="999"
+                        ClipToBounds="True"
+                        Cursor="Hand">
+                  <Grid>
+                    <PathIcon Width="28"
+                              Height="28"
+                              Foreground="#DDFFFFFF"
+                              Data="{StaticResource IconArtist}" />
+                    <Image IsVisible="{Binding TopArtist.AvatarUrl, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" asyncImageLoader:ImageLoader.Source="{Binding TopArtist.AvatarUrl}" Stretch="UniformToFill" />
+                  </Grid>
+                </Border>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="6">
+                  <TextBlock FontSize="17"
+                             FontWeight="SemiBold"
+                             Text="{Binding TopArtist.SpotlightTitle}"
+                             TextTrimming="CharacterEllipsis" />
+                  <TextBlock Classes="tnum"
+                             Foreground="{DynamicResource TextSecondaryBrush}"
+                             FontSize="13"
+                             Text="{Binding TopArtist.SpotlightStatsText}"
+                             TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+              </Grid>
+            </Border>
+
+            <!--  Right Column (or Left Column when no artist): Top Album  -->
+            <Border Classes="spotlight-card" Grid.Column="{Binding TopAlbumColumn}" IsVisible="{Binding HasTopAlbum}">
+              <Grid ColumnDefinitions="Auto,*">
+                <Border Grid.Column="0"
+                        Width="76"
+                        Height="76"
+                        Margin="0,0,16,0"
+                        Background="{Binding TopAlbum.AccentHex}"
+                        CornerRadius="6"
+                        ClipToBounds="True"
+                        Cursor="Hand">
+                  <Grid>
+                    <PathIcon Width="28"
+                              Height="28"
+                              Foreground="#DDFFFFFF"
+                              Data="{StaticResource IconMusicNote}" />
+                    <Image IsVisible="{Binding TopAlbum.CoverUrl, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" asyncImageLoader:ImageLoader.Source="{Binding TopAlbum.CoverUrl}" Stretch="UniformToFill" />
+                    <Border Classes="cover-hover-overlay">
+                      <PathIcon Width="20"
+                                Height="20"
+                                Margin="2,0,0,0"
+                                Foreground="#FFFFFF"
+                                Data="{StaticResource IconPlay}" />
+                    </Border>
+                  </Grid>
+                </Border>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="6">
+                  <TextBlock FontSize="17"
+                             FontWeight="SemiBold"
+                             Text="{Binding TopAlbum.SpotlightTitle}"
+                             TextTrimming="CharacterEllipsis" />
+                  <TextBlock Foreground="{DynamicResource TextSecondaryBrush}"
+                             FontSize="13"
+                             Text="{Binding TopAlbum.SubtitleText}"
+                             TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+              </Grid>
+            </Border>
+          </Grid>
+
+          <!--  Row 4: 单曲板块 (3-Row Responsive Grid, reusing DiscoverPageView SongCardView)  -->
+          <StackPanel IsVisible="{Binding HasSongs}" Spacing="12">
+            <Button Classes="section-title-link"
+                    Margin="38,0"
+                    HorizontalAlignment="Left"
+                    Command="{Binding SelectTabCommand}"
+                    CommandParameter="{x:Static models:SearchTabKind.Song}">
+              <StackPanel VerticalAlignment="Center" Orientation="Horizontal" Spacing="3">
+                <TextBlock VerticalAlignment="Center"
+                           FontSize="17"
+                           FontWeight="SemiBold"
+                           Text="单曲" />
+                <PathIcon Width="11"
+                          Height="11"
+                          Margin="0,1,0,0"
+                          VerticalAlignment="Center"
+                          Data="{StaticResource IconChevronRight}" />
+              </StackPanel>
+            </Button>
+
+            <Grid ColumnDefinitions="38,*,38">
+              <Border Classes="carousel-gutter"
+                      Grid.Column="0"
+                      VerticalAlignment="Stretch"
+                      Background="Transparent">
+                <Button Classes="carousel-nav"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Command="{Binding SongsSection.PreviousPageCommand}"
+                        ToolTip.Tip="上一页">
+                  <PathIcon Width="11" Height="34" Data="{StaticResource IconCarouselPrev}" />
+                </Button>
+              </Border>
+
+              <Border x:Name="SongsRowHost" Grid.Column="1" Background="Transparent">
+                <ItemsControl Margin="0,0,-14,-14" ItemsSource="{Binding SongsSection.VisibleItems}">
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                      <UniformGrid Columns="{Binding SongsSection.Columns}" />
+                    </ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="models:TrackItem">
+                      <controls:SongCardView Margin="0,0,14,14" EnablePlayInteraction="False" />
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </Border>
+
+              <Border Classes="carousel-gutter"
+                      Grid.Column="2"
+                      VerticalAlignment="Stretch"
+                      Background="Transparent">
+                <Button Classes="carousel-nav"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Command="{Binding SongsSection.NextPageCommand}"
+                        ToolTip.Tip="下一页">
+                  <PathIcon Width="11" Height="34" Data="{StaticResource IconCarouselNext}" />
+                </Button>
+              </Border>
+            </Grid>
+          </StackPanel>
+
+          <!--  Row 5: 歌单板块 (reusing DiscoverPageView PlaylistCardView)  -->
+          <StackPanel IsVisible="{Binding HasPlaylists}" Spacing="12">
+            <Button Classes="section-title-link"
+                    Margin="38,0"
+                    HorizontalAlignment="Left"
+                    Command="{Binding SelectTabCommand}"
+                    CommandParameter="{x:Static models:SearchTabKind.Playlist}">
+              <StackPanel VerticalAlignment="Center" Orientation="Horizontal" Spacing="3">
+                <TextBlock VerticalAlignment="Center"
+                           FontSize="17"
+                           FontWeight="SemiBold"
+                           Text="歌单" />
+                <PathIcon Width="11"
+                          Height="11"
+                          Margin="0,1,0,0"
+                          VerticalAlignment="Center"
+                          Data="{StaticResource IconChevronRight}" />
+              </StackPanel>
+            </Button>
+
+            <Grid ColumnDefinitions="38,*,38">
+              <Border Classes="carousel-gutter"
+                      Grid.Column="0"
+                      Height="{Binding PlaylistsSection.CardHeight}"
+                      VerticalAlignment="Top"
+                      Background="Transparent">
+                <Button Classes="carousel-nav"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Command="{Binding PlaylistsSection.PreviousPageCommand}"
+                        ToolTip.Tip="上一页">
+                  <PathIcon Width="11" Height="34" Data="{StaticResource IconCarouselPrev}" />
+                </Button>
+              </Border>
+
+              <Border x:Name="PlaylistsRowHost" Grid.Column="1" Background="Transparent">
+                <ItemsControl HorizontalAlignment="Left" ItemsSource="{Binding PlaylistsSection.VisibleItems}">
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                      <StackPanel Orientation="Horizontal" Spacing="14" />
+                    </ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="models:PlaylistSummary">
+                      <controls:PlaylistCardView CoverSize="{Binding $parent[UserControl].((vm:SearchPageViewModel)DataContext).PlaylistsSection.CardWidth}" EnableClick="False" />
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </Border>
+
+              <Border Classes="carousel-gutter"
+                      Grid.Column="2"
+                      Height="{Binding PlaylistsSection.CardHeight}"
+                      VerticalAlignment="Top"
+                      Background="Transparent">
+                <Button Classes="carousel-nav"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Command="{Binding PlaylistsSection.NextPageCommand}"
+                        ToolTip.Tip="下一页">
+                  <PathIcon Width="11" Height="34" Data="{StaticResource IconCarouselNext}" />
+                </Button>
+              </Border>
+            </Grid>
+          </StackPanel>
+
+          <!--  Row 6: 专辑板块 (Cover matching playlist style + Album Name + Singer · Publish Date)  -->
+          <StackPanel IsVisible="{Binding HasAlbums}" Spacing="12">
+            <Button Classes="section-title-link"
+                    Margin="38,0"
+                    HorizontalAlignment="Left"
+                    Command="{Binding SelectTabCommand}"
+                    CommandParameter="{x:Static models:SearchTabKind.Album}">
+              <StackPanel VerticalAlignment="Center" Orientation="Horizontal" Spacing="3">
+                <TextBlock VerticalAlignment="Center"
+                           FontSize="17"
+                           FontWeight="SemiBold"
+                           Text="专辑" />
+                <PathIcon Width="11"
+                          Height="11"
+                          Margin="0,1,0,0"
+                          VerticalAlignment="Center"
+                          Data="{StaticResource IconChevronRight}" />
+              </StackPanel>
+            </Button>
+
+            <Grid ColumnDefinitions="38,*,38">
+              <Border Classes="carousel-gutter"
+                      Grid.Column="0"
+                      Height="{Binding AlbumsSection.CardHeight}"
+                      VerticalAlignment="Top"
+                      Background="Transparent">
+                <Button Classes="carousel-nav"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Command="{Binding AlbumsSection.PreviousPageCommand}"
+                        ToolTip.Tip="上一页">
+                  <PathIcon Width="11" Height="34" Data="{StaticResource IconCarouselPrev}" />
+                </Button>
+              </Border>
+
+              <Border x:Name="AlbumsRowHost" Grid.Column="1" Background="Transparent">
+                <ItemsControl HorizontalAlignment="Left" ItemsSource="{Binding AlbumsSection.VisibleItems}">
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                      <StackPanel Orientation="Horizontal" Spacing="14" />
+                    </ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="models:SearchAlbumItem">
+                      <Border Classes="search-card-hover">
+                        <StackPanel Width="{Binding $parent[UserControl].((vm:SearchPageViewModel)DataContext).AlbumsSection.CardWidth}" Spacing="7">
+                          <Border Width="{Binding $parent[UserControl].((vm:SearchPageViewModel)DataContext).AlbumsSection.CardWidth}"
+                                  Height="{Binding $parent[UserControl].((vm:SearchPageViewModel)DataContext).AlbumsSection.CardHeight}"
+                                  Background="{Binding AccentHex}"
+                                  CornerRadius="4,4,0,0"
+                                  ClipToBounds="True"
+                                  Cursor="Hand">
+                            <Grid>
+                              <PathIcon Width="30"
+                                        Height="30"
+                                        Foreground="#BBFFFFFF"
+                                        Data="{StaticResource IconMusicNote}" />
+                              <Image IsVisible="{Binding CoverUrl, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" asyncImageLoader:ImageLoader.Source="{Binding CoverUrl}" Stretch="UniformToFill" />
+                              <Border Classes="cover-hover-overlay">
+                                <PathIcon Width="24"
+                                          Height="24"
+                                          Margin="3,0,0,0"
+                                          Foreground="#FFFFFF"
+                                          Data="{StaticResource IconPlay}" />
+                              </Border>
+                            </Grid>
+                          </Border>
+                          <StackPanel Spacing="2">
+                            <TextBlock Foreground="#1A1F27"
+                                       FontSize="14"
+                                       FontWeight="Medium"
+                                       MaxLines="1"
+                                       Text="{Binding Name}"
+                                       TextTrimming="CharacterEllipsis" />
+                            <TextBlock Foreground="{DynamicResource TextSecondaryBrush}"
+                                       FontSize="12"
+                                       MaxLines="1"
+                                       Text="{Binding SubtitleText}"
+                                       TextTrimming="CharacterEllipsis" />
+                          </StackPanel>
+                        </StackPanel>
+                      </Border>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </Border>
+
+              <Border Classes="carousel-gutter"
+                      Grid.Column="2"
+                      Height="{Binding AlbumsSection.CardHeight}"
+                      VerticalAlignment="Top"
+                      Background="Transparent">
+                <Button Classes="carousel-nav"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Command="{Binding AlbumsSection.NextPageCommand}"
+                        ToolTip.Tip="下一页">
+                  <PathIcon Width="11" Height="34" Data="{StaticResource IconCarouselNext}" />
+                </Button>
+              </Border>
+            </Grid>
+          </StackPanel>
+
+          <!--  Row 7: 歌手板块 (Circular Avatar + Name + Song Count)  -->
+          <StackPanel IsVisible="{Binding HasArtists}" Spacing="12">
+            <Button Classes="section-title-link"
+                    Margin="38,0"
+                    HorizontalAlignment="Left"
+                    Command="{Binding SelectTabCommand}"
+                    CommandParameter="{x:Static models:SearchTabKind.Artist}">
+              <StackPanel VerticalAlignment="Center" Orientation="Horizontal" Spacing="3">
+                <TextBlock VerticalAlignment="Center"
+                           FontSize="17"
+                           FontWeight="SemiBold"
+                           Text="歌手" />
+                <PathIcon Width="11"
+                          Height="11"
+                          Margin="0,1,0,0"
+                          VerticalAlignment="Center"
+                          Data="{StaticResource IconChevronRight}" />
+              </StackPanel>
+            </Button>
+
+            <Grid ColumnDefinitions="38,*,38">
+              <Border Classes="carousel-gutter"
+                      Grid.Column="0"
+                      Height="{Binding ArtistsSection.CardHeight}"
+                      VerticalAlignment="Top"
+                      Background="Transparent">
+                <Button Classes="carousel-nav"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Command="{Binding ArtistsSection.PreviousPageCommand}"
+                        ToolTip.Tip="上一页">
+                  <PathIcon Width="11" Height="34" Data="{StaticResource IconCarouselPrev}" />
+                </Button>
+              </Border>
+
+              <Border x:Name="ArtistsRowHost" Grid.Column="1" Background="Transparent">
+                <ItemsControl HorizontalAlignment="Left" ItemsSource="{Binding ArtistsSection.VisibleItems}">
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                      <StackPanel Orientation="Horizontal" Spacing="14" />
+                    </ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="models:SearchArtistItem">
+                      <Border Classes="search-card-hover">
+                        <StackPanel Width="{Binding $parent[UserControl].((vm:SearchPageViewModel)DataContext).ArtistsSection.CardWidth}" Spacing="8">
+                          <Border Width="{Binding $parent[UserControl].((vm:SearchPageViewModel)DataContext).ArtistsSection.CardWidth}"
+                                  Height="{Binding $parent[UserControl].((vm:SearchPageViewModel)DataContext).ArtistsSection.CardHeight}"
+                                  Background="{Binding AccentHex}"
+                                  CornerRadius="999"
+                                  ClipToBounds="True"
+                                  Cursor="Hand">
+                            <Grid>
+                              <PathIcon Width="30"
+                                        Height="30"
+                                        Foreground="#BBFFFFFF"
+                                        Data="{StaticResource IconArtist}" />
+                              <Image IsVisible="{Binding AvatarUrl, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" asyncImageLoader:ImageLoader.Source="{Binding AvatarUrl}" Stretch="UniformToFill" />
+                            </Grid>
+                          </Border>
+                          <StackPanel Spacing="2">
+                            <TextBlock HorizontalAlignment="Center"
+                                       FontSize="13.5"
+                                       FontWeight="Medium"
+                                       Text="{Binding Name}"
+                                       TextTrimming="CharacterEllipsis" />
+                            <TextBlock Classes="tnum"
+                                       HorizontalAlignment="Center"
+                                       Foreground="{DynamicResource TextSecondaryBrush}"
+                                       FontSize="11.5"
+                                       Text="{Binding SongCountText}"
+                                       TextTrimming="CharacterEllipsis" />
+                          </StackPanel>
+                        </StackPanel>
+                      </Border>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </Border>
+
+              <Border Classes="carousel-gutter"
+                      Grid.Column="2"
+                      Height="{Binding ArtistsSection.CardHeight}"
+                      VerticalAlignment="Top"
+                      Background="Transparent">
+                <Button Classes="carousel-nav"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Command="{Binding ArtistsSection.NextPageCommand}"
+                        ToolTip.Tip="下一页">
+                  <PathIcon Width="11" Height="34" Data="{StaticResource IconCarouselNext}" />
+                </Button>
+              </Border>
+            </Grid>
+          </StackPanel>
+
+          <!--  Row 8: MV板块 (16:9 Widescreen Cover + Song/MV Title + Singer)  -->
+          <StackPanel IsVisible="{Binding HasMvs}" Spacing="12">
+            <Button Classes="section-title-link"
+                    Margin="38,0"
+                    HorizontalAlignment="Left"
+                    Command="{Binding SelectTabCommand}"
+                    CommandParameter="{x:Static models:SearchTabKind.Mv}">
+              <StackPanel VerticalAlignment="Center" Orientation="Horizontal" Spacing="3">
+                <TextBlock VerticalAlignment="Center"
+                           FontSize="17"
+                           FontWeight="SemiBold"
+                           Text="MV" />
+                <PathIcon Width="11"
+                          Height="11"
+                          Margin="0,1,0,0"
+                          VerticalAlignment="Center"
+                          Data="{StaticResource IconChevronRight}" />
+              </StackPanel>
+            </Button>
+
+            <Grid ColumnDefinitions="38,*,38">
+              <Border Classes="carousel-gutter"
+                      Grid.Column="0"
+                      Height="{Binding MvsSection.CardHeight}"
+                      VerticalAlignment="Top"
+                      Background="Transparent">
+                <Button Classes="carousel-nav"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Command="{Binding MvsSection.PreviousPageCommand}"
+                        ToolTip.Tip="上一页">
+                  <PathIcon Width="11" Height="34" Data="{StaticResource IconCarouselPrev}" />
+                </Button>
+              </Border>
+
+              <Border x:Name="MvsRowHost" Grid.Column="1" Background="Transparent">
+                <ItemsControl HorizontalAlignment="Left" ItemsSource="{Binding MvsSection.VisibleItems}">
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                      <StackPanel Orientation="Horizontal" Spacing="14" />
+                    </ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="models:SearchMvItem">
+                      <Border Classes="search-card-hover">
+                        <StackPanel Width="{Binding $parent[UserControl].((vm:SearchPageViewModel)DataContext).MvsSection.CardWidth}" Spacing="6">
+                          <Border Width="{Binding $parent[UserControl].((vm:SearchPageViewModel)DataContext).MvsSection.CardWidth}"
+                                  Height="{Binding $parent[UserControl].((vm:SearchPageViewModel)DataContext).MvsSection.CardHeight}"
+                                  Background="{Binding AccentHex}"
+                                  CornerRadius="6"
+                                  ClipToBounds="True"
+                                  Cursor="Hand">
+                            <Grid>
+                              <PathIcon Width="24"
+                                        Height="24"
+                                        Foreground="#BBFFFFFF"
+                                        Data="{StaticResource IconPlay}" />
+                              <Image IsVisible="{Binding CoverUrl, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" asyncImageLoader:ImageLoader.Source="{Binding CoverUrl}" Stretch="UniformToFill" />
+                              <Border Classes="cover-hover-overlay">
+                                <PathIcon Width="24"
+                                          Height="24"
+                                          Margin="3,0,0,0"
+                                          Foreground="#FFFFFF"
+                                          Data="{StaticResource IconPlay}" />
+                              </Border>
+                              <Border Margin="0,0,6,6"
+                                      Padding="5,1.5"
+                                      HorizontalAlignment="Right"
+                                      VerticalAlignment="Bottom"
+                                      Background="#8C000000"
+                                      CornerRadius="3"
+                                      IsVisible="{Binding HasDuration}">
+                                <TextBlock Classes="tnum"
+                                           Foreground="#FFFFFF"
+                                           FontSize="10.5"
+                                           Text="{Binding DurationText}" />
+                              </Border>
+                            </Grid>
+                          </Border>
+                          <StackPanel Spacing="2">
+                            <TextBlock FontSize="13.5"
+                                       FontWeight="Medium"
+                                       MaxLines="1"
+                                       Text="{Binding Title}"
+                                       TextTrimming="CharacterEllipsis" />
+                            <TextBlock Foreground="{DynamicResource TextSecondaryBrush}"
+                                       FontSize="12"
+                                       MaxLines="1"
+                                       Text="{Binding SingerName}"
+                                       TextTrimming="CharacterEllipsis" />
+                          </StackPanel>
+                        </StackPanel>
+                      </Border>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </Border>
+
+              <Border Classes="carousel-gutter"
+                      Grid.Column="2"
+                      Height="{Binding MvsSection.CardHeight}"
+                      VerticalAlignment="Top"
+                      Background="Transparent">
+                <Button Classes="carousel-nav"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Command="{Binding MvsSection.NextPageCommand}"
+                        ToolTip.Tip="下一页">
+                  <PathIcon Width="11" Height="34" Data="{StaticResource IconCarouselNext}" />
+                </Button>
+              </Border>
+            </Grid>
+          </StackPanel>
+        </StackPanel>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

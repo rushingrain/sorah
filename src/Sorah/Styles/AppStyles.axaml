@@ -143,6 +143,32 @@
     </Style>
   </Style>
 
+  <!--  TopBar Search Submit Icon Button  -->
+  <Style Selector="Button.topbar-search-btn">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource TextOnBrandMutedBrush}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Width" Value="26" />
+    <Setter Property="Height" Value="26" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Style Selector="^ PathIcon">
+      <Setter Property="Foreground" Value="{DynamicResource TextOnBrandMutedBrush}" />
+    </Style>
+    <Style Selector="^:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="^:pointerover PathIcon">
+      <Setter Property="Foreground" Value="{DynamicResource TextOnBrandBrush}" />
+    </Style>
+    <Style Selector="^:pressed /template/ ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+  </Style>
+
   <!--  TopBar Borderless Account Trigger (muted white normally, bright white on hover)  -->
   <Style Selector="Button.topbar-account">
     <Setter Property="Background" Value="Transparent" />
@@ -501,17 +527,6 @@
     <Style Selector="^:pointerover">
       <Setter Property="Background" Value="{DynamicResource SurfaceRowHoverBrush}" />
     </Style>
-    <Style Selector="^ Border.cover-hover-overlay">
-      <Setter Property="Opacity" Value="0" />
-      <Setter Property="Transitions">
-        <Transitions>
-          <DoubleTransition Duration="0:0:0.12" Property="Opacity" />
-        </Transitions>
-      </Setter>
-    </Style>
-    <Style Selector="^:pointerover Border.cover-hover-overlay">
-      <Setter Property="Opacity" Value="1" />
-    </Style>
   </Style>
 
   <!--  Queue Drawer Cover Button (non-focusable so clicking partially-scrolled items never jumps ScrollViewer)  -->
@@ -563,131 +578,34 @@
     </Style>
   </Style>
 
-  <!--  Semantic Badges: unified to BrandPrimaryBrush with tinted (default) and pure-white (.white-bg) variants  -->
-  <Style Selector="Border.badge-vip">
+  <!--  Semantic Badges: visually balanced across borderless tinted (13px) and bordered .white-bg (12px) variants  -->
+  <Style Selector="Border.badge-vip, Border.badge-freevip, Border.badge-hq, Border.badge-mv, Border.badge-origin, Border.badge-highlight">
     <Setter Property="Background" Value="{DynamicResource BrandPrimaryLightBrush}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource BrandPrimaryBrush}" />
-    <Setter Property="BorderThickness" Value="0.75" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
     <Setter Property="CornerRadius" Value="2" />
-    <Setter Property="Height" Value="11.5" />
-    <Setter Property="Padding" Value="1.5,0" />
-    <Style Selector="^ TextBlock">
-      <Setter Property="FontSize" Value="8" />
-      <Setter Property="LineHeight" Value="9" />
-      <Setter Property="FontWeight" Value="Normal" />
-      <Setter Property="Foreground" Value="{DynamicResource BrandPrimaryBrush}" />
-      <Setter Property="VerticalAlignment" Value="Center" />
-      <Setter Property="HorizontalAlignment" Value="Center" />
-      <Setter Property="Margin" Value="0,-0.5,0,0" />
-    </Style>
-    <Style Selector="^.white-bg">
-      <Setter Property="Background" Value="#FFFFFF" />
-    </Style>
+    <Setter Property="Height" Value="13" />
+    <Setter Property="Padding" Value="1.75,0" />
   </Style>
-
-  <Style Selector="Border.badge-freevip">
-    <Setter Property="Background" Value="{DynamicResource BrandPrimaryLightBrush}" />
+  <Style Selector="Border.badge-vip.white-bg, Border.badge-freevip.white-bg, Border.badge-hq.white-bg, Border.badge-mv.white-bg, Border.badge-origin.white-bg, Border.badge-highlight.white-bg">
+    <Setter Property="Background" Value="#FFFFFF" />
     <Setter Property="BorderBrush" Value="{DynamicResource BrandPrimaryBrush}" />
     <Setter Property="BorderThickness" Value="0.75" />
-    <Setter Property="CornerRadius" Value="2" />
-    <Setter Property="Height" Value="12.5" />
-    <Setter Property="Padding" Value="2,0" />
-    <Style Selector="^ TextBlock">
-      <Setter Property="FontSize" Value="8.5" />
-      <Setter Property="LineHeight" Value="10" />
-      <Setter Property="FontWeight" Value="Normal" />
-      <Setter Property="Foreground" Value="{DynamicResource BrandPrimaryBrush}" />
-      <Setter Property="VerticalAlignment" Value="Center" />
-      <Setter Property="HorizontalAlignment" Value="Center" />
-      <Setter Property="Margin" Value="0,-1.5,0,0" />
-    </Style>
-    <Style Selector="^.white-bg">
-      <Setter Property="Background" Value="#FFFFFF" />
-    </Style>
+    <Setter Property="Height" Value="12" />
+    <Setter Property="Padding" Value="1,0" />
   </Style>
-
-  <Style Selector="Border.badge-hq">
-    <Setter Property="Background" Value="{DynamicResource BrandPrimaryLightBrush}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource BrandPrimaryBrush}" />
-    <Setter Property="BorderThickness" Value="0.75" />
-    <Setter Property="CornerRadius" Value="2" />
-    <Setter Property="Height" Value="11.5" />
-    <Setter Property="Padding" Value="1.5,0" />
-    <Style Selector="^ TextBlock">
-      <Setter Property="FontSize" Value="8" />
-      <Setter Property="LineHeight" Value="9" />
-      <Setter Property="FontWeight" Value="Medium" />
-      <Setter Property="Foreground" Value="{DynamicResource BrandPrimaryBrush}" />
-      <Setter Property="VerticalAlignment" Value="Center" />
-      <Setter Property="HorizontalAlignment" Value="Center" />
-      <Setter Property="Margin" Value="0,-0.5,0,0" />
-    </Style>
-    <Style Selector="^.white-bg">
-      <Setter Property="Background" Value="#FFFFFF" />
-    </Style>
+  <Style Selector="Border.badge-vip TextBlock, Border.badge-freevip TextBlock, Border.badge-hq TextBlock, Border.badge-mv TextBlock, Border.badge-origin TextBlock, Border.badge-highlight TextBlock">
+    <Setter Property="FontSize" Value="8.5" />
+    <Setter Property="LineHeight" Value="10" />
+    <Setter Property="FontWeight" Value="Normal" />
+    <Setter Property="Foreground" Value="{DynamicResource BrandPrimaryBrush}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="Margin" Value="0,-0.5,0,0" />
   </Style>
-
-  <Style Selector="Border.badge-mv">
-    <Setter Property="Background" Value="{DynamicResource BrandPrimaryLightBrush}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource BrandPrimaryBrush}" />
-    <Setter Property="BorderThickness" Value="0.75" />
-    <Setter Property="CornerRadius" Value="2" />
-    <Setter Property="Height" Value="11.5" />
-    <Setter Property="Padding" Value="1.5,0" />
-    <Style Selector="^ TextBlock">
-      <Setter Property="FontSize" Value="8" />
-      <Setter Property="LineHeight" Value="9" />
-      <Setter Property="FontWeight" Value="Normal" />
-      <Setter Property="Foreground" Value="{DynamicResource BrandPrimaryBrush}" />
-      <Setter Property="VerticalAlignment" Value="Center" />
-      <Setter Property="HorizontalAlignment" Value="Center" />
-      <Setter Property="Margin" Value="0,-0.5,0,0" />
-    </Style>
-    <Style Selector="^.white-bg">
-      <Setter Property="Background" Value="#FFFFFF" />
-    </Style>
-  </Style>
-
-  <Style Selector="Border.badge-origin">
-    <Setter Property="Background" Value="{DynamicResource BrandPrimaryLightBrush}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource BrandPrimaryBrush}" />
-    <Setter Property="BorderThickness" Value="0.75" />
-    <Setter Property="CornerRadius" Value="2" />
-    <Setter Property="Height" Value="12.5" />
-    <Setter Property="Padding" Value="2,0" />
-    <Style Selector="^ TextBlock">
-      <Setter Property="FontSize" Value="8.5" />
-      <Setter Property="LineHeight" Value="10" />
-      <Setter Property="FontWeight" Value="Normal" />
-      <Setter Property="Foreground" Value="{DynamicResource BrandPrimaryBrush}" />
-      <Setter Property="VerticalAlignment" Value="Center" />
-      <Setter Property="HorizontalAlignment" Value="Center" />
-      <Setter Property="Margin" Value="0,-1.5,0,0" />
-    </Style>
-    <Style Selector="^.white-bg">
-      <Setter Property="Background" Value="#FFFFFF" />
-    </Style>
-  </Style>
-
-  <Style Selector="Border.badge-highlight">
-    <Setter Property="Background" Value="{DynamicResource BrandPrimaryLightBrush}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource BrandPrimaryBrush}" />
-    <Setter Property="BorderThickness" Value="0.75" />
-    <Setter Property="CornerRadius" Value="2" />
-    <Setter Property="Height" Value="12.5" />
-    <Setter Property="Padding" Value="2,0" />
-    <Style Selector="^ TextBlock">
-      <Setter Property="FontSize" Value="8.5" />
-      <Setter Property="LineHeight" Value="10" />
-      <Setter Property="FontWeight" Value="Normal" />
-      <Setter Property="Foreground" Value="{DynamicResource BrandPrimaryBrush}" />
-      <Setter Property="VerticalAlignment" Value="Center" />
-      <Setter Property="HorizontalAlignment" Value="Center" />
-      <Setter Property="Margin" Value="0,-1.5,0,0" />
-    </Style>
-    <Style Selector="^.white-bg">
-      <Setter Property="Background" Value="#FFFFFF" />
-    </Style>
+  <Style Selector="Border.badge-freevip TextBlock, Border.badge-origin TextBlock, Border.badge-highlight TextBlock">
+    <Setter Property="Margin" Value="0" />
+    <Setter Property="RenderTransform" Value="translateY(-1.2px)" />
   </Style>
 
   <!--  Discover Section Title Link (keep original color on hover)  -->
@@ -766,12 +684,13 @@
     <Setter Property="Cursor" Value="Arrow" />
   </Style>
 
-  <!--  Playlist Card Button (transparent container, no grey hover box)  -->
+  <!--  Playlist Card Button (transparent container, no grey hover box; cover Border sets Hand cursor)  -->
   <Style Selector="Button.playlist-card">
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="BorderThickness" Value="0" />
     <Setter Property="Padding" Value="0" />
-    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Cursor" Value="Arrow" />
+    <Setter Property="VerticalAlignment" Value="Top" />
     <Setter Property="HorizontalContentAlignment" Value="Stretch" />
     <Setter Property="VerticalContentAlignment" Value="Top" />
     <Style Selector="^:pointerover /template/ ContentPresenter">
@@ -782,7 +701,7 @@
     </Style>
   </Style>
 
-  <!--  Discover New Song Card (transparent default, sky-tinted highlight on hover + cover play overlay)  -->
+  <!--  Discover / Search Song Card (transparent default, sky-tinted highlight on hover + cover play overlay)  -->
   <Style Selector="Border.new-song-card">
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="CornerRadius" Value="6" />
@@ -795,16 +714,111 @@
     <Style Selector="^:pointerover">
       <Setter Property="Background" Value="{DynamicResource SurfaceRowHoverBrush}" />
     </Style>
-    <Style Selector="^ Border.cover-hover-overlay">
+  </Style>
+
+  <!--  Shared Cover Hover Overlay (semi-transparent dark scrim + smooth fade, revealed when host card is hovered)  -->
+  <Style Selector="Border.cover-hover-overlay">
+    <Setter Property="Background" Value="#66000000" />
+    <Setter Property="Opacity" Value="0" />
+    <Setter Property="IsHitTestVisible" Value="False" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <DoubleTransition Duration="0:0:0.12" Property="Opacity" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Border.queue-row:pointerover Border.cover-hover-overlay, Border.new-song-card:pointerover Border.cover-hover-overlay, Border.spotlight-card:pointerover Border.cover-hover-overlay, Border.search-card-hover:pointerover Border.cover-hover-overlay">
+    <Setter Property="Opacity" Value="1" />
+  </Style>
+
+  <!--  Search Page Category Tabs (underline indicator)  -->
+  <Style Selector="Button.search-tab">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="0,8,0,0" />
+    <Setter Property="FontSize" Value="14.5" />
+    <Setter Property="FontWeight" Value="Normal" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Style Selector="^ TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    </Style>
+    <Style Selector="^ Border.search-tab-indicator">
       <Setter Property="Opacity" Value="0" />
       <Setter Property="Transitions">
         <Transitions>
-          <DoubleTransition Duration="0:0:0.12" Property="Opacity" />
+          <DoubleTransition Duration="0:0:0.15" Property="Opacity" />
         </Transitions>
       </Setter>
     </Style>
-    <Style Selector="^:pointerover Border.cover-hover-overlay">
+    <Style Selector="^:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="^:pointerover TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    </Style>
+    <Style Selector="^:pressed /template/ ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="^.active TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource BrandPrimaryBrush}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="^.active:pointerover TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource BrandPrimaryBrush}" />
+    </Style>
+    <Style Selector="^.active Border.search-tab-indicator">
       <Setter Property="Opacity" Value="1" />
+    </Style>
+  </Style>
+
+  <!--  Search Page Spotlight Card (Artist / Album 2-column highlight, flat white with subtle hover)  -->
+  <Style Selector="Border.spotlight-card">
+    <Setter Property="Background" Value="{DynamicResource SurfaceWindowBrush}" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="Padding" Value="12,12" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Duration="0:0:0.15" Property="Background" />
+      </Transitions>
+    </Setter>
+    <Style Selector="^:pointerover">
+      <Setter Property="Background" Value="{DynamicResource SurfaceRowHoverBrush}" />
+    </Style>
+  </Style>
+
+  <!--  Search Loading Ring Spinner  -->
+  <Style Selector="Path.loading-spinner">
+    <Setter Property="RenderTransformOrigin" Value="50%,50%" />
+    <Setter Property="RenderTransform" Value="rotate(0deg)" />
+  </Style>
+  <Style Selector="Path.loading-spinner.spinning">
+    <Style.Animations>
+      <Animation Duration="0:0:0.85" IterationCount="INFINITE">
+        <KeyFrame Cue="0%">
+          <Setter Property="RotateTransform.Angle" Value="0" />
+        </KeyFrame>
+        <KeyFrame Cue="100%">
+          <Setter Property="RotateTransform.Angle" Value="360" />
+        </KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+
+  <!--  Media Card Hover (shared by Playlist, Album, Artist, and MV cards)  -->
+  <Style Selector="Border.search-card-hover">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Padding" Value="4" />
+    <Setter Property="Margin" Value="-4" />
+    <Setter Property="VerticalAlignment" Value="Top" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Duration="0:0:0.15" Property="Background" />
+      </Transitions>
+    </Setter>
+    <Style Selector="^:pointerover">
+      <Setter Property="Background" Value="{DynamicResource SurfaceRowHoverBrush}" />
     </Style>
   </Style>
 
@@ -814,7 +828,9 @@
     <Setter Property="BorderThickness" Value="0" />
     <Setter Property="Padding" Value="0" />
     <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
     <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Stretch" />
     <Setter Property="Cursor" Value="Hand" />
     <Style Selector="^:pointerover /template/ ContentPresenter">
       <Setter Property="Background" Value="Transparent" />
@@ -995,6 +1011,8 @@
     <Style Selector="^ Border.badge-freevip">
       <Setter Property="Background" Value="Transparent" />
       <Setter Property="BorderBrush" Value="#99FFFFFF" />
+      <Setter Property="BorderThickness" Value="0.75" />
+      <Setter Property="Height" Value="12" />
     </Style>
     <Style Selector="^ Border.badge-freevip TextBlock">
       <Setter Property="Foreground" Value="#EEFFFFFF" />

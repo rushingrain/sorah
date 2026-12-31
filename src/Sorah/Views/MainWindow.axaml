@@ -36,6 +36,9 @@
       <Grid Grid.Column="1" Background="{DynamicResource SurfaceWindowBrush}" ClipToBounds="True">
         <pages:DiscoverPageView IsVisible="{Binding IsDiscoverPage}" />
         <pages:LibraryPageView IsVisible="{Binding IsLibraryPage}" />
+        <Panel IsVisible="{Binding IsSearchPage}">
+          <pages:SearchPageView DataContext="{Binding SearchPage}" />
+        </Panel>
         <pages:TrackListPageView IsVisible="{Binding IsTrackListPage}" />
       </Grid>
     </Grid>

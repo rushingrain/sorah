@@ -67,17 +67,32 @@ public partial class TopBarView : UserControl
 
     private void OnSearchBoxKeyDown(object? sender, KeyEventArgs e)
     {
-        if (e.Key == Key.Enter && DataContext is MainViewModel vm)
+        if (e.Key == Key.Enter)
         {
-            vm.SubmitSearchCommand.Execute(null);
-            SearchCloseRequested?.Invoke(this, EventArgs.Empty);
-            TopLevel.GetTopLevel(this)?.FocusManager?.Focus(null);
+            TrySubmitSearch();
         }
         else if (e.Key == Key.Escape)
         {
             SearchCloseRequested?.Invoke(this, EventArgs.Empty);
             TopLevel.GetTopLevel(this)?.FocusManager?.Focus(null);
         }
+    }
+
+    private void OnSearchIconClicked(object? sender, RoutedEventArgs e)
+    {
+        TrySubmitSearch();
+    }
+
+    private void TrySubmitSearch()
+    {
+        if (DataContext is not MainViewModel vm || string.IsNullOrWhiteSpace(vm.SearchText))
+        {
+            return;
+        }
+
+        vm.SubmitSearchCommand.Execute(null);
+        SearchCloseRequested?.Invoke(this, EventArgs.Empty);
+        TopLevel.GetTopLevel(this)?.FocusManager?.Focus(null);
     }
 
     private void OnAccountTriggerClicked(object? sender, RoutedEventArgs e)

@@ -1,0 +1,101 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:asyncImageLoader="clr-namespace:AsyncImageLoader;assembly=AsyncImageLoader.Avalonia"
+             xmlns:models="using:Sorah.Models"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Sorah.Views.Controls.SongCardView"
+             x:DataType="models:TrackItem"
+             x:Name="Root">
+  <Border Classes="new-song-card">
+    <Grid ColumnDefinitions="Auto,*">
+      <!--  Album Cover Button (only clicking cover toggles play/pause when enabled)  -->
+      <Button Classes="queue-cover-btn"
+              Grid.Column="0"
+              Margin="0,0,12,0"
+              VerticalAlignment="Center"
+              Command="{Binding #Root.PlayCommand}"
+              CommandParameter="{Binding}">
+        <Border Width="52"
+                Height="52"
+                Background="{Binding CoverHex}"
+                CornerRadius="4"
+                ClipToBounds="True">
+          <Grid>
+            <PathIcon Width="18"
+                      Height="18"
+                      Foreground="#DDFFFFFF"
+                      Data="{StaticResource IconMusicNote}" />
+
+            <Image IsVisible="{Binding CoverUrl, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" asyncImageLoader:ImageLoader.Source="{Binding CoverUrl}" Stretch="UniformToFill" />
+
+            <!--  Active Playing Overlay (only shown when play interaction is enabled)  -->
+            <Panel IsVisible="{Binding #Root.EnablePlayInteraction}">
+              <Border Background="#66000000" CornerRadius="4" IsVisible="{Binding IsPlaying}">
+                <Grid>
+                  <PathIcon Width="18"
+                            Height="18"
+                            Foreground="#FFFFFF"
+                            IsVisible="{Binding #Root.IsPlayerPlaying}"
+                            Data="{StaticResource IconPause}" />
+                  <PathIcon Width="18"
+                            Height="18"
+                            Margin="2,0,0,0"
+                            Foreground="#FFFFFF"
+                            IsVisible="{Binding !#Root.IsPlayerPlaying}"
+                            Data="{StaticResource IconPlay}" />
+                </Grid>
+              </Border>
+            </Panel>
+
+            <!--  Hover Play Overlay (shown on card hover when not actively playing)  -->
+            <Border Classes="cover-hover-overlay" IsVisible="{Binding !IsPlaying}">
+              <PathIcon Width="18"
+                        Height="18"
+                        Margin="2,0,0,0"
+                        Foreground="#FFFFFF"
+                        Data="{StaticResource IconPlay}" />
+            </Border>
+          </Grid>
+        </Border>
+      </Button>
+
+      <!--  Top: Song Title | Bottom: Tags + Artist  -->
+      <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="5">
+        <TextBlock Classes="queue-title"
+                   Classes.playing="{Binding IsPlaying}"
+                   FontSize="14"
+                   FontWeight="Medium"
+                   Text="{Binding Title}"
+                   TextTrimming="CharacterEllipsis" />
+
+        <StackPanel VerticalAlignment="Center" Orientation="Horizontal" Spacing="4">
+          <Border Classes="badge-vip white-bg" VerticalAlignment="Center" IsVisible="{Binding IsVip}">
+            <TextBlock Text="VIP" />
+          </Border>
+          <Border Classes="badge-origin white-bg" VerticalAlignment="Center" IsVisible="{Binding HasWhiteTag}">
+            <TextBlock Text="{Binding WhiteTag}" />
+          </Border>
+          <Border Classes="badge-mv white-bg" VerticalAlignment="Center" IsVisible="{Binding HasMv}">
+            <TextBlock Text="MV" />
+          </Border>
+          <Border Classes="badge-highlight" VerticalAlignment="Center" IsVisible="{Binding HasHighlightTag}">
+            <TextBlock Text="{Binding HighlightTag}" />
+          </Border>
+          <Border Classes="badge-freevip" VerticalAlignment="Center" IsVisible="{Binding IsFreeVipQuality}">
+            <TextBlock Text="免VIP" />
+          </Border>
+          <Border Classes="badge-hq" VerticalAlignment="Center">
+            <TextBlock Text="{Binding QualityBadge}" />
+          </Border>
+
+          <TextBlock Classes="queue-artist"
+                     Margin="2,0,0,0"
+                     VerticalAlignment="Center"
+                     Classes.playing="{Binding IsPlaying}"
+                     FontSize="12"
+                     Text="{Binding Artist}"
+                     TextTrimming="CharacterEllipsis" />
+        </StackPanel>
+      </StackPanel>
+    </Grid>
+  </Border>
+</UserControl>

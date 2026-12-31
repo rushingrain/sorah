@@ -14,6 +14,7 @@ public sealed class HttpsUpgradeImageHandler : DelegatingHandler
     private static readonly HashSet<string> AllowedHosts = new(StringComparer.OrdinalIgnoreCase)
     {
         "imge.kugou.com",
+        "singerimg.kugou.com",
         "p3fx.kgimg.com",
         "c1.kgimg.com",
     };

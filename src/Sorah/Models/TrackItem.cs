@@ -15,6 +15,8 @@ public partial class TrackItem : ObservableObject
     public required string DurationText { get; init; }
     public required string CoverHex { get; init; }
     public string? CoverUrl { get; init; }
+    public string? FileHash { get; init; }
+    public long MixSongId { get; init; }
     public bool IsVip { get; init; }
     public bool IsFreeVipQuality { get; init; }
     public string QualityBadge { get; init; } = "HQ";

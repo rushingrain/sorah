@@ -1,0 +1,78 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:asyncImageLoader="clr-namespace:AsyncImageLoader;assembly=AsyncImageLoader.Avalonia"
+             xmlns:models="using:Sorah.Models"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Sorah.Views.Controls.PlaylistCardView"
+             x:DataType="models:PlaylistSummary"
+             x:Name="Root"
+             VerticalAlignment="Top">
+  <Border Classes="search-card-hover">
+    <Button Classes="playlist-card"
+            Width="{Binding #Root.CoverSize}"
+            Command="{Binding #Root.ClickCommand}"
+            CommandParameter="{Binding}"
+            Focusable="{Binding #Root.EnableClick}">
+      <StackPanel Spacing="7">
+        <Border Width="{Binding #Root.CoverSize}"
+                Height="{Binding #Root.CoverSize}"
+                Background="{Binding AccentHex}"
+                CornerRadius="4,4,0,0"
+                ClipToBounds="True"
+                Cursor="Hand">
+          <Grid>
+            <PathIcon Width="30"
+                      Height="30"
+                      Foreground="#BBFFFFFF"
+                      Data="{StaticResource IconMusicNote}" />
+
+            <Image IsVisible="{Binding CoverUrl, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" asyncImageLoader:ImageLoader.Source="{Binding CoverUrl}" Stretch="UniformToFill" />
+
+            <!--  Subtle top scrim so white play-count badge stays readable over bright covers  -->
+            <Border Height="34" VerticalAlignment="Top" IsVisible="{Binding CoverUrl, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+              <Border.Background>
+                <LinearGradientBrush EndPoint="50%,100%" StartPoint="50%,0%">
+                  <GradientStop Color="#59000000" Offset="0" />
+                  <GradientStop Color="#00000000" Offset="1" />
+                </LinearGradientBrush>
+              </Border.Background>
+            </Border>
+
+            <Border Classes="cover-hover-overlay">
+              <PathIcon Width="24"
+                        Height="24"
+                        Margin="3,0,0,0"
+                        Foreground="#FFFFFF"
+                        Data="{StaticResource IconPlay}" />
+            </Border>
+
+            <StackPanel Margin="8,6,0,0"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Top"
+                        Orientation="Horizontal"
+                        Spacing="3">
+              <PathIcon Width="11"
+                        Height="11"
+                        VerticalAlignment="Center"
+                        Foreground="#FFFFFF"
+                        Data="{StaticResource IconHeadphones}" />
+              <TextBlock Classes="tnum"
+                         VerticalAlignment="Center"
+                         Foreground="#FFFFFF"
+                         FontSize="11"
+                         FontWeight="Medium"
+                         Text="{Binding FormattedPlayCount}" />
+            </StackPanel>
+          </Grid>
+        </Border>
+        <TextBlock Foreground="#1A1F27"
+                   FontSize="14"
+                   FontWeight="Medium"
+                   LineHeight="19"
+                   MaxLines="2"
+                   Text="{Binding Name}"
+                   TextTrimming="CharacterEllipsis"
+                   TextWrapping="Wrap" />
+      </StackPanel>
+    </Button>
+  </Border>
+</UserControl>

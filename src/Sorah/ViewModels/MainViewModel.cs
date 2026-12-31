@@ -38,6 +38,7 @@ public partial class MainViewModel : ViewModelBase
     private readonly List<NavDestination> _forwardStack = [];
 
     public LoginDialogViewModel? LoginDialog { get; }
+    public SearchPageViewModel SearchPage { get; }
 
     public bool IsMacOS { get; } = OperatingSystem.IsMacOS();
     public bool IsWindows { get; } = OperatingSystem.IsWindows();
@@ -46,6 +47,7 @@ public partial class MainViewModel : ViewModelBase
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsDiscoverPage))]
     [NotifyPropertyChangedFor(nameof(IsLibraryPage))]
+    [NotifyPropertyChangedFor(nameof(IsSearchPage))]
     [NotifyPropertyChangedFor(nameof(IsTrackListPage))]
     [NotifyPropertyChangedFor(nameof(IsDiscoverNav))]
     [NotifyPropertyChangedFor(nameof(IsLibraryNav))]
@@ -74,7 +76,8 @@ public partial class MainViewModel : ViewModelBase
 
     public bool IsDiscoverPage => SelectedNav == NavDestination.Discover;
     public bool IsLibraryPage => SelectedNav == NavDestination.Library;
-    public bool IsTrackListPage => !IsDiscoverPage && !IsLibraryPage;
+    public bool IsSearchPage => SelectedNav == NavDestination.SearchResults;
+    public bool IsTrackListPage => !IsDiscoverPage && !IsLibraryPage && !IsSearchPage;
 
     public bool IsDiscoverNav => SelectedNav == NavDestination.Discover;
     public bool IsLibraryNav => SelectedNav == NavDestination.Library;
@@ -386,7 +389,14 @@ public partial class MainViewModel : ViewModelBase
     ];
 
     public MainViewModel()
+        : this(new SearchPageViewModel())
     {
+    }
+
+    private MainViewModel(SearchPageViewModel searchPage)
+    {
+        SearchPage = searchPage;
+
         var tracks = CreateSampleTracks();
         foreach (var track in tracks)
         {
@@ -405,8 +415,11 @@ public partial class MainViewModel : ViewModelBase
         RefreshVisibleRecommendedPlaylists();
     }
 
-    public MainViewModel(IAccountService accountService, LoginDialogViewModel loginDialog)
-        : this()
+    public MainViewModel(
+        IAccountService accountService,
+        LoginDialogViewModel loginDialog,
+        SearchPageViewModel searchPage)
+        : this(searchPage)
     {
         _accountService = accountService;
         LoginDialog = loginDialog;
@@ -534,13 +547,19 @@ public partial class MainViewModel : ViewModelBase
         }
 
         const double gap = 14.0;
-        const double targetCover = 116.0;
+        const double targetCover = 112.0;
         const double minCover = 104.0;
-        const double maxCover = 126.0;
+        const double maxCover = 152.0;
         const int minPageSize = 5;
         const int maxPageSize = 12;
 
-        var pageSize = Math.Clamp((int)Math.Round((availableWidth + gap) / (targetCover + gap)), minPageSize, maxPageSize);
+        var growthRatio = Math.Clamp((availableWidth - 750.0) / 850.0, 0.0, 1.0);
+        var adaptiveTarget = targetCover + ((maxCover - targetCover) * 0.85 * growthRatio);
+
+        var pageSize = Math.Clamp(
+            (int)Math.Floor((availableWidth + gap) / (adaptiveTarget + gap)),
+            minPageSize,
+            maxPageSize);
 
         while (pageSize < maxPageSize && (availableWidth - gap * (pageSize - 1)) / pageSize > maxCover)
         {
@@ -769,15 +788,34 @@ public partial class MainViewModel : ViewModelBase
     {
         if (string.IsNullOrWhiteSpace(SearchText))
         {
-            SearchText = "晴天";
+            return;
         }
 
-        if (!SearchHistory.Contains(SearchText))
+        string keyword = SearchText.Trim();
+        SearchText = keyword;
+
+        int existingIndex = SearchHistory.IndexOf(keyword);
+        if (existingIndex >= 0)
         {
-            SearchHistory.Insert(0, SearchText);
+            SearchHistory.RemoveAt(existingIndex);
         }
 
-        Navigate(NavDestination.SearchResults);
+        SearchHistory.Insert(0, keyword);
+        while (SearchHistory.Count > 12)
+        {
+            SearchHistory.RemoveAt(SearchHistory.Count - 1);
+        }
+
+        if (SelectedNav != NavDestination.SearchResults)
+        {
+            Navigate(NavDestination.SearchResults);
+        }
+        else
+        {
+            CurrentPageTitle = $"搜索：{keyword}";
+        }
+
+        _ = SearchPage.SearchAsync(keyword);
     }
 
     [RelayCommand]
