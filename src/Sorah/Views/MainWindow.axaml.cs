@@ -12,20 +12,49 @@ namespace Sorah.Views;
 
 public partial class MainWindow : Window
 {
+    private bool _suppressSearchRefocusOnActivate;
+
     public MainWindow()
     {
         InitializeComponent();
         AddHandler(PointerPressedEvent, OnWindowPointerPressed, RoutingStrategies.Tunnel);
+        Activated += OnWindowActivated;
         Deactivated += OnWindowDeactivated;
         SizeChanged += OnWindowSizeChanged;
 
         TopBar.SearchOpenRequested += (_, _) => OpenSearchOverlay();
-        TopBar.SearchCloseRequested += (_, _) => CloseSearchOverlay();
+        TopBar.SearchCloseRequested += (_, _) =>
+        {
+            CloseSearchOverlay();
+            ClearInputFocus();
+        };
         TopBar.AccountToggleRequested += (_, _) => ToggleAccountOverlay();
+    }
+
+    private void OnWindowActivated(object? sender, EventArgs e)
+    {
+        if (!_suppressSearchRefocusOnActivate)
+        {
+            return;
+        }
+
+        _suppressSearchRefocusOnActivate = false;
+        if (TopBar.IsSearchBoxFocused)
+        {
+            CloseSearchOverlay();
+            ClearInputFocus();
+        }
     }
 
     private void OnWindowDeactivated(object? sender, EventArgs e)
     {
+        if (TopBar.IsSearchBoxFocused || SearchPopupBorder.Classes.Contains("open"))
+        {
+            _suppressSearchRefocusOnActivate = true;
+            CloseSearchOverlay();
+            ClearInputFocus();
+        }
+
         Dispatcher.UIThread.Post(() =>
         {
             if (!IsActive)
@@ -33,6 +62,14 @@ public partial class MainWindow : Window
                 BottomPlayerBar.CloseVolumePopupImmediately();
             }
         }, DispatcherPriority.Background);
+    }
+
+    private void ClearInputFocus()
+    {
+        if (FocusManager?.GetFocusedElement() is not null && !ReferenceEquals(FocusManager.GetFocusedElement(), RootLayout))
+        {
+            RootLayout.Focus(NavigationMethod.Unspecified);
+        }
     }
 
     private void OnWindowSizeChanged(object? sender, SizeChangedEventArgs e)
@@ -110,7 +147,7 @@ public partial class MainWindow : Window
     private void OnSearchSuggestionClicked(object? sender, RoutedEventArgs e)
     {
         CloseSearchOverlay();
-        FocusManager?.Focus(null);
+        ClearInputFocus();
     }
 
     private void OnAccountMenuItemClicked(object? sender, RoutedEventArgs e)
@@ -128,7 +165,7 @@ public partial class MainWindow : Window
             if (!insideDrawer)
             {
                 vm.IsQueueDrawerOpen = false;
-                FocusManager?.Focus(null);
+                ClearInputFocus();
                 e.Handled = true;
                 return;
             }
@@ -157,7 +194,7 @@ public partial class MainWindow : Window
             return;
         }
 
-        FocusManager?.Focus(null);
+        ClearInputFocus();
     }
 
     private static bool IsInsideNamedBorder(Control? control, string borderName)

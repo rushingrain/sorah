@@ -16,6 +16,7 @@ public partial class TopBarView : UserControl
 
     public Control SearchAnchor => SearchBox;
     public Control AccountAnchor => AccountTriggerButton;
+    public bool IsSearchBoxFocused => SearchBox.IsFocused;
 
     public event EventHandler? SearchOpenRequested;
     public event EventHandler? SearchCloseRequested;
@@ -57,7 +58,10 @@ public partial class TopBarView : UserControl
 
     private void OnSearchBoxGotFocus(object? sender, FocusChangedEventArgs e)
     {
-        SearchOpenRequested?.Invoke(this, EventArgs.Empty);
+        if (e.NavigationMethod is NavigationMethod.Pointer or NavigationMethod.Tab or NavigationMethod.Directional)
+        {
+            SearchOpenRequested?.Invoke(this, EventArgs.Empty);
+        }
     }
 
     private void OnSearchBoxPointerPressed(object? sender, PointerPressedEventArgs e)
@@ -74,7 +78,6 @@ public partial class TopBarView : UserControl
         else if (e.Key == Key.Escape)
         {
             SearchCloseRequested?.Invoke(this, EventArgs.Empty);
-            TopLevel.GetTopLevel(this)?.FocusManager?.Focus(null);
         }
     }
 
@@ -92,7 +95,6 @@ public partial class TopBarView : UserControl
 
         vm.SubmitSearchCommand.Execute(null);
         SearchCloseRequested?.Invoke(this, EventArgs.Empty);
-        TopLevel.GetTopLevel(this)?.FocusManager?.Focus(null);
     }
 
     private void OnAccountTriggerClicked(object? sender, RoutedEventArgs e)

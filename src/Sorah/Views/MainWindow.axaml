@@ -25,7 +25,11 @@
     <vm:MainViewModel />
   </Design.DataContext>
 
-  <Grid RowDefinitions="Auto,*,Auto">
+  <Grid x:Name="RootLayout"
+        FocusAdorner="{x:Null}"
+        Focusable="True"
+        IsTabStop="False"
+        RowDefinitions="Auto,*,Auto">
     <!--  Row 0: Full-Width Sky-Blue Top Bar (82px)  -->
     <controls:TopBarView x:Name="TopBar" Grid.Row="0" />
 
