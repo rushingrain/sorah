@@ -15,6 +15,9 @@ public partial class SongCardView : UserControl
     public static readonly StyledProperty<bool> IsPlayerPlayingProperty =
         AvaloniaProperty.Register<SongCardView, bool>(nameof(IsPlayerPlaying));
 
+    public static readonly StyledProperty<bool> IsEmbeddedProperty =
+        AvaloniaProperty.Register<SongCardView, bool>(nameof(IsEmbedded));
+
     public SongCardView()
     {
         InitializeComponent();
@@ -36,5 +39,11 @@ public partial class SongCardView : UserControl
     {
         get => GetValue(IsPlayerPlayingProperty);
         set => SetValue(IsPlayerPlayingProperty, value);
+    }
+
+    public bool IsEmbedded
+    {
+        get => GetValue(IsEmbeddedProperty);
+        set => SetValue(IsEmbeddedProperty, value);
     }
 }

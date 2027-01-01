@@ -714,9 +714,57 @@
     <Style Selector="^:pointerover">
       <Setter Property="Background" Value="{DynamicResource SurfaceRowHoverBrush}" />
     </Style>
+    <Style Selector="^.embedded">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Padding" Value="0" />
+    </Style>
+    <Style Selector="^.embedded:pointerover">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
   </Style>
 
-  <!--  Shared Cover Hover Overlay (semi-transparent dark scrim + smooth fade, revealed when host card is hovered)  -->
+  <!--  Search Category Table Row (transparent default, sky-tinted highlight on hover)  -->
+  <Style Selector="Border.search-table-row">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Padding" Value="8,8,28,8" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Duration="0:0:0.15" Property="Background" />
+      </Transitions>
+    </Setter>
+    <Style Selector="^:pointerover">
+      <Setter Property="Background" Value="{DynamicResource SurfaceRowHoverBrush}" />
+    </Style>
+  </Style>
+
+  <!--  Lyric Search Snippet Expand / Collapse Text Link  -->
+  <Style Selector="Button.lyric-expand-link">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="0,2" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Style Selector="^ TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    </Style>
+    <Style Selector="^ PathIcon">
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    </Style>
+    <Style Selector="^:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="^:pointerover TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource BrandPrimaryBrush}" />
+    </Style>
+    <Style Selector="^:pointerover PathIcon">
+      <Setter Property="Foreground" Value="{DynamicResource BrandPrimaryBrush}" />
+    </Style>
+    <Style Selector="^:pressed /template/ ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+  </Style>
+
+  <!--  Shared Cover Hover Overlay (semi-transparent dark scrim + smooth fade, revealed when host card or row is hovered)  -->
   <Style Selector="Border.cover-hover-overlay">
     <Setter Property="Background" Value="#66000000" />
     <Setter Property="Opacity" Value="0" />
@@ -727,7 +775,7 @@
       </Transitions>
     </Setter>
   </Style>
-  <Style Selector="Border.queue-row:pointerover Border.cover-hover-overlay, Border.new-song-card:pointerover Border.cover-hover-overlay, Border.spotlight-card:pointerover Border.cover-hover-overlay, Border.search-card-hover:pointerover Border.cover-hover-overlay">
+  <Style Selector="Border.queue-row:pointerover Border.cover-hover-overlay, Border.new-song-card:pointerover Border.cover-hover-overlay, Border.spotlight-card:pointerover Border.cover-hover-overlay, Border.search-card-hover:pointerover Border.cover-hover-overlay, Border.search-table-row:pointerover Border.cover-hover-overlay">
     <Setter Property="Opacity" Value="1" />
   </Style>
 

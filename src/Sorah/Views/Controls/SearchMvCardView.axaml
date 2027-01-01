@@ -1,0 +1,91 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:asyncImageLoader="clr-namespace:AsyncImageLoader;assembly=AsyncImageLoader.Avalonia"
+             xmlns:models="using:Sorah.Models"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Sorah.Views.Controls.SearchMvCardView"
+             x:DataType="models:SearchMvItem"
+             x:Name="Root"
+             VerticalAlignment="Top">
+  <Border Classes="search-card-hover">
+    <StackPanel Width="{Binding #Root.CardWidth}" Spacing="6">
+      <Border Width="{Binding #Root.CardWidth}"
+              Height="{Binding #Root.CardHeight}"
+              Background="{Binding AccentHex}"
+              CornerRadius="6"
+              ClipToBounds="True"
+              Cursor="Hand">
+        <Grid>
+          <PathIcon Width="24"
+                    Height="24"
+                    Foreground="#BBFFFFFF"
+                    Data="{StaticResource IconPlay}" />
+          <Image IsVisible="{Binding CoverUrl, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" asyncImageLoader:ImageLoader.Source="{Binding CoverUrl}" Stretch="UniformToFill" />
+
+          <!--  Subtle top scrim so white play-count badge stays readable over bright covers  -->
+          <Border Height="34" VerticalAlignment="Top" IsVisible="{Binding HasPlayCount}">
+            <Border.Background>
+              <LinearGradientBrush EndPoint="50%,100%" StartPoint="50%,0%">
+                <GradientStop Color="#59000000" Offset="0" />
+                <GradientStop Color="#00000000" Offset="1" />
+              </LinearGradientBrush>
+            </Border.Background>
+          </Border>
+
+          <Border Classes="cover-hover-overlay">
+            <PathIcon Width="24"
+                      Height="24"
+                      Margin="3,0,0,0"
+                      Foreground="#FFFFFF"
+                      Data="{StaticResource IconPlay}" />
+          </Border>
+
+          <!--  Top-Right Play Count Badge  -->
+          <StackPanel Margin="0,6,8,0"
+                      HorizontalAlignment="Right"
+                      VerticalAlignment="Top"
+                      IsVisible="{Binding HasPlayCount}"
+                      Orientation="Horizontal"
+                      Spacing="3">
+            <PathIcon Width="11"
+                      Height="11"
+                      VerticalAlignment="Center"
+                      Foreground="#FFFFFF"
+                      Data="{StaticResource IconHeadphones}" />
+            <TextBlock Classes="tnum"
+                       VerticalAlignment="Center"
+                       Foreground="#FFFFFF"
+                       FontSize="11"
+                       FontWeight="Medium"
+                       Text="{Binding FormattedPlayCount}" />
+          </StackPanel>
+
+          <!--  Bottom-Right Duration Badge  -->
+          <Border Margin="0,0,6,6"
+                  Padding="5,1.5"
+                  HorizontalAlignment="Right"
+                  VerticalAlignment="Bottom"
+                  Background="#8C000000"
+                  CornerRadius="3"
+                  IsVisible="{Binding HasDuration}">
+            <TextBlock Classes="tnum"
+                       Foreground="#FFFFFF"
+                       FontSize="10.5"
+                       Text="{Binding DurationText}" />
+          </Border>
+        </Grid>
+      </Border>
+      <StackPanel Spacing="2">
+        <TextBlock FontSize="13.5"
+                   FontWeight="Medium"
+                   MaxLines="1"
+                   Text="{Binding Title}"
+                   TextTrimming="CharacterEllipsis" />
+        <TextBlock Foreground="{DynamicResource TextSecondaryBrush}"
+                   FontSize="12"
+                   MaxLines="1"
+                   Text="{Binding SingerName}"
+                   TextTrimming="CharacterEllipsis" />
+      </StackPanel>
+    </StackPanel>
+  </Border>
+</UserControl>

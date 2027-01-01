@@ -5,7 +5,7 @@
              x:Class="Sorah.Views.Controls.SongCardView"
              x:DataType="models:TrackItem"
              x:Name="Root">
-  <Border Classes="new-song-card">
+  <Border Classes="new-song-card" Classes.embedded="{Binding #Root.IsEmbedded}">
     <Grid ColumnDefinitions="Auto,*">
       <!--  Album Cover Button (only clicking cover toggles play/pause when enabled)  -->
       <Button Classes="queue-cover-btn"

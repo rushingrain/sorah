@@ -1,3 +1,5 @@
+using System;
+using Avalonia;
 using Avalonia.Controls;
 using Sorah.ViewModels;
 
@@ -5,6 +7,10 @@ namespace Sorah.Views.Pages;
 
 public partial class SearchPageView : UserControl
 {
+    private const double InfiniteScrollThreshold = 240.0;
+
+    private SearchPageViewModel? _subscribedViewModel;
+
     public SearchPageView()
     {
         InitializeComponent();
@@ -13,14 +19,56 @@ public partial class SearchPageView : UserControl
         AlbumsRowHost.SizeChanged += (_, _) => UpdateAlbumsLayout();
         ArtistsRowHost.SizeChanged += (_, _) => UpdateArtistsLayout();
         MvsRowHost.SizeChanged += (_, _) => UpdateMvsLayout();
-        DataContextChanged += (_, _) =>
+        ContentScrollViewer.SizeChanged += (_, _) => UpdateCategoryGridLayout();
+        ContentScrollViewer.ScrollChanged += OnContentScrollChanged;
+        DataContextChanged += OnDataContextChanged;
+    }
+
+    private void OnDataContextChanged(object? sender, EventArgs e)
+    {
+        if (_subscribedViewModel is not null)
         {
-            UpdateSongsLayout();
-            UpdatePlaylistsLayout();
-            UpdateAlbumsLayout();
-            UpdateArtistsLayout();
-            UpdateMvsLayout();
-        };
+            _subscribedViewModel.ResetScrollRequested -= OnResetScrollRequested;
+            _subscribedViewModel = null;
+        }
+
+        if (DataContext is SearchPageViewModel vm)
+        {
+            vm.ResetScrollRequested += OnResetScrollRequested;
+            _subscribedViewModel = vm;
+        }
+
+        UpdateSongsLayout();
+        UpdatePlaylistsLayout();
+        UpdateAlbumsLayout();
+        UpdateArtistsLayout();
+        UpdateMvsLayout();
+        UpdateCategoryGridLayout();
+    }
+
+    private void OnResetScrollRequested(object? sender, EventArgs e)
+    {
+        ContentScrollViewer.Offset = new Vector(0, 0);
+    }
+
+    private void OnContentScrollChanged(object? sender, ScrollChangedEventArgs e)
+    {
+        if (DataContext is not SearchPageViewModel vm || !vm.CanLoadMoreActiveTab)
+        {
+            return;
+        }
+
+        double extentHeight = ContentScrollViewer.Extent.Height;
+        double viewportHeight = ContentScrollViewer.Viewport.Height;
+        double offsetY = ContentScrollViewer.Offset.Y;
+
+        if (extentHeight > 0
+            && viewportHeight > 0
+            && extentHeight - (offsetY + viewportHeight) <= InfiniteScrollThreshold
+            && vm.LoadMoreActiveTabCommand.CanExecute(null))
+        {
+            vm.LoadMoreActiveTabCommand.Execute(null);
+        }
     }
 
     private void UpdateSongsLayout()
@@ -60,6 +108,14 @@ public partial class SearchPageView : UserControl
         if (DataContext is SearchPageViewModel vm && MvsRowHost.Bounds.Width > 0)
         {
             vm.MvsSection.UpdateLayout(MvsRowHost.Bounds.Width);
+        }
+    }
+
+    private void UpdateCategoryGridLayout()
+    {
+        if (DataContext is SearchPageViewModel vm && ContentScrollViewer.Bounds.Width > 100)
+        {
+            vm.UpdateCategoryGridLayout(ContentScrollViewer.Bounds.Width - 76.0);
         }
     }
 }

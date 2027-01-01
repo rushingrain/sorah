@@ -1,0 +1,40 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:asyncImageLoader="clr-namespace:AsyncImageLoader;assembly=AsyncImageLoader.Avalonia"
+             xmlns:models="using:Sorah.Models"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Sorah.Views.Controls.SearchArtistCardView"
+             x:DataType="models:SearchArtistItem"
+             x:Name="Root"
+             VerticalAlignment="Top">
+  <Border Classes="search-card-hover">
+    <StackPanel Width="{Binding #Root.CardWidth}" Spacing="8">
+      <Border Width="{Binding #Root.CardWidth}"
+              Height="{Binding #Root.CardWidth}"
+              Background="{Binding AccentHex}"
+              CornerRadius="999"
+              ClipToBounds="True"
+              Cursor="Hand">
+        <Grid>
+          <PathIcon Width="30"
+                    Height="30"
+                    Foreground="#BBFFFFFF"
+                    Data="{StaticResource IconArtist}" />
+          <Image IsVisible="{Binding AvatarUrl, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" asyncImageLoader:ImageLoader.Source="{Binding AvatarUrl}" Stretch="UniformToFill" />
+        </Grid>
+      </Border>
+      <StackPanel Spacing="2">
+        <TextBlock HorizontalAlignment="Center"
+                   FontSize="13.5"
+                   FontWeight="Medium"
+                   Text="{Binding Name}"
+                   TextTrimming="CharacterEllipsis" />
+        <TextBlock Classes="tnum"
+                   HorizontalAlignment="Center"
+                   Foreground="{DynamicResource TextSecondaryBrush}"
+                   FontSize="11.5"
+                   Text="{Binding SongCountText}"
+                   TextTrimming="CharacterEllipsis" />
+      </StackPanel>
+    </StackPanel>
+  </Border>
+</UserControl>
