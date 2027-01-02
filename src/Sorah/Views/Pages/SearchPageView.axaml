@@ -328,7 +328,7 @@
               </Border>
 
               <Border x:Name="SongsRowHost" Grid.Column="1" Background="Transparent">
-                <ItemsControl Margin="0,0,-14,-14" ItemsSource="{Binding SongsSection.VisibleItems}">
+                <ItemsControl Margin="0,0,-14,-14" ItemsSource="{Binding ActiveComplexSongs}">
                   <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
                       <UniformGrid Columns="{Binding SongsSection.Columns}" />
@@ -393,7 +393,7 @@
               </Border>
 
               <Border x:Name="PlaylistsRowHost" Grid.Column="1" Background="Transparent">
-                <ItemsControl HorizontalAlignment="Left" ItemsSource="{Binding PlaylistsSection.VisibleItems}">
+                <ItemsControl HorizontalAlignment="Left" ItemsSource="{Binding ActiveComplexPlaylists}">
                   <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
                       <StackPanel Orientation="Horizontal" Spacing="14" />
@@ -459,7 +459,7 @@
               </Border>
 
               <Border x:Name="AlbumsRowHost" Grid.Column="1" Background="Transparent">
-                <ItemsControl HorizontalAlignment="Left" ItemsSource="{Binding AlbumsSection.VisibleItems}">
+                <ItemsControl HorizontalAlignment="Left" ItemsSource="{Binding ActiveComplexAlbums}">
                   <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
                       <StackPanel Orientation="Horizontal" Spacing="14" />
@@ -562,7 +562,7 @@
               </Border>
 
               <Border x:Name="ArtistsRowHost" Grid.Column="1" Background="Transparent">
-                <ItemsControl HorizontalAlignment="Left" ItemsSource="{Binding ArtistsSection.VisibleItems}">
+                <ItemsControl HorizontalAlignment="Left" ItemsSource="{Binding ActiveComplexArtists}">
                   <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
                       <StackPanel Orientation="Horizontal" Spacing="14" />
@@ -628,7 +628,7 @@
               </Border>
 
               <Border x:Name="MvsRowHost" Grid.Column="1" Background="Transparent">
-                <ItemsControl HorizontalAlignment="Left" ItemsSource="{Binding MvsSection.VisibleItems}">
+                <ItemsControl HorizontalAlignment="Left" ItemsSource="{Binding ActiveComplexMvs}">
                   <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
                       <StackPanel Orientation="Horizontal" Spacing="14" />
@@ -661,9 +661,7 @@
 
         <!--  2. 单曲搜索 (Table: # | 标题 | 专辑 | 喜欢 | 时长)  -->
         <Panel IsVisible="{Binding IsSongTab}">
-          <ItemsControl Margin="38,0,38,0"
-                        IsVisible="{Binding SongTab.ShowContent}"
-                        ItemsSource="{Binding SongTab.Items}">
+          <ItemsControl Margin="38,0,38,0" IsVisible="{Binding SongTab.ShowContent}" ItemsSource="{Binding ActiveSongItems}">
             <ItemsControl.ItemTemplate>
               <DataTemplate x:DataType="models:TrackItem">
                 <Border Classes="search-table-row">
@@ -720,9 +718,7 @@
 
         <!--  3. 歌单搜索 (Table: # | 标题 | 歌曲数 | 创建者 | 播放量)  -->
         <Panel IsVisible="{Binding IsPlaylistTab}">
-          <ItemsControl Margin="38,0,38,0"
-                        IsVisible="{Binding PlaylistTab.ShowContent}"
-                        ItemsSource="{Binding PlaylistTab.Items}">
+          <ItemsControl Margin="38,0,38,0" IsVisible="{Binding PlaylistTab.ShowContent}" ItemsSource="{Binding ActivePlaylistItems}">
             <ItemsControl.ItemTemplate>
               <DataTemplate x:DataType="models:SearchPlaylistRowItem">
                 <Border Classes="search-table-row">
@@ -768,8 +764,8 @@
                                    Text="{Binding Name}"
                                    TextTrimming="CharacterEllipsis" />
                         <TextBlock Foreground="{DynamicResource TextSecondaryBrush}"
-                                   FontSize="12"
                                    IsVisible="{Binding HasMatchedSong}"
+                                   FontSize="12"
                                    Text="{Binding MatchedSongText}"
                                    TextTrimming="CharacterEllipsis" />
                       </StackPanel>
@@ -807,9 +803,7 @@
 
         <!--  4. 专辑搜索 (Table: # | 标题 | 作者 | 时间)  -->
         <Panel IsVisible="{Binding IsAlbumTab}">
-          <ItemsControl Margin="38,0,38,0"
-                        IsVisible="{Binding AlbumTab.ShowContent}"
-                        ItemsSource="{Binding AlbumTab.Items}">
+          <ItemsControl Margin="38,0,38,0" IsVisible="{Binding AlbumTab.ShowContent}" ItemsSource="{Binding ActiveAlbumItems}">
             <ItemsControl.ItemTemplate>
               <DataTemplate x:DataType="models:SearchAlbumItem">
                 <Border Classes="search-table-row">
@@ -881,9 +875,7 @@
 
         <!--  5. 歌手搜索 (Responsive Card Grid matching Complex Artist Section)  -->
         <Panel IsVisible="{Binding IsArtistTab}">
-          <ItemsControl Margin="38,2,16,0"
-                        IsVisible="{Binding ArtistTab.ShowContent}"
-                        ItemsSource="{Binding ArtistTab.Items}">
+          <ItemsControl Margin="38,2,16,0" IsVisible="{Binding ArtistTab.ShowContent}" ItemsSource="{Binding ActiveArtistItems}">
             <ItemsControl.ItemsPanel>
               <ItemsPanelTemplate>
                 <WrapPanel Orientation="Horizontal" />
@@ -899,9 +891,7 @@
 
         <!--  6. MV 搜索 (Responsive Card Grid matching Complex MV Section)  -->
         <Panel IsVisible="{Binding IsMvTab}">
-          <ItemsControl Margin="38,2,16,0"
-                        IsVisible="{Binding MvTab.ShowContent}"
-                        ItemsSource="{Binding MvTab.Items}">
+          <ItemsControl Margin="38,2,16,0" IsVisible="{Binding MvTab.ShowContent}" ItemsSource="{Binding ActiveMvItems}">
             <ItemsControl.ItemsPanel>
               <ItemsPanelTemplate>
                 <WrapPanel Orientation="Horizontal" />
@@ -909,9 +899,7 @@
             </ItemsControl.ItemsPanel>
             <ItemsControl.ItemTemplate>
               <DataTemplate x:DataType="models:SearchMvItem">
-                <controls:SearchMvCardView Margin="0,0,22,26"
-                                           CardHeight="{Binding $parent[UserControl].((vm:SearchPageViewModel)DataContext).MvGridCardHeight}"
-                                           CardWidth="{Binding $parent[UserControl].((vm:SearchPageViewModel)DataContext).MvGridCardWidth}" />
+                <controls:SearchMvCardView Margin="0,0,22,26" CardHeight="{Binding $parent[UserControl].((vm:SearchPageViewModel)DataContext).MvGridCardHeight}" CardWidth="{Binding $parent[UserControl].((vm:SearchPageViewModel)DataContext).MvGridCardWidth}" />
               </DataTemplate>
             </ItemsControl.ItemTemplate>
           </ItemsControl>
@@ -919,9 +907,7 @@
 
         <!--  7. 歌词搜索 (Table: # | 标题 | 专辑 | 喜欢 | 时长 + Expandable Lyric Snippet)  -->
         <Panel IsVisible="{Binding IsLyricTab}">
-          <ItemsControl Margin="38,0,38,0"
-                        IsVisible="{Binding LyricTab.ShowContent}"
-                        ItemsSource="{Binding LyricTab.Items}">
+          <ItemsControl Margin="38,0,38,0" IsVisible="{Binding LyricTab.ShowContent}" ItemsSource="{Binding ActiveLyricItems}">
             <ItemsControl.ItemTemplate>
               <DataTemplate x:DataType="models:SearchLyricRowItem">
                 <Border Classes="search-table-row">
@@ -934,9 +920,7 @@
                                  FontSize="12.5"
                                  Text="{Binding Track.IndexText}" />
 
-                      <ContentControl Grid.Column="1"
-                                      Margin="0,0,16,0"
-                                      DataContext="{Binding Track}">
+                      <ContentControl Grid.Column="1" Margin="0,0,16,0" DataContext="{Binding Track}">
                         <controls:SongCardView EnablePlayInteraction="False" IsEmbedded="True" />
                       </ContentControl>
 
@@ -974,9 +958,7 @@
                     </Grid>
 
                     <!--  Indented Matched Lyric Lines (Aligned with Song Title at 44 + 52 + 12 = 108px)  -->
-                    <StackPanel Margin="108,0,24,2"
-                                IsVisible="{Binding HasLyrics}"
-                                Spacing="4">
+                    <StackPanel Margin="108,0,24,2" IsVisible="{Binding HasLyrics}" Spacing="4">
                       <TextBlock Foreground="{DynamicResource TextSecondaryBrush}"
                                  FontSize="12"
                                  LineHeight="19"
@@ -984,12 +966,10 @@
                                  TextWrapping="Wrap" />
                       <Button Classes="lyric-expand-link"
                               HorizontalAlignment="Left"
-                              Command="{Binding ToggleExpandCommand}"
-                              IsVisible="{Binding CanExpandLyrics}">
+                              IsVisible="{Binding CanExpandLyrics}"
+                              Command="{Binding ToggleExpandCommand}">
                         <StackPanel VerticalAlignment="Center" Orientation="Horizontal" Spacing="4">
-                          <TextBlock VerticalAlignment="Center"
-                                     FontSize="11.5"
-                                     Text="{Binding ExpandToggleText}" />
+                          <TextBlock VerticalAlignment="Center" FontSize="11.5" Text="{Binding ExpandToggleText}" />
                           <PathIcon Width="10"
                                     Height="10"
                                     VerticalAlignment="Center"
@@ -1051,8 +1031,8 @@
 
           <TextBlock HorizontalAlignment="Center"
                      Foreground="{DynamicResource TextTertiaryBrush}"
-                     FontSize="12"
                      IsVisible="{Binding ActiveShowEndFooter}"
+                     FontSize="12"
                      Text="{Binding ActiveEndFooterText}" />
         </StackPanel>
       </StackPanel>

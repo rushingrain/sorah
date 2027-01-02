@@ -1,5 +1,6 @@
 using System;
 using System.Net.Http;
+using AsyncImageLoader.Core.Caching;
 using AsyncImageLoader.Core.Pipeline;
 using AsyncImageLoader.Core.Sources;
 using Avalonia;
@@ -28,7 +29,13 @@ public partial class App : Application
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
             var imageLoader = ImageLoaderPipelineBuilder
-                .RamCached()
+                .RamCached(new MemoryImageCacheOptions
+                {
+                    MaxItems = 80,
+                    SlidingExpiration = TimeSpan.FromMinutes(3),
+                })
+                .UseByteCache(new BoundedMemoryImageByteCache())
+                .UseDecoder(new DownsamplingBitmapDecoder())
                 .UseHttpClient(new HttpClient(new HttpsUpgradeImageHandler(new SocketsHttpHandler())), disposeHttpClient: true)
                 .UseSourceResolver(new CompositeImageSourceResolver(
                     new DataUriImageSourceResolver(),

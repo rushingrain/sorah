@@ -59,6 +59,11 @@ public partial class MainViewModel : ViewModelBase
     [NotifyPropertyChangedFor(nameof(IsPurchasedMusicNav))]
     public partial NavDestination SelectedNav { get; set; } = NavDestination.Discover;
 
+    partial void OnSelectedNavChanged(NavDestination value)
+    {
+        SearchPage.IsPageActive = value == NavDestination.SearchResults;
+    }
+
     [ObservableProperty]
     public partial string SelectedPlaylistId { get; set; } = string.Empty;
 
@@ -396,6 +401,7 @@ public partial class MainViewModel : ViewModelBase
     private MainViewModel(SearchPageViewModel searchPage)
     {
         SearchPage = searchPage;
+        SearchPage.IsPageActive = IsSearchPage;
 
         var tracks = CreateSampleTracks();
         foreach (var track in tracks)

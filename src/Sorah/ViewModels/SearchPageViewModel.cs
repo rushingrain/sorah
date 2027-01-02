@@ -14,7 +14,7 @@ namespace Sorah.ViewModels;
 
 /// <summary>
 /// ViewModel for the search results page, managing complex + 6 category search tabs,
-/// per-keyword tab caching, infinite scroll pagination (100-item cap per tab), and responsive grids.
+/// per-keyword tab caching, infinite scroll pagination (50-item cap per tab), and responsive grids.
 /// </summary>
 public sealed partial class SearchPageViewModel : ViewModelBase, IDisposable
 {
@@ -137,6 +137,20 @@ public sealed partial class SearchPageViewModel : ViewModelBase, IDisposable
     public partial string QueryKeyword { get; set; } = string.Empty;
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ActiveComplexSongs))]
+    [NotifyPropertyChangedFor(nameof(ActiveComplexPlaylists))]
+    [NotifyPropertyChangedFor(nameof(ActiveComplexAlbums))]
+    [NotifyPropertyChangedFor(nameof(ActiveComplexArtists))]
+    [NotifyPropertyChangedFor(nameof(ActiveComplexMvs))]
+    [NotifyPropertyChangedFor(nameof(ActiveSongItems))]
+    [NotifyPropertyChangedFor(nameof(ActivePlaylistItems))]
+    [NotifyPropertyChangedFor(nameof(ActiveAlbumItems))]
+    [NotifyPropertyChangedFor(nameof(ActiveArtistItems))]
+    [NotifyPropertyChangedFor(nameof(ActiveMvItems))]
+    [NotifyPropertyChangedFor(nameof(ActiveLyricItems))]
+    public partial bool IsPageActive { get; set; } = true;
+
+    [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsComplexTab))]
     [NotifyPropertyChangedFor(nameof(IsSongTab))]
     [NotifyPropertyChangedFor(nameof(IsPlaylistTab))]
@@ -149,6 +163,17 @@ public sealed partial class SearchPageViewModel : ViewModelBase, IDisposable
     [NotifyPropertyChangedFor(nameof(ShowSongTableHeader))]
     [NotifyPropertyChangedFor(nameof(ShowPlaylistTableHeader))]
     [NotifyPropertyChangedFor(nameof(ShowAlbumTableHeader))]
+    [NotifyPropertyChangedFor(nameof(ActiveComplexSongs))]
+    [NotifyPropertyChangedFor(nameof(ActiveComplexPlaylists))]
+    [NotifyPropertyChangedFor(nameof(ActiveComplexAlbums))]
+    [NotifyPropertyChangedFor(nameof(ActiveComplexArtists))]
+    [NotifyPropertyChangedFor(nameof(ActiveComplexMvs))]
+    [NotifyPropertyChangedFor(nameof(ActiveSongItems))]
+    [NotifyPropertyChangedFor(nameof(ActivePlaylistItems))]
+    [NotifyPropertyChangedFor(nameof(ActiveAlbumItems))]
+    [NotifyPropertyChangedFor(nameof(ActiveArtistItems))]
+    [NotifyPropertyChangedFor(nameof(ActiveMvItems))]
+    [NotifyPropertyChangedFor(nameof(ActiveLyricItems))]
     [NotifyPropertyChangedFor(nameof(ActiveIsLoading))]
     [NotifyPropertyChangedFor(nameof(ActiveHasError))]
     [NotifyPropertyChangedFor(nameof(ActiveErrorMessage))]
@@ -233,6 +258,19 @@ public sealed partial class SearchPageViewModel : ViewModelBase, IDisposable
     public bool ShowSongTableHeader => (IsSongTab && SongTab.ShowContent) || (IsLyricTab && LyricTab.ShowContent);
     public bool ShowPlaylistTableHeader => IsPlaylistTab && PlaylistTab.ShowContent;
     public bool ShowAlbumTableHeader => IsAlbumTab && AlbumTab.ShowContent;
+
+    public ObservableCollection<TrackItem>? ActiveComplexSongs => IsPageActive && IsComplexTab ? SongsSection.VisibleItems : null;
+    public ObservableCollection<PlaylistSummary>? ActiveComplexPlaylists => IsPageActive && IsComplexTab ? PlaylistsSection.VisibleItems : null;
+    public ObservableCollection<SearchAlbumItem>? ActiveComplexAlbums => IsPageActive && IsComplexTab ? AlbumsSection.VisibleItems : null;
+    public ObservableCollection<SearchArtistItem>? ActiveComplexArtists => IsPageActive && IsComplexTab ? ArtistsSection.VisibleItems : null;
+    public ObservableCollection<SearchMvItem>? ActiveComplexMvs => IsPageActive && IsComplexTab ? MvsSection.VisibleItems : null;
+
+    public ObservableCollection<TrackItem>? ActiveSongItems => IsPageActive && IsSongTab ? SongTab.Items : null;
+    public ObservableCollection<SearchPlaylistRowItem>? ActivePlaylistItems => IsPageActive && IsPlaylistTab ? PlaylistTab.Items : null;
+    public ObservableCollection<SearchAlbumItem>? ActiveAlbumItems => IsPageActive && IsAlbumTab ? AlbumTab.Items : null;
+    public ObservableCollection<SearchArtistItem>? ActiveArtistItems => IsPageActive && IsArtistTab ? ArtistTab.Items : null;
+    public ObservableCollection<SearchMvItem>? ActiveMvItems => IsPageActive && IsMvTab ? MvTab.Items : null;
+    public ObservableCollection<SearchLyricRowItem>? ActiveLyricItems => IsPageActive && IsLyricTab ? LyricTab.Items : null;
 
     public bool ActiveIsLoading => IsComplexTab ? IsLoading : GetTabState(SelectedTab).IsLoading;
     public bool ActiveHasError => IsComplexTab ? HasError : GetTabState(SelectedTab).HasError;

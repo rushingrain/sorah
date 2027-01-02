@@ -132,7 +132,7 @@ public sealed partial class MusicSearchService : IMusicSearchService
                 continue;
             }
 
-            items.Add(ProjectAlbumItem(item, baseIndex + items.Count));
+            items.Add(ProjectAlbumItem(item, baseIndex + items.Count, coverSize: "150"));
         }
 
         return CreatePageResult(items, result, page, pageSize, baseIndex);
@@ -482,7 +482,7 @@ public sealed partial class MusicSearchService : IMusicSearchService
             Album = album,
             DurationText = FormatDuration(duration, fallbackZero: true),
             CoverHex = PickAccent(index - 1),
-            CoverUrl = NormalizeCoverUrl(rawCover, "240"),
+            CoverUrl = NormalizeCoverUrl(rawCover, "150"),
             FileHash = string.IsNullOrWhiteSpace(fileHash) ? null : fileHash,
             MixSongId = mixSongId,
             IsVip = privilege == 10 || payType == 3,
@@ -507,7 +507,7 @@ public sealed partial class MusicSearchService : IMusicSearchService
         long totalPlayCount = GetInt64(item, "total_play_count");
         long playCount = totalPlayCount > 0 ? totalPlayCount : GetInt64(item, "play_count");
         int trackCount = GetInt32(item, "song_count");
-        string? coverUrl = NormalizeCoverUrl(GetString(item, "img"), "240");
+        string? coverUrl = NormalizeCoverUrl(GetString(item, "img"), "150");
 
         return new SearchPlaylistRowItem(
             Index: index,
@@ -522,7 +522,7 @@ public sealed partial class MusicSearchService : IMusicSearchService
             Gid: gid);
     }
 
-    private static SearchAlbumItem ProjectAlbumItem(JsonElement item, int index)
+    private static SearchAlbumItem ProjectAlbumItem(JsonElement item, int index, string coverSize = "240")
     {
         string albumId = GetString(item, "albumid") ?? string.Empty;
         string albumName = CleanHighlightTags(GetString(item, "albumname")) ?? "未知专辑";
@@ -530,7 +530,7 @@ public sealed partial class MusicSearchService : IMusicSearchService
             GetString(item, "singer"),
             GetString(item, "singername"))) ?? string.Empty;
         string publishTime = FormatPublishDate(GetString(item, "publish_time"));
-        string? coverUrl = NormalizeCoverUrl(GetString(item, "img"), "240");
+        string? coverUrl = NormalizeCoverUrl(GetString(item, "img"), coverSize);
 
         return new SearchAlbumItem(
             AlbumId: albumId,

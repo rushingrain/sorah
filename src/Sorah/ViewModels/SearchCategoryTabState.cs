@@ -35,11 +35,11 @@ public interface ISearchCategoryTabState : INotifyPropertyChanged
 }
 
 /// <summary>
-/// Holds paginated search results, loading/error states, and a 100-item cap for one search category tab.
+/// Holds paginated search results, loading/error states, and a 50-item cap for one search category tab.
 /// </summary>
 public sealed partial class SearchCategoryTabState<TItem> : ViewModelBase, ISearchCategoryTabState
 {
-    public const int MaxItems = 100;
+    public const int MaxItems = 50;
 
     public ObservableCollection<TItem> Items { get; } = [];
 
